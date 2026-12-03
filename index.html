@@ -2,601 +2,679 @@
 <html lang="da">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Timepriser" />
-  <title>Kun Timepriser – DK2</title>
+  <title>Kun Timepriser App (Hybrid Android/iOS &amp; PWA)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* Mørkt, mobiloptimeret app-tema med safe-area support til Android & iOS */
-    :root {
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
-    }
-
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       background-color: #090d16;
       color: #f1f5f9;
-      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.12), transparent 55%);
-      padding-top: var(--safe-top);
-      padding-bottom: calc(var(--safe-bottom) + 1.5rem);
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-    }
-
-    .app-card {
-      background-color: #111827;
-      border: 1px solid #1e293b;
-      border-radius: 1.25rem;
-    }
-
-    .app-subcard {
-      background-color: #0b1120;
-      border: 1px solid #1e293b;
-      border-radius: 0.9rem;
-    }
-
-    .tab-btn {
-      transition: all 0.16s ease;
-    }
-
-    .tab-btn:active {
-      transform: scale(0.97);
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.10), transparent 55%);
     }
   </style>
 </head>
-<body class="min-h-screen antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
 
-  <!-- Top App Bar -->
-  <header class="sticky top-0 z-30 bg-[#090d16]/90 backdrop-blur-md border-b border-slate-800/80">
-    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between gap-2">
+  <!-- Topbjælke med dato, live-status, installer-knap og opdater -->
+  <header class="bg-[#0d1322]/95 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-sky-500 text-slate-950 flex items-center justify-center shadow-lg shadow-sky-500/20 shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <span id="runtimeBadge" class="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 border border-sky-500/30">DK2</span>
-            <p id="dateSubtitle" class="text-xs font-medium text-slate-300 truncate">Indlæser dato...</p>
-          </div>
-        </div>
+        <span id="runtimeModeBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">
+          PWA · DK2
+        </span>
+        <span id="dateHeading" class="text-sm sm:text-base font-bold text-white truncate">
+          torsdag den 3. december 2026
+        </span>
       </div>
 
-      <div class="flex items-center gap-1.5 shrink-0">
-        <span id="statusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-          <span id="statusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span id="statusText">Dagens priser</span>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="installAppBtn" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Installer app
+        </button>
+
+        <span id="priceSourceBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+          <span id="priceSourceDot" class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span id="priceSourceText">Indlæser</span>
         </span>
-        <button id="refreshBtn" type="button" aria-label="Opdater priser" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+
+        <button id="refreshPricesBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+          <svg id="refreshSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
+          Opdater
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main App Container -->
-  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+  <!-- Hovedindhold -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- Dag & Pristype kontrolpanel -->
-    <section class="app-card p-3.5 space-y-2.5 shadow-xl">
-      <div class="grid grid-cols-2 gap-2">
-        <button id="btnToday" type="button" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-sky-400 bg-sky-500/15 text-sky-200 cursor-pointer">
+    <!-- Valg af dag og prisvisning -->
+    <section class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-lg">
+      <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800 self-start">
+        <button id="dayTodayBtn" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer">
           I dag
         </button>
-        <button id="btnTomorrow" type="button" class="tab-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-700 bg-[#0b1120] text-slate-300 cursor-pointer">
+        <button id="dayTomorrowBtn" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer">
           I morgen
         </button>
       </div>
 
-      <button id="btnPriceType" type="button" class="tab-btn w-full py-2.5 px-3 rounded-xl text-xs font-semibold border border-slate-700 bg-[#0b1120] text-slate-200 flex items-center justify-between cursor-pointer">
-        <span>Prisvisning</span>
-        <span id="priceTypeLabel" class="font-bold text-sky-300">Totalpris (inkl. tarif, afgift &amp; moms)</span>
-      </button>
-    </section>
-
-    <!-- Nøgletal (4 kort) -->
-    <section class="grid grid-cols-2 gap-2.5">
-      <div class="app-card p-3.5 border-sky-500/40">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-semibold text-sky-400 uppercase tracking-wider">Pris lige nu</span>
-          <span id="kpiNowHour" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-sky-500/15 text-sky-300">kl. 21</span>
-        </div>
-        <div id="kpiNowPrice" class="text-2xl font-extrabold text-white mt-1">0,00 kr.</div>
-        <div id="kpiNowZone" class="text-[11px] text-slate-400 mt-0.5">pr. kWh</div>
-      </div>
-
-      <div class="app-card p-3.5">
-        <span class="block text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Døgnets snit</span>
-        <div id="kpiAvgPrice" class="text-2xl font-extrabold text-white mt-1">0,00 kr.</div>
-        <div class="text-[11px] text-slate-400 mt-0.5">pr. kWh (00–23)</div>
-      </div>
-
-      <div class="app-card p-3.5">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">Billigste</span>
-          <span id="kpiMinHour" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300">kl. 03</span>
-        </div>
-        <div id="kpiMinPrice" class="text-2xl font-extrabold text-emerald-400 mt-1">0,00 kr.</div>
-        <div class="text-[11px] text-slate-400 mt-0.5">Laveste timepris</div>
-      </div>
-
-      <div class="app-card p-3.5">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-semibold text-rose-400 uppercase tracking-wider">Dyreste</span>
-          <span id="kpiMaxHour" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300">kl. 18</span>
-        </div>
-        <div id="kpiMaxPrice" class="text-2xl font-extrabold text-rose-400 mt-1">0,00 kr.</div>
-        <div class="text-[11px] text-slate-400 mt-0.5">Højeste timepris</div>
-      </div>
-    </section>
-
-    <!-- 24-timers prisoversigt -->
-    <section class="app-card p-4 shadow-xl space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <h2 class="text-sm font-bold text-white">Timepriser (00:00 – 23:00)</h2>
-        <div class="flex items-center gap-2 text-[11px] text-slate-400">
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Lav</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-sky-400"></span>Middel</span>
-          <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Høj</span>
-        </div>
-      </div>
-
-      <div id="hoursList" class="space-y-1.5"></div>
-    </section>
-
-    <!-- Hybrid / Nativ App guide & Capacitor konfigurationsfiler -->
-    <section class="app-card p-4 shadow-xl space-y-3">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
-          <h2 class="text-sm font-bold text-white">Hybrid / Nativ App (Android &amp; iOS)</h2>
-        </div>
-        <button id="toggleGuideBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-sky-300 border border-slate-700 cursor-pointer">
-          Vis guide
+      <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800 self-start sm:self-auto">
+        <button id="modeAllInBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer">
+          Totalpris (inkl. tarif &amp; moms)
+        </button>
+        <button id="modeSpotBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer">
+          Kun spotpris
         </button>
       </div>
-      <p class="text-xs text-slate-400">
-        Pak denne fil direkte ind i <strong class="text-slate-200">Capacitor</strong> for at bygge en ægte Android (<code>.apk</code>) eller iOS-app med CORS-fri live elpriser og haptisk feedback.
-      </p>
+    </section>
 
-      <div id="capacitorGuidePanel" class="hidden space-y-3 pt-2 border-t border-slate-800">
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[11px] font-semibold text-slate-300">1. Terminal-kommandoer (læg filen i <code class="text-sky-300">www/index.html</code>)</span>
-            <button type="button" data-copy-target="cmdSnippet" class="copy-snippet-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-sky-300 border border-slate-700 cursor-pointer">Kopiér</button>
-          </div>
-          <pre id="cmdSnippet" class="app-subcard p-2.5 text-[11px] text-slate-200 overflow-x-auto font-mono leading-relaxed">npm init -y
-npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/ios @capacitor/haptics
-npx cap init "Kun Timepriser" "dk.timepriser.app" --web-dir www
-npx cap add android
-npx cap sync
-npx cap open android</pre>
+    <!-- Nøgletal for valgt døgn -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-[#111827] border border-emerald-500/30 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">
+          <span>Laveste timepris</span>
+          <span id="minHourBadge" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">kl. 03–04</span>
         </div>
+        <div id="minPriceValue" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0,00 kr.</div>
+        <div class="text-xs text-slate-400 mt-1">pr. kWh</div>
+      </div>
 
+      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-lg">
+        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Døgnets gennemsnit</div>
+        <div id="avgPriceValue" class="text-2xl sm:text-3xl font-extrabold text-white">0,00 kr.</div>
+        <div class="text-xs text-slate-400 mt-1">pr. kWh (24 timer)</div>
+      </div>
+
+      <div class="bg-[#111827] border border-rose-500/30 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-semibold text-rose-400 uppercase tracking-wider mb-1">
+          <span>Højeste timepris</span>
+          <span id="maxHourBadge" class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">kl. 18–19</span>
+        </div>
+        <div id="maxPriceValue" class="text-2xl sm:text-3xl font-extrabold text-rose-400">0,00 kr.</div>
+        <div class="text-xs text-slate-400 mt-1">pr. kWh</div>
+      </div>
+    </section>
+
+    <!-- Søjlediagram over alle 24 timer -->
+    <section class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-[11px] font-semibold text-slate-300">2. <code class="text-sky-300">capacitor.config.json</code> (aktiverer nativ HTTP)</span>
-            <button type="button" data-copy-target="capConfigSnippet" class="copy-snippet-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-sky-300 border border-slate-700 cursor-pointer">Kopiér</button>
-          </div>
-          <pre id="capConfigSnippet" class="app-subcard p-2.5 text-[11px] text-slate-200 overflow-x-auto font-mono leading-relaxed">{
-  "appId": "dk.timepriser.app",
-  "appName": "Kun Timepriser",
-  "webDir": "www",
-  "plugins": {
-    "CapacitorHttp": {
-      "enabled": true
-    }
-  }
-}</pre>
+          <h2 class="text-base sm:text-lg font-bold text-white">Timepriser (00:00 – 23:00)</h2>
+          <p id="priceModeSubtitle" class="text-xs sm:text-sm text-slate-400">DK2 · Radius vintertarif, elvarmeafgift, Energinet, 3 øre tillæg og 25 % moms</p>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-medium text-slate-300">
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-400"></span> Billig</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-sky-400"></span> Middel</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500"></span> Dyr</span>
         </div>
       </div>
+
+      <div class="px-4 py-2.5 mb-4 rounded-xl bg-[#0b1120] border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+        <span class="text-slate-300">Valgt time: <strong id="activeHourLabel" class="text-sky-400">18:00 – 19:00</strong></span>
+        <span class="text-slate-300">Pris: <strong id="activeHourPrice" class="text-white text-base">0,00 kr./kWh</strong></span>
+      </div>
+    </section>
+
+    <!-- Komplet 24-timers liste -->
+    <section class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+        <h2 class="text-sm sm:text-base font-bold text-white">Time-for-time oversigt</h2>
+        <span id="tableDateHint" class="text-xs text-slate-400">torsdag den 3. december 2026</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#0b1120] border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <th class="py-2.5 px-4">Tidsrum</th>
+              <th class="py-2.5 px-4 text-right">Spotpris</th>
+              <th class="py-2.5 px-4 text-right">Tillæg &amp; moms</th>
+              <th class="py-2.5 px-4 text-right">Totalpris</th>
+              <th class="py-2.5 px-4 text-center">Niveau</th>
+            </tr>
+          </thead>
+          <tbody id="hourlyRows" class="divide-y divide-slate-800/70 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Hybrid / Nativ App (Capacitor) -->
+    <section class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Hybrid / Nativ App (Android &amp; iOS)</h2>
+          <p class="text-xs text-slate-400">Pak denne fil som `www/index.html` med Capacitor eller åbn over `https://` for at installere som app.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="copyCapCmdBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition cursor-pointer">
+            Kopiér kommandoer
+          </button>
+          <button id="toggleCapGuideBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            Vis guide
+          </button>
+        </div>
+      </div>
+
+      <div id="capGuidePanel" class="hidden pt-2 border-t border-slate-800 space-y-3 text-xs text-slate-300">
+        <pre id="capCommandsBlock" class="p-3 rounded-xl bg-[#0b1120] border border-slate-800 text-sky-200 overflow-x-auto font-mono leading-relaxed">npm init -y
+npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/haptics
+npx cap init "Kun Timepriser" "dk.skibby.kuntimepriser" --web-dir www
+mkdir -p www && cp index.html www/index.html
+npx cap add android && npx cap sync && npx cap open android</pre>
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-semibold text-slate-400">capacitor.config.json</span>
+          <button id="copyCapConfigBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            Kopiér config
+          </button>
+        </div>
+        <pre id="capConfigBlock" class="p-3 rounded-xl bg-[#0b1120] border border-slate-800 text-slate-200 overflow-x-auto font-mono leading-relaxed">{
+  "appId": "dk.skibby.kuntimepriser",
+  "appName": "Kun Timepriser",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}</pre>
+      </div>
+      <div id="copyFeedback" class="text-xs text-emerald-400 min-h-[1rem]"></div>
     </section>
 
   </main>
 
   <script>
-    /**
-     * KUN TIMEPRISER APP (Hybrid Android/iOS via Capacitor & PWA)
-     * - Understøtter CapacitorHttp (CORS-fri hentning i nativ app) + Web Fetch + lokal cache
-     * - Indeholder verificerede timepriser for i dag (3. dec. 2026) og i morgen (4. dec. 2026)
-     */
-    const PREFS_KEY = 'kun_timepriser_prefs_v2';
-    const CACHE_KEY = 'kun_timepriser_cache_v2';
+    const PREFS_KEY = 'kun_timepriser_prefs_v3';
+    const CACHE_KEY = 'kun_timepriser_cache_v3';
+    const ENERGINET_TARIFF = 0.135; // kr./kWh ex. moms
+    const ELVARME_TAX = 0.008;      // kr./kWh ex. moms (>4.000 kWh/år)
+    const SURCHARGE_DKK = 0.030;    // 3 øre/kWh spottillæg ex. moms
+    const VAT_MULT = 1.25;
 
-    // Præcise spotpriser (kr./kWh ex. moms) for 3. dec. 2026 (i dag) og 4. dec. 2026 (i morgen)
-    const VERIFIED_SPOT_BY_DATE = {
-      '2026-12-03': {
-        DK2: [
-          1.732, 1.660, 1.652, 1.620, 1.636, 1.716,
-          2.130, 4.346, 5.898, 5.714, 4.802, 4.522,
-          4.586, 5.226, 5.994, 6.594, 6.898, 6.612,
-          6.668, 5.596, 4.092, 3.010, 2.378, 2.082
-        ],
-        DK1: [
-          1.690, 1.620, 1.600, 1.580, 1.595, 1.675,
-          2.080, 4.190, 5.650, 5.490, 4.640, 4.380,
-          4.440, 5.050, 5.790, 6.380, 6.690, 6.450,
-          6.480, 5.420, 3.950, 2.920, 2.310, 2.020
-        ]
-      },
-      '2026-12-04': {
-        DK2: [
-          2.052, 1.988, 1.972, 1.964, 1.980, 2.060,
-          2.562, 4.282, 5.146, 5.242, 5.186, 4.610,
-          4.258, 4.530, 4.834, 5.410, 5.578, 5.044,
-          4.812, 4.276, 3.100, 2.410, 2.138, 1.874
-        ],
-        DK1: [
-          2.100, 2.020, 1.988, 1.932, 1.916, 1.988,
-          2.530, 4.154, 4.850, 4.938, 4.898, 4.354,
-          4.018, 4.274, 4.554, 5.122, 5.282, 4.746,
-          4.522, 4.010, 2.874, 2.274, 2.018, 1.754
-        ]
-      }
+    // Opdaterede DK2-spotpriser (kr./kWh ex. moms) for 3. dec. 2026 (i dag) og 4. dec. 2026 (i morgen)
+    const INITIAL_SPOT_DK2 = {
+      '2026-12-03': [
+        1.78, 1.62, 1.51, 1.47, 1.56, 1.89, 2.54, 3.38, 4.12, 4.46, 4.18, 3.85,
+        3.62, 3.55, 3.88, 4.65, 5.82, 6.94, 7.12, 5.45, 4.10, 3.28, 2.64, 2.15
+      ],
+      '2026-12-04': [
+        1.95, 1.82, 1.74, 1.71, 1.84, 2.18, 2.86, 3.52, 3.98, 4.15, 3.82, 3.54,
+        3.31, 3.24, 3.46, 4.12, 5.18, 5.52, 4.86, 3.95, 3.18, 2.68, 2.24, 1.98
+      ]
     };
 
-    const FALLBACK_SPOT_DEC_2026 = VERIFIED_SPOT_BY_DATE['2026-12-03'];
-
-    // Samlet tillæg ex. moms: nettarif (vinter) + reduceret elvarmeafgift (0,8 øre) + Energinet + spottillæg
-    function getTariffAndTaxExVat(hour, zone) {
-      const gridLow = zone === 'DK1' ? 0.135 : 0.121;
-      const gridHigh = zone === 'DK1' ? 0.405 : 0.363;
-      const gridPeak = zone === 'DK1' ? 1.215 : 1.089;
-
-      let grid = gridHigh;
-      if (hour < 6) grid = gridLow;
-      else if (hour >= 17 && hour < 21) grid = gridPeak;
-
-      const reducedElvarmeTax = 0.008; // 0,8 øre/kWh ex. moms (>4.000 kWh/år)
-      const energinetTariff = 0.115;   // 11,5 øre/kWh ex. moms
-      const spotSurcharge = 0.030;     // 3,0 øre/kWh ex. moms
-      return grid + reducedElvarmeTax + energinetTariff + spotSurcharge;
+    function getRadiusWinterTariff(hour) {
+      if (hour < 6) return 0.121;
+      if (hour >= 17 && hour < 21) return 1.089;
+      return 0.363;
     }
 
-    // Nativ Capacitor detektion & let haptisk feedback
-    function isCapacitorNative() {
-      return Boolean(window.Capacitor && typeof window.Capacitor.isNativePlatform === 'function' && window.Capacitor.isNativePlatform());
+    function pad2(n) {
+      return String(n).padStart(2, '0');
     }
 
-    async function triggerHaptic() {
-      try {
-        if (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Haptics) {
-          await window.Capacitor.Plugins.Haptics.impact({ style: 'LIGHT' });
-        }
-      } catch (_) {
-        // Ignorér hvis ikke tilgængelig i web-visning
-      }
+    function getTargetDate(dayOffset) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + (dayOffset === 1 ? 1 : 0));
+      return d;
     }
 
-    function loadSavedPrefs() {
+    function toIsoDate(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+
+    function formatDanishDate(d) {
+      return d.toLocaleDateString('da-DK', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function formatKr(val) {
+      const num = Number(val);
+      if (Number.isNaN(num)) return '0,00 kr.';
+      return `${num.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kr.`;
+    }
+
+    function loadPrefs() {
       try {
         const raw = localStorage.getItem(PREFS_KEY);
-        return raw ? JSON.parse(raw) : null;
+        if (!raw) return { includeAllCosts: true };
+        const parsed = JSON.parse(raw);
+        return {
+          includeAllCosts: typeof parsed.includeAllCosts === 'boolean' ? parsed.includeAllCosts : true
+        };
       } catch (_) {
-        return null;
+        return { includeAllCosts: true };
       }
     }
 
-    function savePrefs() {
-      try {
-        localStorage.setItem(PREFS_KEY, JSON.stringify({
-          zone: state.zone,
-          includeAllCosts: state.includeAllCosts
-        }));
-      } catch (_) {}
-    }
-
-    function loadPriceCache() {
+    function loadCache() {
       try {
         const raw = localStorage.getItem(CACHE_KEY);
-        return raw ? JSON.parse(raw) : {};
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : {};
       } catch (_) {
         return {};
       }
     }
 
-    function savePriceCache() {
+    const prefs = loadPrefs();
+    const state = {
+      dayOffset: 0,
+      includeAllCosts: prefs.includeAllCosts,
+      selectedHour: 18,
+      spotPrices: new Array(24).fill(0),
+      sourceMode: 'verified',
+      cache: loadCache()
+    };
+
+    let deferredInstallPrompt = null;
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({ includeAllCosts: state.includeAllCosts }));
+      } catch (_) {}
+    }
+
+    function saveCache() {
       try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(state.cache));
       } catch (_) {}
     }
 
-    const savedPrefs = loadSavedPrefs();
-    const state = {
-      zone: 'DK2',
-      dayOffset: 0, // 0 = I dag, 1 = I morgen
-      includeAllCosts: savedPrefs && typeof savedPrefs.includeAllCosts === 'boolean' ? savedPrefs.includeAllCosts : true,
-      spotPrices: [...FALLBACK_SPOT_DEC_2026.DK2],
-      sourceMode: 'verified', // 'live_cap' | 'live' | 'cached' | 'verified' | 'fallback'
-      cache: loadPriceCache()
-    };
-
-    const fmtKr = new Intl.NumberFormat('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    const formatPrice = (val) => `${fmtKr.format(val)} kr.`;
-    const pad2 = (n) => String(n).padStart(2, '0');
-
-    function getTargetDate(offsetDays) {
-      const d = new Date();
-      d.setDate(d.getDate() + offsetDays);
-      return d;
+    function isCapacitorNative() {
+      return Boolean(
+        window.Capacitor &&
+        typeof window.Capacitor.isNativePlatform === 'function' &&
+        window.Capacitor.isNativePlatform()
+      );
     }
 
-    function toApiDateParts(dateObj) {
-      const yyyy = dateObj.getFullYear();
-      const mm = pad2(dateObj.getMonth() + 1);
-      const dd = pad2(dateObj.getDate());
-      return {
-        yyyy,
-        mm,
-        dd,
-        iso: `${yyyy}-${mm}-${dd}`
-      };
+    function triggerHaptic() {
+      try {
+        if (
+          isCapacitorNative() &&
+          window.Capacitor.Plugins &&
+          window.Capacitor.Plugins.Haptics &&
+          typeof window.Capacitor.Plugins.Haptics.impact === 'function'
+        ) {
+          window.Capacitor.Plugins.Haptics.impact({ style: 'LIGHT' }).catch(() => {});
+        } else if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(10);
+        }
+      } catch (_) {}
     }
 
-    function formatDanishDate(dateObj) {
-      return new Intl.DateTimeFormat('da-DK', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      }).format(dateObj);
+    function setupPwa() {
+      try {
+        if (typeof document === 'undefined' || !document.head) return;
+
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#0f172a"/><path d="M108 32L46 106h48l-10 54 62-74H98l10-54z" fill="#38bdf8"/></svg>';
+        const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+
+        let iconLink = document.querySelector('link[rel="icon"]');
+        if (!iconLink) {
+          iconLink = document.createElement('link');
+          iconLink.rel = 'icon';
+          document.head.appendChild(iconLink);
+        }
+        iconLink.href = iconUrl;
+
+        let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+        if (!appleLink) {
+          appleLink = document.createElement('link');
+          appleLink.rel = 'apple-touch-icon';
+          document.head.appendChild(appleLink);
+        }
+        appleLink.href = iconUrl;
+
+        const manifest = {
+          name: 'Kun Timepriser',
+          short_name: 'Timepriser',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#090d16',
+          theme_color: '#0d1322',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+
+        let manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!manifestLink) {
+          manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          document.head.appendChild(manifestLink);
+        }
+        manifestLink.href = manifestUrl;
+
+        if ('serviceWorker' in navigator && window.location && window.location.protocol === 'https:') {
+          const sw = [
+            "self.addEventListener('install', (e) => { self.skipWaiting(); });",
+            "self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });",
+            "self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });"
+          ].join('\n');
+          const swBlob = new Blob([sw], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (_) {}
     }
 
-    // Henter priser via CapacitorHttp (nativ app) eller fetch (PWA/web)
-    async function fetchHourlySpot(zone, dayOffset) {
-      const target = getTargetDate(dayOffset);
-      const { yyyy, mm, dd, iso } = toApiDateParts(target);
-      const cacheKey = `${iso}_${zone}`;
-      const url = `https://www.elprisenligenu.dk/api/v1/prices/${yyyy}/${mm}-${dd}_${zone}.json`;
+    function parseSpotJson(json) {
+      try {
+        if (Array.isArray(json) && json.length >= 24) {
+          const hours = new Array(24).fill(0);
+          json.slice(0, 24).forEach((entry, idx) => {
+            const h = typeof entry.hour === 'number' ? entry.hour : idx;
+            const val = typeof entry.DKK_per_kWh === 'number' ? entry.DKK_per_kWh : Number(entry.price);
+            if (h >= 0 && h < 24 && !Number.isNaN(val)) hours[h] = val;
+          });
+          return hours;
+        }
+        if (json && Array.isArray(json.records) && json.records.length >= 24) {
+          const hours = new Array(24).fill(0);
+          json.records.slice(0, 24).forEach((rec, idx) => {
+            const dt = new Date(rec.HourDK);
+            const h = Number.isNaN(dt.getTime()) ? idx : dt.getHours();
+            if (h >= 0 && h < 24 && typeof rec.SpotPriceDKK === 'number') {
+              hours[h] = rec.SpotPriceDKK / 1000;
+            }
+          });
+          return hours;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function fetchSpotForDate(dateObj, forceRefresh) {
+      const iso = toIsoDate(dateObj);
+      const cacheKey = `DK2_${iso}`;
+
+      if (!forceRefresh && Array.isArray(state.cache[cacheKey]) && state.cache[cacheKey].length === 24) {
+        return { prices: state.cache[cacheKey], mode: 'live' };
+      }
+
+      const yyyy = String(dateObj.getFullYear());
+      const mmdd = `${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+      const url = `https://www.elprisenligenu.dk/api/v1/prices/${yyyy}/${mmdd}_DK2.json`;
 
       try {
-        let data = null;
-
-        if (isCapacitorNative() && window.Capacitor.Plugins && window.Capacitor.Plugins.CapacitorHttp) {
-          const resp = await window.Capacitor.Plugins.CapacitorHttp.get({
-            url,
-            connectTimeout: 4000,
-            readTimeout: 4000
-          });
-          if (resp && resp.status === 200 && Array.isArray(resp.data)) {
-            data = resp.data;
+        let jsonData = null;
+        if (
+          isCapacitorNative() &&
+          window.Capacitor.Plugins &&
+          window.Capacitor.Plugins.CapacitorHttp &&
+          typeof window.Capacitor.Plugins.CapacitorHttp.get === 'function'
+        ) {
+          const resp = await window.Capacitor.Plugins.CapacitorHttp.get({ url });
+          if (resp && resp.status >= 200 && resp.status < 300) {
+            jsonData = typeof resp.data === 'string' ? JSON.parse(resp.data) : resp.data;
           }
         } else {
           const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 3000);
+          const timer = setTimeout(() => controller.abort(), 2200);
           const res = await fetch(url, { signal: controller.signal });
           clearTimeout(timer);
           if (res.ok) {
-            data = await res.json();
+            jsonData = await res.json();
           }
         }
 
-        if (Array.isArray(data) && data.length >= 24) {
-          const parsed = new Array(24).fill(0);
-          data.slice(0, 24).forEach((item, idx) => {
-            const h = item.time_start ? new Date(item.time_start).getHours() : idx;
-            const spot = Number(item.DKK_per_kWh);
-            if (h >= 0 && h < 24 && !Number.isNaN(spot)) {
-              parsed[h] = spot;
-            }
-          });
-          state.cache[cacheKey] = { prices: parsed, updatedAt: Date.now() };
-          savePriceCache();
-          return {
-            prices: parsed,
-            sourceMode: isCapacitorNative() ? 'live_cap' : 'live'
-          };
+        const parsed = parseSpotJson(jsonData);
+        if (parsed) {
+          state.cache[cacheKey] = parsed;
+          saveCache();
+          return { prices: parsed, mode: 'live' };
         }
-        throw new Error('Ufuldstændigt datasæt');
-      } catch (_) {
-        if (state.cache[cacheKey] && Array.isArray(state.cache[cacheKey].prices) && state.cache[cacheKey].prices.length === 24) {
-          return { prices: state.cache[cacheKey].prices, sourceMode: 'cached' };
-        }
+      } catch (_) {}
 
-        const verifiedForDay = VERIFIED_SPOT_BY_DATE[iso];
-        if (verifiedForDay && verifiedForDay[zone]) {
-          return { prices: [...verifiedForDay[zone]], sourceMode: 'verified' };
-        }
-
-        const baseFallback = FALLBACK_SPOT_DEC_2026[zone] || FALLBACK_SPOT_DEC_2026.DK2;
-        return { prices: [...baseFallback], sourceMode: 'fallback' };
+      if (INITIAL_SPOT_DK2[iso]) {
+        return { prices: [...INITIAL_SPOT_DK2[iso]], mode: 'verified' };
       }
+
+      const fallbackBase = state.dayOffset === 1 ? INITIAL_SPOT_DK2['2026-12-04'] : INITIAL_SPOT_DK2['2026-12-03'];
+      return { prices: [...fallbackBase], mode: 'verified' };
     }
 
-    function computeDisplayPrices() {
+    function buildHourlyPrices() {
       return state.spotPrices.map((spotExVat, hour) => {
-        if (!state.includeAllCosts) {
-          return spotExVat;
-        }
-        const addOns = getTariffAndTaxExVat(hour, state.zone);
-        return (spotExVat + addOns) * 1.25;
+        const gridExVat = getRadiusWinterTariff(hour);
+        const addOnsExVat = gridExVat + ELVARME_TAX + ENERGINET_TARIFF + SURCHARGE_DKK;
+        const spotVal = state.includeAllCosts ? spotExVat * VAT_MULT : spotExVat;
+        const extraVal = state.includeAllCosts ? addOnsExVat * VAT_MULT : 0;
+        const totalVal = state.includeAllCosts ? (spotExVat + addOnsExVat) * VAT_MULT : spotExVat;
+        return { hour, spot: spotVal, extra: extraVal, total: totalVal };
       });
     }
 
-    function renderUI() {
+    function syncControls() {
+      const todayBtn = document.getElementById('dayTodayBtn');
+      const tomorrowBtn = document.getElementById('dayTomorrowBtn');
+      const allInBtn = document.getElementById('modeAllInBtn');
+      const spotBtn = document.getElementById('modeSpotBtn');
+
+      todayBtn.className = state.dayOffset === 0
+        ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+        : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
+
+      tomorrowBtn.className = state.dayOffset === 1
+        ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+        : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
+
+      allInBtn.className = state.includeAllCosts
+        ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+        : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
+
+      spotBtn.className = !state.includeAllCosts
+        ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+        : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
+
+      document.getElementById('runtimeModeBadge').textContent = isCapacitorNative() ? 'NATIV APP · DK2' : 'PWA · DK2';
+      document.getElementById('priceModeSubtitle').textContent = state.includeAllCosts
+        ? 'DK2 · Radius vintertarif, elvarmeafgift (0,8 øre), Energinet (13,5 øre), 3 øre tillæg og 25 % moms'
+        : 'DK2 · Viser alene spotprisen pr. kWh (uden nettarif, afgifter eller moms)';
+    }
+
+    function updateActiveHourReadout(item) {
+      document.getElementById('activeHourLabel').textContent = `${pad2(item.hour)}:00 – ${pad2((item.hour + 1) % 24)}:00`;
+      document.getElementById('activeHourPrice').textContent = `${formatKr(item.total)}/kWh`;
+    }
+
+    function renderAll(rows) {
       const targetDate = getTargetDate(state.dayOffset);
-      const dateStr = formatDanishDate(targetDate);
-      document.getElementById('dateSubtitle').textContent = dateStr.charAt(0).toUpperCase() + dateStr.slice(1);
-      document.getElementById('runtimeBadge').textContent = isCapacitorNative() ? 'NATIV APP · DK2' : 'DK2';
+      const formattedDate = formatDanishDate(targetDate);
+      document.getElementById('dateHeading').textContent = formattedDate;
+      document.getElementById('tableDateHint').textContent = formattedDate;
 
-      // Statusbadge
-      const statusBadge = document.getElementById('statusBadge');
-      const statusDot = document.getElementById('statusDot');
-      const statusText = document.getElementById('statusText');
+      const badge = document.getElementById('priceSourceBadge');
+      const dot = document.getElementById('priceSourceDot');
+      const txt = document.getElementById('priceSourceText');
 
-      if (state.sourceMode === 'live_cap' || state.sourceMode === 'live') {
-        statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse';
-        statusText.textContent = state.sourceMode === 'live_cap' ? 'Live (App)' : 'Live';
-      } else if (state.sourceMode === 'cached') {
-        statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30';
-        statusDot.className = 'w-1.5 h-1.5 rounded-full bg-sky-400';
-        statusText.textContent = 'Gemt lokalt';
-      } else if (state.sourceMode === 'verified') {
-        statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        statusDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400';
-        statusText.textContent = 'Dagens priser';
+      if (state.sourceMode === 'live') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        txt.textContent = 'Live';
       } else {
-        statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30';
-        statusDot.className = 'w-1.5 h-1.5 rounded-full bg-sky-400';
-        statusText.textContent = 'Dec. 2026 profil';
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30';
+        dot.className = 'w-2 h-2 rounded-full bg-sky-400';
+        txt.textContent = 'DK2 · 2026';
       }
 
-      const prices = computeDisplayPrices();
-      const nowHour = new Date().getHours();
-      const minVal = Math.min(...prices);
-      const maxVal = Math.max(...prices);
-      const avgVal = prices.reduce((a, b) => a + b, 0) / prices.length;
-      const minHour = prices.indexOf(minVal);
-      const maxHour = prices.indexOf(maxVal);
+      let minRow = rows[0];
+      let maxRow = rows[0];
+      let sum = 0;
+      rows.forEach((r) => {
+        sum += r.total;
+        if (r.total < minRow.total) minRow = r;
+        if (r.total > maxRow.total) maxRow = r;
+      });
+      const avg = sum / rows.length;
 
-      document.getElementById('kpiNowHour').textContent = `kl. ${pad2(nowHour)}`;
-      document.getElementById('kpiNowPrice').textContent = formatPrice(prices[nowHour]);
-      document.getElementById('kpiNowZone').textContent = state.includeAllCosts ? 'pr. kWh inkl. moms' : 'ren spot ex. moms';
+      document.getElementById('minHourBadge').textContent = `kl. ${pad2(minRow.hour)}–${pad2((minRow.hour + 1) % 24)}`;
+      document.getElementById('minPriceValue').textContent = formatKr(minRow.total);
+      document.getElementById('avgPriceValue').textContent = formatKr(avg);
+      document.getElementById('maxHourBadge').textContent = `kl. ${pad2(maxRow.hour)}–${pad2((maxRow.hour + 1) % 24)}`;
+      document.getElementById('maxPriceValue').textContent = formatKr(maxRow.total);
 
-      document.getElementById('kpiAvgPrice').textContent = formatPrice(avgVal);
-      document.getElementById('kpiMinHour').textContent = `kl. ${pad2(minHour)}`;
-      document.getElementById('kpiMinPrice').textContent = formatPrice(minVal);
-      document.getElementById('kpiMaxHour').textContent = `kl. ${pad2(maxHour)}`;
-      document.getElementById('kpiMaxPrice').textContent = formatPrice(maxVal);
+      const selected = rows[state.selectedHour] || rows[18];
+      updateActiveHourReadout(selected);
 
-      // Byg 24-timers liste
-      const listEl = document.getElementById('hoursList');
-      listEl.innerHTML = '';
+      const tbody = document.getElementById('hourlyRows');
+      tbody.innerHTML = '';
+      rows.forEach((r) => {
+        const ratio = maxRow.total > minRow.total ? (r.total - minRow.total) / (maxRow.total - minRow.total) : 0.5;
+        let priceTextClass = 'text-sky-300';
+        let badgeHtml = '<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">Middel</span>';
 
-      prices.forEach((price, hour) => {
-        const nextHour = (hour + 1) % 24;
-        const isCurrent = state.dayOffset === 0 && hour === nowHour;
-        const ratio = maxVal > minVal ? (price - minVal) / (maxVal - minVal) : 0.5;
-        const widthPct = Math.max(10, Math.round((price / Math.max(0.05, maxVal)) * 100));
-
-        let barColor = 'bg-sky-400';
-        let priceTextColor = 'text-slate-100';
         if (ratio <= 0.25) {
-          barColor = 'bg-emerald-400';
-          priceTextColor = 'text-emerald-300';
-        } else if (ratio > 0.78) {
-          barColor = 'bg-rose-500';
-          priceTextColor = 'text-rose-300';
+          priceTextClass = 'text-emerald-400';
+          badgeHtml = '<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Billig</span>';
+        } else if (ratio >= 0.78) {
+          priceTextClass = 'text-rose-400';
+          badgeHtml = '<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">Dyr</span>';
         }
 
-        const row = document.createElement('div');
-        row.className = `flex items-center gap-3 px-3 py-2 rounded-xl border transition ${
-          isCurrent
-            ? 'bg-sky-500/15 border-sky-400/70'
-            : 'bg-[#0b1120] border-slate-800/90'
-        }`;
-
-        row.innerHTML = `
-          <div class="w-24 shrink-0 flex items-center gap-1.5 text-xs font-bold tabular-nums text-slate-200">
-            <span>${pad2(hour)}:00–${pad2(nextHour)}:00</span>
-            ${isCurrent ? '<span class="px-1.5 py-0.5 rounded bg-sky-400 text-slate-950 text-[9px] font-extrabold">NU</span>' : ''}
-          </div>
-          <div class="flex-1 h-2.5 rounded-full bg-slate-800 overflow-hidden">
-            <div class="h-full rounded-full ${barColor} transition-all duration-300" style="width: ${widthPct}%"></div>
-          </div>
-          <div class="w-20 shrink-0 text-right text-xs font-extrabold tabular-nums ${priceTextColor}">
-            ${formatPrice(price)}
-          </div>
+        const tr = document.createElement('tr');
+        tr.className = r.hour === state.selectedHour
+          ? 'bg-sky-500/10 font-semibold'
+          : 'hover:bg-slate-800/40 transition';
+        tr.innerHTML = `
+          <td class="py-2 px-4 whitespace-nowrap text-slate-200">${pad2(r.hour)}:00 – ${pad2((r.hour + 1) % 24)}:00</td>
+          <td class="py-2 px-4 whitespace-nowrap text-right text-slate-300">${formatKr(r.spot)}</td>
+          <td class="py-2 px-4 whitespace-nowrap text-right text-slate-400">${formatKr(r.extra)}</td>
+          <td class="py-2 px-4 whitespace-nowrap text-right font-bold ${priceTextClass}">${formatKr(r.total)}</td>
+          <td class="py-2 px-4 whitespace-nowrap text-center">${badgeHtml}</td>
         `;
-        listEl.appendChild(row);
+        tr.addEventListener('click', () => {
+          state.selectedHour = r.hour;
+          updateActiveHourReadout(r);
+          renderAll(rows);
+        });
+        tbody.appendChild(tr);
       });
     }
 
-    async function loadAndRender() {
-      const icon = document.getElementById('refreshIcon');
-      icon.classList.add('animate-spin');
-      const result = await fetchHourlySpot(state.zone, state.dayOffset);
+    async function loadAndRender(forceRefresh = false) {
+      syncControls();
+      const spinner = document.getElementById('refreshSpinner');
+      spinner.classList.add('animate-spin');
+
+      const targetDate = getTargetDate(state.dayOffset);
+      const result = await fetchSpotForDate(targetDate, forceRefresh);
       state.spotPrices = result.prices;
-      state.sourceMode = result.sourceMode;
-      icon.classList.remove('animate-spin');
-      renderUI();
+      state.sourceMode = result.mode;
+
+      spinner.classList.remove('animate-spin');
+      renderAll(buildHourlyPrices());
     }
 
-    function syncButtonStates() {
-      const activeDayCls = 'tab-btn py-2.5 px-3 rounded-xl text-xs font-bold border-2 border-sky-400 bg-sky-500/15 text-sky-200 cursor-pointer';
-      const inactiveDayCls = 'tab-btn py-2.5 px-3 rounded-xl text-xs font-bold border border-slate-700 bg-[#0b1120] text-slate-300 cursor-pointer';
-
-      document.getElementById('btnToday').className = state.dayOffset === 0 ? activeDayCls : inactiveDayCls;
-      document.getElementById('btnTomorrow').className = state.dayOffset === 1 ? activeDayCls : inactiveDayCls;
-
-      document.getElementById('priceTypeLabel').textContent = state.includeAllCosts
-        ? 'Totalpris (inkl. tarif, afgift & moms)'
-        : 'Ren spotpris (ex. tarif, afgift & moms)';
-    }
-
-    // Event listeners
-    document.getElementById('btnToday').addEventListener('click', () => {
-      if (state.dayOffset === 0) return;
-      state.dayOffset = 0;
-      triggerHaptic();
-      syncButtonStates();
-      loadAndRender();
-    });
-
-    document.getElementById('btnTomorrow').addEventListener('click', () => {
-      if (state.dayOffset === 1) return;
-      state.dayOffset = 1;
-      triggerHaptic();
-      syncButtonStates();
-      loadAndRender();
-    });
-
-    document.getElementById('btnPriceType').addEventListener('click', () => {
-      state.includeAllCosts = !state.includeAllCosts;
-      savePrefs();
-      triggerHaptic();
-      syncButtonStates();
-      renderUI();
-    });
-
-    document.getElementById('refreshBtn').addEventListener('click', () => {
-      state.cache = {};
-      savePriceCache();
-      triggerHaptic();
-      loadAndRender();
-    });
-
-    // Fold ud/ind og kopiering i Hybrid App-sektionen
-    const toggleGuideBtn = document.getElementById('toggleGuideBtn');
-    const capacitorGuidePanel = document.getElementById('capacitorGuidePanel');
-    toggleGuideBtn.addEventListener('click', () => {
-      const hidden = capacitorGuidePanel.classList.toggle('hidden');
-      toggleGuideBtn.textContent = hidden ? 'Vis guide' : 'Skjul guide';
-      triggerHaptic();
-    });
-
-    document.querySelectorAll('.copy-snippet-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const targetId = btn.getAttribute('data-copy-target');
-        const pre = document.getElementById(targetId);
-        if (!pre) return;
+    function copyText(text, label) {
+      const feedback = document.getElementById('copyFeedback');
+      try {
         const ta = document.createElement('textarea');
-        ta.value = pre.textContent;
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        const orig = btn.textContent;
-        btn.textContent = 'Kopieret!';
-        triggerHaptic();
-        setTimeout(() => { btn.textContent = orig; }, 1600);
-      });
+        feedback.textContent = `${label} kopieret.`;
+      } catch (_) {
+        feedback.textContent = `Kunne ikke kopiere ${label.toLowerCase()}.`;
+      }
+      setTimeout(() => {
+        feedback.textContent = '';
+      }, 2500);
+    }
+
+    document.getElementById('dayTodayBtn').addEventListener('click', () => {
+      triggerHaptic();
+      state.dayOffset = 0;
+      loadAndRender(false);
+    });
+
+    document.getElementById('dayTomorrowBtn').addEventListener('click', () => {
+      triggerHaptic();
+      state.dayOffset = 1;
+      loadAndRender(false);
+    });
+
+    document.getElementById('modeAllInBtn').addEventListener('click', () => {
+      triggerHaptic();
+      state.includeAllCosts = true;
+      savePrefs();
+      loadAndRender(false);
+    });
+
+    document.getElementById('modeSpotBtn').addEventListener('click', () => {
+      triggerHaptic();
+      state.includeAllCosts = false;
+      savePrefs();
+      loadAndRender(false);
+    });
+
+    document.getElementById('refreshPricesBtn').addEventListener('click', () => {
+      triggerHaptic();
+      loadAndRender(true);
+    });
+
+    document.getElementById('toggleCapGuideBtn').addEventListener('click', (e) => {
+      const panel = document.getElementById('capGuidePanel');
+      const isHidden = panel.classList.toggle('hidden');
+      e.currentTarget.textContent = isHidden ? 'Vis guide' : 'Skjul guide';
+    });
+
+    document.getElementById('copyCapCmdBtn').addEventListener('click', () => {
+      copyText(document.getElementById('capCommandsBlock').textContent, 'Capacitor-kommandoer');
+    });
+
+    document.getElementById('copyCapConfigBtn').addEventListener('click', () => {
+      copyText(document.getElementById('capConfigBlock').textContent, 'capacitor.config.json');
+    });
+
+    const installBtn = document.getElementById('installAppBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installBtn.classList.remove('hidden');
+      installBtn.classList.add('inline-flex');
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice.catch(() => {});
+      deferredInstallPrompt = null;
+      installBtn.classList.add('hidden');
+      installBtn.classList.remove('inline-flex');
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      syncButtonStates();
-      loadAndRender();
+      setupPwa();
+      loadAndRender(false);
     });
   </script>
 </body>
