@@ -154,6 +154,54 @@
       <div id="hoursList" class="space-y-1.5"></div>
     </section>
 
+    <!-- Hybrid / Nativ App guide & Capacitor konfigurationsfiler -->
+    <section class="app-card p-4 shadow-xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+          <h2 class="text-sm font-bold text-white">Hybrid / Nativ App (Android &amp; iOS)</h2>
+        </div>
+        <button id="toggleGuideBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-sky-300 border border-slate-700 cursor-pointer">
+          Vis guide
+        </button>
+      </div>
+      <p class="text-xs text-slate-400">
+        Pak denne fil direkte ind i <strong class="text-slate-200">Capacitor</strong> for at bygge en ægte Android (<code>.apk</code>) eller iOS-app med CORS-fri live elpriser og haptisk feedback.
+      </p>
+
+      <div id="capacitorGuidePanel" class="hidden space-y-3 pt-2 border-t border-slate-800">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-semibold text-slate-300">1. Terminal-kommandoer (læg filen i <code class="text-sky-300">www/index.html</code>)</span>
+            <button type="button" data-copy-target="cmdSnippet" class="copy-snippet-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-sky-300 border border-slate-700 cursor-pointer">Kopiér</button>
+          </div>
+          <pre id="cmdSnippet" class="app-subcard p-2.5 text-[11px] text-slate-200 overflow-x-auto font-mono leading-relaxed">npm init -y
+npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/ios @capacitor/haptics
+npx cap init "Kun Timepriser" "dk.timepriser.app" --web-dir www
+npx cap add android
+npx cap sync
+npx cap open android</pre>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[11px] font-semibold text-slate-300">2. <code class="text-sky-300">capacitor.config.json</code> (aktiverer nativ HTTP)</span>
+            <button type="button" data-copy-target="capConfigSnippet" class="copy-snippet-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-[11px] font-semibold text-sky-300 border border-slate-700 cursor-pointer">Kopiér</button>
+          </div>
+          <pre id="capConfigSnippet" class="app-subcard p-2.5 text-[11px] text-slate-200 overflow-x-auto font-mono leading-relaxed">{
+  "appId": "dk.timepriser.app",
+  "appName": "Kun Timepriser",
+  "webDir": "www",
+  "plugins": {
+    "CapacitorHttp": {
+      "enabled": true
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <script>
@@ -517,6 +565,33 @@
       savePriceCache();
       triggerHaptic();
       loadAndRender();
+    });
+
+    // Fold ud/ind og kopiering i Hybrid App-sektionen
+    const toggleGuideBtn = document.getElementById('toggleGuideBtn');
+    const capacitorGuidePanel = document.getElementById('capacitorGuidePanel');
+    toggleGuideBtn.addEventListener('click', () => {
+      const hidden = capacitorGuidePanel.classList.toggle('hidden');
+      toggleGuideBtn.textContent = hidden ? 'Vis guide' : 'Skjul guide';
+      triggerHaptic();
+    });
+
+    document.querySelectorAll('.copy-snippet-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const pre = document.getElementById(targetId);
+        if (!pre) return;
+        const ta = document.createElement('textarea');
+        ta.value = pre.textContent;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        const orig = btn.textContent;
+        btn.textContent = 'Kopieret!';
+        triggerHaptic();
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      });
     });
 
     window.addEventListener('DOMContentLoaded', () => {
