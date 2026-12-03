@@ -111,26 +111,6 @@
       </div>
     </section>
 
-    <!-- Søjlediagram over alle 24 timer -->
-    <section class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-white">Timepriser (00:00 – 23:00)</h2>
-          <p id="priceModeSubtitle" class="text-xs sm:text-sm text-slate-400">DK2 · Radius vintertarif, elvarmeafgift, Energinet, 3 øre tillæg og 25 % moms</p>
-        </div>
-        <div class="flex items-center gap-3 text-xs font-medium text-slate-300">
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-400"></span> Billig</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-sky-400"></span> Middel</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-rose-500"></span> Dyr</span>
-        </div>
-      </div>
-
-      <div class="px-4 py-2.5 mb-4 rounded-xl bg-[#0b1120] border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-        <span class="text-slate-300">Valgt time: <strong id="activeHourLabel" class="text-sky-400">18:00 – 19:00</strong></span>
-        <span class="text-slate-300">Pris: <strong id="activeHourPrice" class="text-white text-base">0,00 kr./kWh</strong></span>
-      </div>
-    </section>
-
     <!-- Komplet 24-timers liste -->
     <section class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
       <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
@@ -142,10 +122,8 @@
           <thead>
             <tr class="bg-[#0b1120] border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
               <th class="py-2.5 px-4">Tidsrum</th>
-              <th class="py-2.5 px-4 text-right">Spotpris</th>
-              <th class="py-2.5 px-4 text-right">Tillæg &amp; moms</th>
+              <th class="py-2.5 px-4 w-1/2">Farvegraf</th>
               <th class="py-2.5 px-4 text-right">Totalpris</th>
-              <th class="py-2.5 px-4 text-center">Niveau</th>
             </tr>
           </thead>
           <tbody id="hourlyRows" class="divide-y divide-slate-800/70 text-sm"></tbody>
@@ -490,15 +468,24 @@ npx cap add android && npx cap sync && npx cap open android</pre>
         ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
         : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
 
-      document.getElementById('runtimeModeBadge').textContent = isCapacitorNative() ? 'NATIV APP · DK2' : 'PWA · DK2';
-      document.getElementById('priceModeSubtitle').textContent = state.includeAllCosts
-        ? 'DK2 · Radius vintertarif, elvarmeafgift (0,8 øre), Energinet (13,5 øre), 3 øre tillæg og 25 % moms'
-        : 'DK2 · Viser alene spotprisen pr. kWh (uden nettarif, afgifter eller moms)';
+      const runtimeBadgeEl = document.getElementById('runtimeModeBadge');
+      if (runtimeBadgeEl) {
+        runtimeBadgeEl.textContent = isCapacitorNative() ? 'NATIV APP · DK2' : 'PWA · DK2';
+      }
+
+      const subtitleEl = document.getElementById('priceModeSubtitle');
+      if (subtitleEl) {
+        subtitleEl.textContent = state.includeAllCosts
+          ? 'DK2 · Radius vintertarif, elvarmeafgift (0,8 øre), Energinet (13,5 øre), 3 øre tillæg og 25 % moms'
+          : 'DK2 · Viser alene spotprisen pr. kWh (uden nettarif, afgifter eller moms)';
+      }
     }
 
     function updateActiveHourReadout(item) {
-      document.getElementById('activeHourLabel').textContent = `${pad2(item.hour)}:00 – ${pad2((item.hour + 1) % 24)}:00`;
-      document.getElementById('activeHourPrice').textContent = `${formatKr(item.total)}/kWh`;
+      const labelEl = document.getElementById('activeHourLabel');
+      const priceEl = document.getElementById('activeHourPrice');
+      if (labelEl) labelEl.textContent = `${pad2(item.hour)}:00 – ${pad2((item.hour + 1) % 24)}:00`;
+      if (priceEl) priceEl.textContent = `${formatKr(item.total)}/kWh`;
     }
 
     function renderAll(rows) {
@@ -513,12 +500,12 @@ npx cap add android && npx cap sync && npx cap open android</pre>
 
       if (state.sourceMode === 'live') {
         badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        txt.textContent = 'Live';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        txt.textContent = 'Live API';
       } else {
         badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30';
         dot.className = 'w-2 h-2 rounded-full bg-sky-400';
-        txt.textContent = 'DK2 · 2026';
+        txt.textContent = 'DK2 · 3.–4. dec';
       }
 
       let minRow = rows[0];
@@ -544,15 +531,20 @@ npx cap add android && npx cap sync && npx cap open android</pre>
       tbody.innerHTML = '';
       rows.forEach((r) => {
         const ratio = maxRow.total > minRow.total ? (r.total - minRow.total) / (maxRow.total - minRow.total) : 0.5;
+        const clampedRatio = Math.max(0, Math.min(1, ratio));
+        const widthPct = Math.max(12, Math.round(15 + clampedRatio * 85));
         let priceTextClass = 'text-sky-300';
-        let badgeHtml = '<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30">Middel</span>';
+        let barColorClass = 'bg-sky-400';
 
-        if (ratio <= 0.25) {
+        if (clampedRatio <= 0.25) {
           priceTextClass = 'text-emerald-400';
-          badgeHtml = '<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Billig</span>';
-        } else if (ratio >= 0.78) {
+          barColorClass = 'bg-emerald-400';
+        } else if (clampedRatio >= 0.78) {
           priceTextClass = 'text-rose-400';
-          badgeHtml = '<span class="inline-block px-2 py-0.5 rounded-full text-xs font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">Dyr</span>';
+          barColorClass = 'bg-rose-500';
+        } else if (clampedRatio >= 0.52) {
+          priceTextClass = 'text-amber-300';
+          barColorClass = 'bg-amber-400';
         }
 
         const tr = document.createElement('tr');
@@ -561,10 +553,12 @@ npx cap add android && npx cap sync && npx cap open android</pre>
           : 'hover:bg-slate-800/40 transition';
         tr.innerHTML = `
           <td class="py-2 px-4 whitespace-nowrap text-slate-200">${pad2(r.hour)}:00 – ${pad2((r.hour + 1) % 24)}:00</td>
-          <td class="py-2 px-4 whitespace-nowrap text-right text-slate-300">${formatKr(r.spot)}</td>
-          <td class="py-2 px-4 whitespace-nowrap text-right text-slate-400">${formatKr(r.extra)}</td>
+          <td class="py-2 px-4 align-middle">
+            <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden">
+              <div class="h-full rounded-full ${barColorClass} transition-all duration-200" style="width: ${widthPct}%"></div>
+            </div>
+          </td>
           <td class="py-2 px-4 whitespace-nowrap text-right font-bold ${priceTextClass}">${formatKr(r.total)}</td>
-          <td class="py-2 px-4 whitespace-nowrap text-center">${badgeHtml}</td>
         `;
         tr.addEventListener('click', () => {
           state.selectedHour = r.hour;
