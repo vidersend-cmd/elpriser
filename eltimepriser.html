@@ -25,40 +25,149 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
 
-  <!-- Topbjælke med dato, live-status, installer-knap og opdater -->
+  <!-- Mobil-topbjælke med MJ-hjerte-logo og Menu-knap -->
   <header class="bg-[#0d1322]/95 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="runtimeModeBadge" class="hidden items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">
-          PWA · DK2
-        </span>
-        <span id="dateHeading" class="text-sm sm:text-base font-bold text-white truncate">
-          fredag den 4. december 2026
-        </span>
-      </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="installAppBtn" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- MJ-hjerte-logo -->
+      <a href="mobil-hjemmeside.html" class="flex items-center gap-2.5 min-w-0 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500/20 via-pink-500/15 to-sky-500/20 border border-rose-400/30 flex items-center justify-center shadow-md shadow-rose-500/15 shrink-0 group-active:scale-95 transition">
+          <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="mjHeartGradEl" x1="6" y1="9" x2="34" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="55%" stop-color="#e11d48" />
+                <stop offset="100%" stop-color="#9f1239" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M20 32C20 32 8.5 24.6 8.5 16.2C8.5 12.7 11.2 10 14.5 10C16.7 10 18.7 11.1 20 12.9C21.3 11.1 23.3 10 25.5 10C28.8 10 31.5 12.7 31.5 16.2C31.5 24.6 20 32 20 32Z"
+              fill="url(#mjHeartGradEl)"
+              stroke="#fda4af"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12.8 22V15.5L15.6 19.2L18.4 15.5V22"
+              stroke="#ffffff"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M25.2 15.5V20C25.2 21.2 24.3 22 23 22C22.1 22 21.4 21.5 21.1 20.8"
+              stroke="#ffffff"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="25.2" cy="13.4" r="1" fill="#ffffff" />
           </svg>
-          Installer app
-        </button>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-extrabold text-white tracking-tight truncate">MJ Mobilside</div>
+          <div class="text-[11px] text-sky-400 font-medium truncate">Elpriser (DK2)</div>
+        </div>
+      </a>
 
-        <span id="priceSourceBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-          <span id="priceSourceDot" class="w-2 h-2 rounded-full bg-sky-400"></span>
-          <span id="priceSourceText">Indlæser</span>
-        </span>
+      <!-- Menu-knap -->
+      <button
+        id="elMenuToggleBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="elMobileDrawer"
+        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white border border-slate-700 text-xs font-bold transition cursor-pointer shadow-sm shrink-0"
+      >
+        <svg id="elMenuOpenIcon" class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="elMenuCloseIcon" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        <span id="elMenuBtnLabel">Menu</span>
+      </button>
+    </div>
 
-        <button id="refreshPricesBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-          <svg id="refreshSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          Opdater
-        </button>
+    <!-- Sekundær statuslinje med dato og opdater-knap -->
+    <div class="border-t border-slate-800/80 bg-[#0b1120]/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="runtimeModeBadge" class="hidden items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">
+            PWA · DK2
+          </span>
+          <span id="dateHeading" class="text-xs sm:text-sm font-bold text-slate-200 truncate">
+            fredag den 4. december 2026
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="installAppBtn" type="button" class="hidden items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+            </svg>
+            Installer app
+          </button>
+
+          <span id="priceSourceBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+            <span id="priceSourceDot" class="w-2 h-2 rounded-full bg-sky-400"></span>
+            <span id="priceSourceText">Indlæser</span>
+          </span>
+
+          <button id="refreshPricesBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+            <svg id="refreshSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Opdater
+          </button>
+        </div>
       </div>
     </div>
   </header>
+
+  <!-- Mørk baggrund når menuen er åben -->
+  <div id="elDrawerBackdrop" class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs hidden transition-opacity"></div>
+
+  <!-- Udtræksmenu (Slide-in Drawer) -->
+  <aside
+    id="elMobileDrawer"
+    aria-label="Hovedmenu"
+    class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[82vw] bg-[#0f172a] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+  >
+    <div class="space-y-6">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <span class="text-sm font-extrabold uppercase tracking-wider text-sky-400">Navigation</span>
+        <button
+          id="elDrawerCloseBtn"
+          type="button"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer"
+          aria-label="Luk menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="space-y-2">
+        <a href="mobil-hjemmeside.html" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white border border-transparent transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>Forside</span>
+        </a>
+
+        <a href="eltimepriser.html" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>Elpriser</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-slate-800 text-xs text-slate-400">
+      Tryk på et menupunkt for at skifte side.
+    </div>
+  </aside>
 
   <!-- Hovedindhold -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 md:pb-8 space-y-6">
@@ -644,6 +753,43 @@
       deferredInstallPrompt = null;
       installBtn.classList.add('hidden');
       installBtn.classList.remove('inline-flex');
+    });
+
+    // Udtræksmenu i topbjælken
+    const elMenuToggleBtn = document.getElementById('elMenuToggleBtn');
+    const elDrawerCloseBtn = document.getElementById('elDrawerCloseBtn');
+    const elDrawerBackdrop = document.getElementById('elDrawerBackdrop');
+    const elMobileDrawer = document.getElementById('elMobileDrawer');
+    const elMenuOpenIcon = document.getElementById('elMenuOpenIcon');
+    const elMenuCloseIcon = document.getElementById('elMenuCloseIcon');
+    const elMenuBtnLabel = document.getElementById('elMenuBtnLabel');
+    let isElMenuOpen = false;
+
+    function setElMenuState(open) {
+      isElMenuOpen = Boolean(open);
+      elMenuToggleBtn.setAttribute('aria-expanded', String(isElMenuOpen));
+      if (isElMenuOpen) {
+        elMobileDrawer.classList.remove('translate-x-full');
+        elMobileDrawer.classList.add('translate-x-0');
+        elDrawerBackdrop.classList.remove('hidden');
+        elMenuOpenIcon.classList.add('hidden');
+        elMenuCloseIcon.classList.remove('hidden');
+        elMenuBtnLabel.textContent = 'Luk';
+      } else {
+        elMobileDrawer.classList.add('translate-x-full');
+        elMobileDrawer.classList.remove('translate-x-0');
+        elDrawerBackdrop.classList.add('hidden');
+        elMenuOpenIcon.classList.remove('hidden');
+        elMenuCloseIcon.classList.add('hidden');
+        elMenuBtnLabel.textContent = 'Menu';
+      }
+    }
+
+    elMenuToggleBtn.addEventListener('click', () => setElMenuState(!isElMenuOpen));
+    elDrawerCloseBtn.addEventListener('click', () => setElMenuState(false));
+    elDrawerBackdrop.addEventListener('click', () => setElMenuState(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isElMenuOpen) setElMenuState(false);
     });
 
     window.addEventListener('DOMContentLoaded', () => {
