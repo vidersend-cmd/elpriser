@@ -24,7 +24,7 @@
   <header class="sticky top-0 z-30 bg-[#0d1322]/95 backdrop-blur border-b border-slate-800 pt-[env(safe-area-inset-top)]">
     <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <!-- Logo / Titel med MJ-monogram i hjerte -->
-      <a href="#forside" data-page="forside" class="brand-home flex items-center gap-2.5 min-w-0 group">
+      <a href="index.html" class="flex items-center gap-2.5 min-w-0 group">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500/20 via-pink-500/15 to-sky-500/20 border border-rose-400/30 flex items-center justify-center shadow-md shadow-rose-500/15 shrink-0 group-active:scale-95 transition">
           <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <defs>
@@ -112,12 +112,12 @@
 
       <!-- Menupunkter -->
       <nav class="space-y-2">
-        <button type="button" data-page="forside" class="drawer-link w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition cursor-pointer">
+        <a href="index.html" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition cursor-pointer">
           <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
           </svg>
           <span>Forside</span>
-        </button>
+        </a>
 
         <a href="eltimepriser.html" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white border border-transparent transition cursor-pointer">
           <span class="flex items-center gap-3">
@@ -201,47 +201,9 @@
       </div>
     </section>
 
-    <!-- Side 2: Elpriser -->
-    <section id="page-elpriser" class="page-view hidden space-y-4">
-      <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <h2 class="text-xl font-extrabold text-white">Elpriser (DK2)</h2>
-          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
-            Inkl. tarif &amp; moms
-          </span>
-        </div>
-        <p class="text-sm text-slate-300 leading-relaxed">
-          Her kan du hurtigt tjekke dagens elpriser time for time, så du nemt kan planlægge strømforbruget i de billigste timer.
-        </p>
-        <div class="grid grid-cols-2 gap-3">
-          <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-emerald-500/30">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Billigste time</div>
-            <div class="text-lg font-extrabold text-white mt-0.5">03:00 – 04:00</div>
-            <div class="text-xs text-emerald-300 mt-0.5">Lavlast om natten</div>
-          </div>
-          <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-rose-500/30">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Dyreste time</div>
-            <div class="text-lg font-extrabold text-white mt-0.5">18:00 – 19:00</div>
-            <div class="text-xs text-rose-300 mt-0.5">Spidslast (17–21)</div>
-          </div>
-        </div>
-        <a href="eltimepriser.html" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-extrabold transition cursor-pointer">
-          <span>Åbn fuld timeprisoversigt</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
-        </a>
-      </div>
-    </section>
-
   </main>
 
   <script>
-    const PAGE_TITLES = {
-      forside: 'Forside',
-      elpriser: 'Elpriser'
-    };
-
     const menuToggleBtn = document.getElementById('menuToggleBtn');
     const drawerCloseBtn = document.getElementById('drawerCloseBtn');
     const drawerBackdrop = document.getElementById('drawerBackdrop');
@@ -249,7 +211,6 @@
     const menuOpenIcon = document.getElementById('menuOpenIcon');
     const menuCloseIcon = document.getElementById('menuCloseIcon');
     const menuBtnLabel = document.getElementById('menuBtnLabel');
-    const activeSectionSubtitle = document.getElementById('activeSectionSubtitle');
 
     let isMenuOpen = false;
 
@@ -274,36 +235,9 @@
       }
     }
 
-    function navigateTo(pageKey) {
-      const targetKey = PAGE_TITLES[pageKey] ? pageKey : 'forside';
-      document.querySelectorAll('.page-view').forEach((sec) => {
-        sec.classList.toggle('hidden', sec.id !== `page-${targetKey}`);
-      });
-      if (activeSectionSubtitle) {
-        activeSectionSubtitle.textContent = PAGE_TITLES[targetKey];
-      }
-      document.querySelectorAll('.drawer-link').forEach((link) => {
-        const active = link.dataset.page === targetKey;
-        link.className = active
-          ? 'drawer-link w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition cursor-pointer'
-          : 'drawer-link w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white border border-transparent transition cursor-pointer';
-      });
-      setMenuState(false);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
     menuToggleBtn.addEventListener('click', () => setMenuState(!isMenuOpen));
     drawerCloseBtn.addEventListener('click', () => setMenuState(false));
     drawerBackdrop.addEventListener('click', () => setMenuState(false));
-
-    document.querySelectorAll('.drawer-link, .brand-home').forEach((el) => {
-      el.addEventListener('click', (e) => {
-        if (el.dataset.page) {
-          e.preventDefault();
-          navigateTo(el.dataset.page);
-        }
-      });
-    });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && isMenuOpen) {
@@ -316,6 +250,7 @@
       'janeslangerup@hotmail.com': 'Seasalt+999'
     };
     const REMEMBER_LOGIN_KEY = 'mj_mobilside_remembered_user_v1';
+    const SESSION_LOGIN_KEY = 'mj_mobilside_session_user_v1';
 
     const loginForm = document.getElementById('loginForm');
     const loginCard = document.getElementById('loginCard');
@@ -332,7 +267,7 @@
     }
 
     try {
-      const savedEmail = localStorage.getItem(REMEMBER_LOGIN_KEY);
+      const savedEmail = localStorage.getItem(REMEMBER_LOGIN_KEY) || sessionStorage.getItem(SESSION_LOGIN_KEY);
       if (savedEmail && ALLOWED_USERS[savedEmail.toLowerCase()]) {
         showLoggedInState(savedEmail.toLowerCase());
       }
@@ -350,6 +285,7 @@
       }
 
       try {
+        sessionStorage.setItem(SESSION_LOGIN_KEY, emailInput);
         if (rememberLoginCheckbox && rememberLoginCheckbox.checked) {
           localStorage.setItem(REMEMBER_LOGIN_KEY, emailInput);
         } else {
@@ -365,6 +301,7 @@
     document.getElementById('logoutBtn').addEventListener('click', () => {
       try {
         localStorage.removeItem(REMEMBER_LOGIN_KEY);
+        sessionStorage.removeItem(SESSION_LOGIN_KEY);
       } catch (_) {}
       loggedInCard.classList.add('hidden');
       loginCard.classList.remove('hidden');
