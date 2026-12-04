@@ -190,11 +190,11 @@
     <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
       <div class="bg-[#111827] border border-sky-500/30 rounded-2xl p-4 shadow-lg">
         <div class="flex items-center justify-between text-xs font-semibold text-sky-400 uppercase tracking-wider mb-1">
-          <span>Forbrug jan–nov</span>
-          <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">2026</span>
+          <span>Samlet elmåler 2026</span>
+          <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">t.o.m. 3/12</span>
         </div>
-        <div id="ytdKwhValue" class="text-2xl sm:text-3xl font-extrabold text-white">13.676,60 kWh</div>
-        <div id="ytdCostEstimate" class="text-xs text-slate-400 mt-1">Estimeret udgift: 22.815 kr.</div>
+        <div id="ytdKwhValue" class="text-2xl sm:text-3xl font-extrabold text-white">13.857,60 kWh</div>
+        <div id="ytdCostEstimate" class="text-xs text-slate-400 mt-1">Estimeret udgift: 23.222 kr.</div>
       </div>
 
       <div class="bg-[#111827] border border-emerald-500/30 rounded-2xl p-4 shadow-lg">
@@ -213,6 +213,80 @@
         </div>
         <div id="maxMonthValue" class="text-2xl sm:text-3xl font-extrabold text-amber-300">3.171,32 kWh</div>
         <div class="text-xs text-slate-400 mt-1">Vinterspids</div>
+      </div>
+    </section>
+
+    <!-- Clivet Varmepumpe (SmartHome-data t.o.m. 3. dec. 2026) -->
+    <section id="sectionHeatPump" class="bg-[#111827] border border-teal-500/30 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-white">Clivet Varmepumpe (SmartHome)</h2>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-500/15 text-teal-300 border border-teal-500/30">
+              ~16 kW · t.o.m. 3. dec. 2026
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Varmepumpens eget elforbrug aflæst i SmartHome-appen (fordelt på Opvarmning, Varmt brugsvand og Andre)
+          </p>
+        </div>
+
+        <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800">
+          <button id="hpPeriodYearBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-400 text-slate-950 transition cursor-pointer">
+            2026 i alt
+          </button>
+          <button id="hpPeriodDecBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+            1.–3. dec.
+          </button>
+          <button id="hpPeriodDayBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+            3. dec.
+          </button>
+        </div>
+      </div>
+
+      <!-- Hovedtal + fordeling -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-teal-500/30">
+          <div id="hpTotalLabel" class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Varmepumpe 2026</div>
+          <div id="hpTotalValue" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">10.572,00 kWh</div>
+          <div id="hpTotalShare" class="text-[11px] text-teal-300 mt-0.5">76,3 % af elmåleren</div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-slate-800">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Opvarmning</div>
+          <div id="hpHeatValue" class="text-xl sm:text-2xl font-extrabold text-emerald-300 mt-0.5">8.880,60 kWh</div>
+          <div id="hpHeatPct" class="text-[11px] text-slate-400 mt-0.5">84,0 % af VP-forbrug</div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-slate-800">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">DHW (Varmt vand)</div>
+          <div id="hpDhwValue" class="text-xl sm:text-2xl font-extrabold text-sky-300 mt-0.5">739,51 kWh</div>
+          <div id="hpDhwPct" class="text-[11px] text-slate-400 mt-0.5">7,0 % · 200 L VVB</div>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-slate-800">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Andre (Standby/Pumper)</div>
+          <div id="hpOtherValue" class="text-xl sm:text-2xl font-extrabold text-indigo-300 mt-0.5">951,89 kWh</div>
+          <div id="hpOtherPct" class="text-[11px] text-slate-400 mt-0.5">9,0 % af VP-forbrug</div>
+        </div>
+      </div>
+
+      <!-- Visuel fordelingsbjælke + sammenligning med husholdning -->
+      <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-slate-800 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-semibold text-slate-200">Fordeling af varmepumpens forbrug:</span>
+          <span id="hpHouseholdCompare" class="text-slate-400">Øvrig husholdning i 2026: <strong class="text-slate-200">~3.285,60 kWh</strong> (23,7 %)</span>
+        </div>
+        <div class="w-full h-3.5 rounded-full bg-slate-800 overflow-hidden flex">
+          <div id="hpBarHeat" class="h-full bg-emerald-400 transition-all duration-300" style="width: 84%"></div>
+          <div id="hpBarDhw" class="h-full bg-sky-400 transition-all duration-300" style="width: 7%"></div>
+          <div id="hpBarOther" class="h-full bg-indigo-400 transition-all duration-300" style="width: 9%"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-300">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Opvarmning</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> DHW (Varmt brugsvand)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span> Andre</span>
+        </div>
       </div>
     </section>
 
@@ -266,7 +340,7 @@
           </label>
           <input id="eloverblikFileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
           <button id="resetConsumptionBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition cursor-pointer">
-            Nulstil til 30. nov. filer
+            Nulstil til seneste data
           </button>
         </div>
       </div>
@@ -285,14 +359,14 @@
             <option value="7">August</option>
             <option value="8">September</option>
             <option value="9">Oktober</option>
-            <option value="10" selected>November</option>
-            <option value="11">December</option>
+            <option value="10">November</option>
+            <option value="11" selected>December</option>
           </select>
         </div>
 
         <div>
           <label for="kwhInput" class="block text-xs font-semibold text-slate-300 mb-1">Forbrug (kWh)</label>
-          <input id="kwhInput" type="number" step="0.01" min="0" required placeholder="f.eks. 1630.30" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <input id="kwhInput" type="number" step="0.01" min="0" required placeholder="f.eks. 181.00" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
         </div>
 
         <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 text-sm font-extrabold transition cursor-pointer">
@@ -351,10 +425,10 @@
   </nav>
 
   <script>
-    const CONSUMPTION_STORAGE_KEY = 'mj_mobilside_consumption_2026_v3';
-    const HOURLY_PROFILE_STORAGE_KEY = 'mj_mobilside_hourly_2026_v3';
+    const CONSUMPTION_STORAGE_KEY = 'mj_mobilside_consumption_2026_v4';
+    const HOURLY_PROFILE_STORAGE_KEY = 'mj_mobilside_hourly_2026_v4';
 
-    // Præcise månedstal fra "stue Forbrug og produktion mdn - 30-11.xlsx"
+    // Præcise månedstal fra Eloverblik (jan-nov) + SmartHome VP-data (1.-3. dec.)
     const DEFAULT_MONTHLY_DATA = [
       { label: 'Jan', fullName: 'Januar', kwh: 3171.32, avgPrice: 1.45, note: '01-01 – 01-02' },
       { label: 'Feb', fullName: 'Februar', kwh: 2576.28, avgPrice: 1.51, note: '01-02 – 01-03' },
@@ -367,8 +441,36 @@
       { label: 'Sep', fullName: 'September', kwh: 612.16, avgPrice: 2.02, note: '01-09 – 01-10' },
       { label: 'Okt', fullName: 'Oktober', kwh: 971.69, avgPrice: 2.33, note: '01-10 – 01-11' },
       { label: 'Nov', fullName: 'November', kwh: 1630.30, avgPrice: 2.15, note: 'Komplet 01-11 – 01-12' },
-      { label: 'Dec', fullName: 'December', kwh: 0, avgPrice: 2.25, note: 'Afventer aflæsning' }
+      { label: 'Dec', fullName: 'December', kwh: 181.00, avgPrice: 2.25, note: 'VP 1.–3. dec. (SmartHome)' }
     ];
+
+    // Clivet Varmepumpe data aflæst fra SmartHome-screenshots (04-12-2026)
+    const HEATPUMP_SMARTHOME_DATA = {
+      year: {
+        label: 'Varmepumpe 2026',
+        total: 10572.00,
+        heating: 8880.60,
+        dhw: 739.51,
+        other: 951.89,
+        compareNote: 'Øvrig husholdning i 2026: <strong class="text-slate-200">~3.285,60 kWh</strong> (23,7 % af elmåleren)'
+      },
+      dec: {
+        label: 'VP 1.–3. dec. 2026',
+        total: 181.00,
+        heating: 153.00,
+        dhw: 18.00,
+        other: 10.00,
+        compareNote: 'Gennemsnit 1.–3. dec.: <strong class="text-slate-200">60,33 kWh/døgn</strong> (Opvarmning 51,0 kWh/døgn)'
+      },
+      day: {
+        label: 'VP 3. dec. 2026',
+        total: 64.00,
+        heating: 54.00,
+        dhw: 8.00,
+        other: 2.00,
+        compareNote: '3. dec. 2026: <strong class="text-slate-200">54,00 kWh</strong> varme + <strong class="text-sky-300">8,00 kWh</strong> varmt vand + <strong class="text-indigo-300">2,00 kWh</strong> øvrigt'
+      }
+    };
 
     // Præcise gennemsnitlige timeprofiler (kWh/t) fra "stueplan Forbrug og produktion time - 30-11.xlsx"
     const DEFAULT_HOURLY_PROFILES = {
@@ -429,6 +531,7 @@
     let hourlyProfiles = loadHourlyProfiles();
     let activeHourlyKey = 'nov';
     let selectedProfileHour = 18;
+    let activeHpPeriod = 'year';
 
     function formatKwh(val) {
       return `${Number(val).toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kWh`;
@@ -436,6 +539,43 @@
 
     function pad2(n) {
       return String(n).padStart(2, '0');
+    }
+
+    function renderHeatPumpSection() {
+      const data = HEATPUMP_SMARTHOME_DATA[activeHpPeriod] || HEATPUMP_SMARTHOME_DATA.year;
+      const meterTotal = monthlyData.reduce((s, m) => s + m.kwh, 0);
+
+      ['year', 'dec', 'day'].forEach((key) => {
+        const btn = document.getElementById(`hpPeriod${key.charAt(0).toUpperCase() + key.slice(1)}Btn`);
+        if (!btn) return;
+        btn.className = activeHpPeriod === key
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-400 text-slate-950 transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+      });
+
+      const heatPct = data.total > 0 ? (data.heating / data.total) * 100 : 0;
+      const dhwPct = data.total > 0 ? (data.dhw / data.total) * 100 : 0;
+      const otherPct = data.total > 0 ? (data.other / data.total) * 100 : 0;
+
+      document.getElementById('hpTotalLabel').textContent = data.label;
+      document.getElementById('hpTotalValue').textContent = formatKwh(data.total);
+      document.getElementById('hpTotalShare').textContent = activeHpPeriod === 'year' && meterTotal > 0
+        ? `${((data.total / meterTotal) * 100).toLocaleString('da-DK', { maximumFractionDigits: 1 })} % af elmåleren`
+        : '100 % varmepumpedrift';
+
+      document.getElementById('hpHeatValue').textContent = formatKwh(data.heating);
+      document.getElementById('hpHeatPct').textContent = `${heatPct.toLocaleString('da-DK', { maximumFractionDigits: 1 })} % af VP-forbrug`;
+
+      document.getElementById('hpDhwValue').textContent = formatKwh(data.dhw);
+      document.getElementById('hpDhwPct').textContent = `${dhwPct.toLocaleString('da-DK', { maximumFractionDigits: 1 })} % · 200 L VVB`;
+
+      document.getElementById('hpOtherValue').textContent = formatKwh(data.other);
+      document.getElementById('hpOtherPct').textContent = `${otherPct.toLocaleString('da-DK', { maximumFractionDigits: 1 })} % af VP-forbrug`;
+
+      document.getElementById('hpBarHeat').style.width = `${heatPct.toFixed(1)}%`;
+      document.getElementById('hpBarDhw').style.width = `${dhwPct.toFixed(1)}%`;
+      document.getElementById('hpBarOther').style.width = `${otherPct.toFixed(1)}%`;
+      document.getElementById('hpHouseholdCompare').innerHTML = data.compareNote;
     }
 
     function renderHourlyProfile() {
@@ -516,20 +656,20 @@
     function renderConsumption() {
       let totalKwh = 0;
       let totalEstimatedDkk = 0;
-      const recordedMonths = monthlyData.filter((m) => m.kwh > 0);
-      let minItem = recordedMonths[0] || monthlyData[0];
-      let maxItem = recordedMonths[0] || monthlyData[0];
+      const fullMonths = monthlyData.filter((m, idx) => m.kwh > 0 && idx < 11);
+      let minItem = fullMonths[0] || monthlyData[0];
+      let maxItem = fullMonths[0] || monthlyData[0];
 
-      monthlyData.forEach((m) => {
+      monthlyData.forEach((m, idx) => {
         totalKwh += m.kwh;
         totalEstimatedDkk += m.kwh * (m.avgPrice || 1.75);
-        if (m.kwh > 0 && m.kwh < minItem.kwh) minItem = m;
-        if (m.kwh > maxItem.kwh) maxItem = m;
+        if (idx < 11 && m.kwh > 0 && m.kwh < minItem.kwh) minItem = m;
+        if (idx < 11 && m.kwh > maxItem.kwh) maxItem = m;
       });
 
       document.getElementById('ytdKwhValue').textContent = formatKwh(totalKwh);
       document.getElementById('ytdCostEstimate').textContent =
-        `Estimeret udgift: ${Math.round(totalEstimatedDkk).toLocaleString('da-DK')} kr. (${recordedMonths.length} mdr.)`;
+        `Estimeret udgift: ${Math.round(totalEstimatedDkk).toLocaleString('da-DK')} kr. (t.o.m. 3/12)`;
 
       document.getElementById('minMonthBadge').textContent = minItem.label;
       document.getElementById('minMonthValue').textContent = formatKwh(minItem.kwh);
@@ -585,6 +725,19 @@
       });
     }
 
+    document.getElementById('hpPeriodYearBtn').addEventListener('click', () => {
+      activeHpPeriod = 'year';
+      renderHeatPumpSection();
+    });
+    document.getElementById('hpPeriodDecBtn').addEventListener('click', () => {
+      activeHpPeriod = 'dec';
+      renderHeatPumpSection();
+    });
+    document.getElementById('hpPeriodDayBtn').addEventListener('click', () => {
+      activeHpPeriod = 'day';
+      renderHeatPumpSection();
+    });
+
     document.getElementById('profileNovBtn').addEventListener('click', () => {
       activeHourlyKey = 'nov';
       renderHourlyProfile();
@@ -605,6 +758,7 @@
       monthlyData[idx].note = 'Manuelt opdateret';
       saveConsumptionData(monthlyData);
       renderConsumption();
+      renderHeatPumpSection();
 
       const fb = document.getElementById('consumptionFeedback');
       fb.textContent = `Gemte ${formatKwh(monthlyData[idx].kwh)} for ${monthlyData[idx].fullName}.`;
@@ -674,6 +828,7 @@
             });
             saveConsumptionData(monthlyData);
             renderConsumption();
+            renderHeatPumpSection();
 
             if (hasHourlyTimestamps) {
               hourlyProfiles.nov = {
@@ -707,8 +862,9 @@
       saveHourlyProfiles(hourlyProfiles);
       renderConsumption();
       renderHourlyProfile();
+      renderHeatPumpSection();
       const fb = document.getElementById('consumptionFeedback');
-      fb.textContent = 'Gendannede alle tal fra Eloverblik-filerne (30. nov. 2026).';
+      fb.textContent = 'Gendannede alle tal fra Eloverblik & SmartHome (t.o.m. 3. dec. 2026).';
       setTimeout(() => {
         fb.textContent = '';
       }, 2800);
@@ -838,7 +994,8 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       applyFbAuthState();
-      document.getElementById('kwhInput').value = monthlyData[10].kwh;
+      document.getElementById('kwhInput').value = monthlyData[11].kwh;
+      renderHeatPumpSection();
       renderHourlyProfile();
       renderConsumption();
     });
