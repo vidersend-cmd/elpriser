@@ -3,11 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Timepriser" />
-  <title>Kun Timepriser App (Hybrid Android/iOS &amp; PWA)</title>
+  <meta name="theme-color" content="#090d16" />
+  <title>MJ Mobilside</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -17,658 +14,374 @@
       font-family: 'Inter', system-ui, sans-serif;
       background-color: #090d16;
       color: #f1f5f9;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: env(safe-area-inset-bottom);
-      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.10), transparent 55%);
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.11), transparent 55%);
     }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
 
-  <!-- Topbjælke med dato, live-status, installer-knap og opdater -->
-  <header class="bg-[#0d1322]/95 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <span id="runtimeModeBadge" class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">
-          PWA · DK2
-        </span>
-        <span id="dateHeading" class="text-sm sm:text-base font-bold text-white truncate">
-          torsdag den 3. december 2026
-        </span>
-      </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="installAppBtn" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+  <!-- Topbjælke med MJ-hjerte-logo og tydelig Menu-knap -->
+  <header class="sticky top-0 z-30 bg-[#0d1322]/95 backdrop-blur border-b border-slate-800 pt-[env(safe-area-inset-top)]">
+    <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Logo / Titel med MJ-monogram i hjerte -->
+      <a href="#forside" data-page="forside" class="brand-home flex items-center gap-2.5 min-w-0 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500/20 via-pink-500/15 to-sky-500/20 border border-rose-400/30 flex items-center justify-center shadow-md shadow-rose-500/15 shrink-0 group-active:scale-95 transition">
+          <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="mjHeartGrad" x1="6" y1="9" x2="34" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="55%" stop-color="#e11d48" />
+                <stop offset="100%" stop-color="#9f1239" />
+              </linearGradient>
+            </defs>
+            <!-- Hjerteform -->
+            <path
+              d="M20 32C20 32 8.5 24.6 8.5 16.2C8.5 12.7 11.2 10 14.5 10C16.7 10 18.7 11.1 20 12.9C21.3 11.1 23.3 10 25.5 10C28.8 10 31.5 12.7 31.5 16.2C31.5 24.6 20 32 20 32Z"
+              fill="url(#mjHeartGrad)"
+              stroke="#fda4af"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            />
+            <!-- M inde i hjertet -->
+            <path
+              d="M12.8 22V15.5L15.6 19.2L18.4 15.5V22"
+              stroke="#ffffff"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- J inde i hjertet -->
+            <path
+              d="M25.2 15.5V20C25.2 21.2 24.3 22 23 22C22.1 22 21.4 21.5 21.1 20.8"
+              stroke="#ffffff"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="25.2" cy="13.4" r="1" fill="#ffffff" />
           </svg>
-          Installer app
-        </button>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-extrabold text-white tracking-tight truncate">MJ Mobilside</div>
+          <div id="activeSectionSubtitle" class="text-[11px] text-sky-400 font-medium truncate">Forside</div>
+        </div>
+      </a>
 
-        <span id="priceSourceBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-          <span id="priceSourceDot" class="w-2 h-2 rounded-full bg-sky-400"></span>
-          <span id="priceSourceText">Indlæser</span>
-        </span>
-
-        <button id="refreshPricesBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-          <svg id="refreshSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          Opdater
-        </button>
-      </div>
+      <!-- Tydelig Menu-knap -->
+      <button
+        id="menuToggleBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white border border-slate-700 text-xs font-bold transition cursor-pointer shadow-sm shrink-0"
+      >
+        <svg id="menuOpenIcon" class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="menuCloseIcon" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        <span id="menuBtnLabel">Menu</span>
+      </button>
     </div>
   </header>
 
-  <!-- Hovedindhold -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+  <!-- Mørk baggrund når menuen er åben -->
+  <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs hidden transition-opacity"></div>
 
-    <!-- Valg af dag og prisvisning -->
-    <section class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-lg">
-      <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800 self-start">
-        <button id="dayTodayBtn" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer">
-          I dag
-        </button>
-        <button id="dayTomorrowBtn" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer">
-          I morgen
+  <!-- Udtræksmenu (Slide-in Drawer) -->
+  <aside
+    id="mobileDrawer"
+    aria-label="Hovedmenu"
+    class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[82vw] bg-[#0f172a] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+  >
+    <div class="space-y-6">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <span class="text-sm font-extrabold uppercase tracking-wider text-sky-400">Navigation</span>
+        <button
+          id="drawerCloseBtn"
+          type="button"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer"
+          aria-label="Luk menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
         </button>
       </div>
 
-      <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800 self-start sm:self-auto">
-        <button id="modeAllInBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer">
-          Totalpris (inkl. tarif &amp; moms)
+      <!-- Menupunkter -->
+      <nav class="space-y-2">
+        <button type="button" data-page="forside" class="drawer-link w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>Forside</span>
         </button>
-        <button id="modeSpotBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer">
-          Kun spotpris
-        </button>
-      </div>
-    </section>
 
-    <!-- Nøgletal for valgt døgn -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="bg-[#111827] border border-emerald-500/30 rounded-2xl p-4 shadow-lg">
-        <div class="flex items-center justify-between text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">
-          <span>Laveste timepris</span>
-          <span id="minHourBadge" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">kl. 03–04</span>
+        <a href="kun-timepriser.html" class="w-full flex items-center justify-between gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white border border-transparent transition cursor-pointer">
+          <span class="flex items-center gap-3">
+            <svg class="w-5 h-5 shrink-0 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+            <span>Elpriser</span>
+          </span>
+          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-slate-800 text-xs text-slate-400">
+      Tryk på et menupunkt for at skifte visning på mobilen.
+    </div>
+  </aside>
+
+  <!-- Hovedindhold (Mobil-optimeret bredde) -->
+  <main class="flex-1 max-w-md w-full mx-auto px-4 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-5">
+
+    <!-- Side 1: Forside -->
+    <section id="page-forside" class="page-view space-y-5">
+      <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 shadow-xl space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+          MJ Mobilside
+        </span>
+        <h1 class="text-2xl font-extrabold text-white leading-tight">
+          Velkommen tilbage
+        </h1>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Log ind herunder for at få adgang til din side, eller åbn <strong class="text-white">Menu</strong>-knappen øverst til højre for at gå til elpriserne.
+        </p>
+      </div>
+
+      <!-- Login-kort på forsiden -->
+      <div id="loginCard" class="bg-[#111827] border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-white">Log ind</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Indtast brugernavn og adgangskode</p>
+          </div>
+          <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/30 flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
         </div>
-        <div id="minPriceValue" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0,00 kr.</div>
-        <div class="text-xs text-slate-400 mt-1">pr. kWh</div>
-      </div>
 
-      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-lg">
-        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Døgnets gennemsnit</div>
-        <div id="avgPriceValue" class="text-2xl sm:text-3xl font-extrabold text-white">0,00 kr.</div>
-        <div class="text-xs text-slate-400 mt-1">pr. kWh (24 timer)</div>
-      </div>
-
-      <div class="bg-[#111827] border border-rose-500/30 rounded-2xl p-4 shadow-lg">
-        <div class="flex items-center justify-between text-xs font-semibold text-rose-400 uppercase tracking-wider mb-1">
-          <span>Højeste timepris</span>
-          <span id="maxHourBadge" class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">kl. 18–19</span>
-        </div>
-        <div id="maxPriceValue" class="text-2xl sm:text-3xl font-extrabold text-rose-400">0,00 kr.</div>
-        <div class="text-xs text-slate-400 mt-1">pr. kWh</div>
-      </div>
-    </section>
-
-    <!-- Komplet 24-timers liste -->
-    <section class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
-        <h2 class="text-sm sm:text-base font-bold text-white">Time-for-time oversigt</h2>
-        <span id="tableDateHint" class="text-xs text-slate-400">torsdag den 3. december 2026</span>
-      </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-[#0b1120] border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              <th class="py-2.5 px-4">Tidsrum</th>
-              <th class="py-2.5 px-4 w-1/2">Farvegraf</th>
-              <th class="py-2.5 px-4 text-right">Totalpris</th>
-            </tr>
-          </thead>
-          <tbody id="hourlyRows" class="divide-y divide-slate-800/70 text-sm"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- Hybrid / Nativ App (Capacitor) -->
-    <section class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">Hybrid / Nativ App (Android &amp; iOS)</h2>
-          <p class="text-xs text-slate-400">Pak denne fil som `www/index.html` med Capacitor eller åbn over `https://` for at installere som app.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <button id="copyCapCmdBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition cursor-pointer">
-            Kopiér kommandoer
+        <form id="loginForm" class="space-y-3">
+          <div>
+            <label for="loginUsername" class="block text-xs font-semibold text-slate-300 mb-1">Brugernavn (e-mail)</label>
+            <input id="loginUsername" type="email" required autocomplete="username" placeholder="Indtast din e-mail" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <div>
+            <label for="loginPassword" class="block text-xs font-semibold text-slate-300 mb-1">Adgangskode</label>
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          </div>
+          <label class="flex items-center gap-2.5 pt-0.5 text-xs font-medium text-slate-300 cursor-pointer select-none">
+            <input id="rememberLoginCheckbox" type="checkbox" checked class="w-4 h-4 rounded border-slate-600 bg-[#0b1120] text-sky-500 focus:ring-sky-500 cursor-pointer" />
+            <span>Husk login på denne enhed</span>
+          </label>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 text-sm font-extrabold transition cursor-pointer shadow-lg shadow-sky-500/20">
+            Log ind
           </button>
-          <button id="toggleCapGuideBtn" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-            Vis guide
-          </button>
-        </div>
+          <div id="loginStatus" class="text-xs font-semibold min-h-[1rem]"></div>
+        </form>
       </div>
 
-      <div id="capGuidePanel" class="hidden pt-2 border-t border-slate-800 space-y-3 text-xs text-slate-300">
-        <pre id="capCommandsBlock" class="p-3 rounded-xl bg-[#0b1120] border border-slate-800 text-sky-200 overflow-x-auto font-mono leading-relaxed">npm init -y
-npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor/haptics
-npx cap init "Kun Timepriser" "dk.skibby.kuntimepriser" --web-dir www
-mkdir -p www && cp index.html www/index.html
-npx cap add android && npx cap sync && npx cap open android</pre>
+      <!-- Visning når brugeren er logget ind -->
+      <div id="loggedInCard" class="hidden bg-[#111827] border border-emerald-500/30 rounded-3xl p-5 shadow-xl space-y-4">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              Logget ind
+            </span>
+            <h2 id="loggedInUserHeading" class="text-lg font-extrabold text-white mt-1.5">Hej!</h2>
+          </div>
+          <button id="logoutBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold transition cursor-pointer">
+            Log ud
+          </button>
+        </div>
+        <div class="pt-1 flex flex-wrap gap-2.5">
+          <a href="kun-timepriser.html" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold transition cursor-pointer">
+            <span>Gå til elpriser</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Side 2: Elpriser -->
+    <section id="page-elpriser" class="page-view hidden space-y-4">
+      <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-semibold text-slate-400">capacitor.config.json</span>
-          <button id="copyCapConfigBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
-            Kopiér config
-          </button>
+          <h2 class="text-xl font-extrabold text-white">Elpriser (DK2)</h2>
+          <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">
+            Inkl. tarif &amp; moms
+          </span>
         </div>
-        <pre id="capConfigBlock" class="p-3 rounded-xl bg-[#0b1120] border border-slate-800 text-slate-200 overflow-x-auto font-mono leading-relaxed">{
-  "appId": "dk.skibby.kuntimepriser",
-  "appName": "Kun Timepriser",
-  "webDir": "www",
-  "server": {
-    "androidScheme": "https"
-  }
-}</pre>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          Her kan du hurtigt tjekke dagens elpriser time for time, så du nemt kan planlægge strømforbruget i de billigste timer.
+        </p>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-emerald-500/30">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Billigste time</div>
+            <div class="text-lg font-extrabold text-white mt-0.5">03:00 – 04:00</div>
+            <div class="text-xs text-emerald-300 mt-0.5">Lavlast om natten</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-rose-500/30">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Dyreste time</div>
+            <div class="text-lg font-extrabold text-white mt-0.5">18:00 – 19:00</div>
+            <div class="text-xs text-rose-300 mt-0.5">Spidslast (17–21)</div>
+          </div>
+        </div>
+        <a href="kun-timepriser.html" class="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-extrabold transition cursor-pointer">
+          <span>Åbn fuld timeprisoversigt</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </a>
       </div>
-      <div id="copyFeedback" class="text-xs text-emerald-400 min-h-[1rem]"></div>
     </section>
 
   </main>
 
   <script>
-    const PREFS_KEY = 'kun_timepriser_prefs_v3';
-    const CACHE_KEY = 'kun_timepriser_cache_v3';
-    const ENERGINET_TARIFF = 0.135; // kr./kWh ex. moms
-    const ELVARME_TAX = 0.008;      // kr./kWh ex. moms (>4.000 kWh/år)
-    const SURCHARGE_DKK = 0.030;    // 3 øre/kWh spottillæg ex. moms
-    const VAT_MULT = 1.25;
-
-    // Opdaterede DK2-spotpriser (kr./kWh ex. moms) for 3. dec. 2026 (i dag) og 4. dec. 2026 (i morgen)
-    const INITIAL_SPOT_DK2 = {
-      '2026-12-03': [
-        1.78, 1.62, 1.51, 1.47, 1.56, 1.89, 2.54, 3.38, 4.12, 4.46, 4.18, 3.85,
-        3.62, 3.55, 3.88, 4.65, 5.82, 6.94, 7.12, 5.45, 4.10, 3.28, 2.64, 2.15
-      ],
-      '2026-12-04': [
-        1.95, 1.82, 1.74, 1.71, 1.84, 2.18, 2.86, 3.52, 3.98, 4.15, 3.82, 3.54,
-        3.31, 3.24, 3.46, 4.12, 5.18, 5.52, 4.86, 3.95, 3.18, 2.68, 2.24, 1.98
-      ]
+    const PAGE_TITLES = {
+      forside: 'Forside',
+      elpriser: 'Elpriser'
     };
 
-    function getRadiusWinterTariff(hour) {
-      if (hour < 6) return 0.121;
-      if (hour >= 17 && hour < 21) return 1.089;
-      return 0.363;
-    }
+    const menuToggleBtn = document.getElementById('menuToggleBtn');
+    const drawerCloseBtn = document.getElementById('drawerCloseBtn');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+    const menuOpenIcon = document.getElementById('menuOpenIcon');
+    const menuCloseIcon = document.getElementById('menuCloseIcon');
+    const menuBtnLabel = document.getElementById('menuBtnLabel');
+    const activeSectionSubtitle = document.getElementById('activeSectionSubtitle');
 
-    function pad2(n) {
-      return String(n).padStart(2, '0');
-    }
+    let isMenuOpen = false;
 
-    function getTargetDate(dayOffset) {
-      const d = new Date();
-      d.setHours(12, 0, 0, 0);
-      d.setDate(d.getDate() + (dayOffset === 1 ? 1 : 0));
-      return d;
-    }
+    function setMenuState(open) {
+      isMenuOpen = Boolean(open);
+      menuToggleBtn.setAttribute('aria-expanded', String(isMenuOpen));
 
-    function toIsoDate(d) {
-      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-    }
-
-    function formatDanishDate(d) {
-      return d.toLocaleDateString('da-DK', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-    }
-
-    function formatKr(val) {
-      const num = Number(val);
-      if (Number.isNaN(num)) return '0,00 kr.';
-      return `${num.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kr.`;
-    }
-
-    function loadPrefs() {
-      try {
-        const raw = localStorage.getItem(PREFS_KEY);
-        if (!raw) return { includeAllCosts: true };
-        const parsed = JSON.parse(raw);
-        return {
-          includeAllCosts: typeof parsed.includeAllCosts === 'boolean' ? parsed.includeAllCosts : true
-        };
-      } catch (_) {
-        return { includeAllCosts: true };
-      }
-    }
-
-    function loadCache() {
-      try {
-        const raw = localStorage.getItem(CACHE_KEY);
-        if (!raw) return {};
-        const parsed = JSON.parse(raw);
-        return parsed && typeof parsed === 'object' ? parsed : {};
-      } catch (_) {
-        return {};
-      }
-    }
-
-    const prefs = loadPrefs();
-    const state = {
-      dayOffset: 0,
-      includeAllCosts: prefs.includeAllCosts,
-      selectedHour: 18,
-      spotPrices: new Array(24).fill(0),
-      sourceMode: 'verified',
-      cache: loadCache()
-    };
-
-    let deferredInstallPrompt = null;
-
-    function savePrefs() {
-      try {
-        localStorage.setItem(PREFS_KEY, JSON.stringify({ includeAllCosts: state.includeAllCosts }));
-      } catch (_) {}
-    }
-
-    function saveCache() {
-      try {
-        localStorage.setItem(CACHE_KEY, JSON.stringify(state.cache));
-      } catch (_) {}
-    }
-
-    function isCapacitorNative() {
-      return Boolean(
-        window.Capacitor &&
-        typeof window.Capacitor.isNativePlatform === 'function' &&
-        window.Capacitor.isNativePlatform()
-      );
-    }
-
-    function triggerHaptic() {
-      try {
-        if (
-          isCapacitorNative() &&
-          window.Capacitor.Plugins &&
-          window.Capacitor.Plugins.Haptics &&
-          typeof window.Capacitor.Plugins.Haptics.impact === 'function'
-        ) {
-          window.Capacitor.Plugins.Haptics.impact({ style: 'LIGHT' }).catch(() => {});
-        } else if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-          navigator.vibrate(10);
-        }
-      } catch (_) {}
-    }
-
-    function setupPwa() {
-      try {
-        if (typeof document === 'undefined' || !document.head) return;
-
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#0f172a"/><path d="M108 32L46 106h48l-10 54 62-74H98l10-54z" fill="#38bdf8"/></svg>';
-        const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-
-        let iconLink = document.querySelector('link[rel="icon"]');
-        if (!iconLink) {
-          iconLink = document.createElement('link');
-          iconLink.rel = 'icon';
-          document.head.appendChild(iconLink);
-        }
-        iconLink.href = iconUrl;
-
-        let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
-        if (!appleLink) {
-          appleLink = document.createElement('link');
-          appleLink.rel = 'apple-touch-icon';
-          document.head.appendChild(appleLink);
-        }
-        appleLink.href = iconUrl;
-
-        const manifest = {
-          name: 'Kun Timepriser',
-          short_name: 'Timepriser',
-          start_url: './',
-          display: 'standalone',
-          background_color: '#090d16',
-          theme_color: '#0d1322',
-          icons: [
-            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
-            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
-          ]
-        };
-        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-        const manifestUrl = URL.createObjectURL(manifestBlob);
-
-        let manifestLink = document.querySelector('link[rel="manifest"]');
-        if (!manifestLink) {
-          manifestLink = document.createElement('link');
-          manifestLink.rel = 'manifest';
-          document.head.appendChild(manifestLink);
-        }
-        manifestLink.href = manifestUrl;
-
-        if ('serviceWorker' in navigator && window.location && window.location.protocol === 'https:') {
-          const sw = [
-            "self.addEventListener('install', (e) => { self.skipWaiting(); });",
-            "self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });",
-            "self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });"
-          ].join('\n');
-          const swBlob = new Blob([sw], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-        }
-      } catch (_) {}
-    }
-
-    function parseSpotJson(json) {
-      try {
-        if (Array.isArray(json) && json.length >= 24) {
-          const hours = new Array(24).fill(0);
-          json.slice(0, 24).forEach((entry, idx) => {
-            const h = typeof entry.hour === 'number' ? entry.hour : idx;
-            const val = typeof entry.DKK_per_kWh === 'number' ? entry.DKK_per_kWh : Number(entry.price);
-            if (h >= 0 && h < 24 && !Number.isNaN(val)) hours[h] = val;
-          });
-          return hours;
-        }
-        if (json && Array.isArray(json.records) && json.records.length >= 24) {
-          const hours = new Array(24).fill(0);
-          json.records.slice(0, 24).forEach((rec, idx) => {
-            const dt = new Date(rec.HourDK);
-            const h = Number.isNaN(dt.getTime()) ? idx : dt.getHours();
-            if (h >= 0 && h < 24 && typeof rec.SpotPriceDKK === 'number') {
-              hours[h] = rec.SpotPriceDKK / 1000;
-            }
-          });
-          return hours;
-        }
-      } catch (_) {}
-      return null;
-    }
-
-    async function fetchSpotForDate(dateObj, forceRefresh) {
-      const iso = toIsoDate(dateObj);
-      const cacheKey = `DK2_${iso}`;
-
-      if (!forceRefresh && Array.isArray(state.cache[cacheKey]) && state.cache[cacheKey].length === 24) {
-        return { prices: state.cache[cacheKey], mode: 'live' };
-      }
-
-      const yyyy = String(dateObj.getFullYear());
-      const mmdd = `${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
-      const url = `https://www.elprisenligenu.dk/api/v1/prices/${yyyy}/${mmdd}_DK2.json`;
-
-      try {
-        let jsonData = null;
-        if (
-          isCapacitorNative() &&
-          window.Capacitor.Plugins &&
-          window.Capacitor.Plugins.CapacitorHttp &&
-          typeof window.Capacitor.Plugins.CapacitorHttp.get === 'function'
-        ) {
-          const resp = await window.Capacitor.Plugins.CapacitorHttp.get({ url });
-          if (resp && resp.status >= 200 && resp.status < 300) {
-            jsonData = typeof resp.data === 'string' ? JSON.parse(resp.data) : resp.data;
-          }
-        } else {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 2200);
-          const res = await fetch(url, { signal: controller.signal });
-          clearTimeout(timer);
-          if (res.ok) {
-            jsonData = await res.json();
-          }
-        }
-
-        const parsed = parseSpotJson(jsonData);
-        if (parsed) {
-          state.cache[cacheKey] = parsed;
-          saveCache();
-          return { prices: parsed, mode: 'live' };
-        }
-      } catch (_) {}
-
-      if (INITIAL_SPOT_DK2[iso]) {
-        return { prices: [...INITIAL_SPOT_DK2[iso]], mode: 'verified' };
-      }
-
-      const fallbackBase = state.dayOffset === 1 ? INITIAL_SPOT_DK2['2026-12-04'] : INITIAL_SPOT_DK2['2026-12-03'];
-      return { prices: [...fallbackBase], mode: 'verified' };
-    }
-
-    function buildHourlyPrices() {
-      return state.spotPrices.map((spotExVat, hour) => {
-        const gridExVat = getRadiusWinterTariff(hour);
-        const addOnsExVat = gridExVat + ELVARME_TAX + ENERGINET_TARIFF + SURCHARGE_DKK;
-        const spotVal = state.includeAllCosts ? spotExVat * VAT_MULT : spotExVat;
-        const extraVal = state.includeAllCosts ? addOnsExVat * VAT_MULT : 0;
-        const totalVal = state.includeAllCosts ? (spotExVat + addOnsExVat) * VAT_MULT : spotExVat;
-        return { hour, spot: spotVal, extra: extraVal, total: totalVal };
-      });
-    }
-
-    function syncControls() {
-      const todayBtn = document.getElementById('dayTodayBtn');
-      const tomorrowBtn = document.getElementById('dayTomorrowBtn');
-      const allInBtn = document.getElementById('modeAllInBtn');
-      const spotBtn = document.getElementById('modeSpotBtn');
-
-      todayBtn.className = state.dayOffset === 0
-        ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
-        : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
-
-      tomorrowBtn.className = state.dayOffset === 1
-        ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
-        : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
-
-      allInBtn.className = state.includeAllCosts
-        ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
-        : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
-
-      spotBtn.className = !state.includeAllCosts
-        ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
-        : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
-
-      const runtimeBadgeEl = document.getElementById('runtimeModeBadge');
-      if (runtimeBadgeEl) {
-        runtimeBadgeEl.textContent = isCapacitorNative() ? 'NATIV APP · DK2' : 'PWA · DK2';
-      }
-
-      const subtitleEl = document.getElementById('priceModeSubtitle');
-      if (subtitleEl) {
-        subtitleEl.textContent = state.includeAllCosts
-          ? 'DK2 · Radius vintertarif, elvarmeafgift (0,8 øre), Energinet (13,5 øre), 3 øre tillæg og 25 % moms'
-          : 'DK2 · Viser alene spotprisen pr. kWh (uden nettarif, afgifter eller moms)';
-      }
-    }
-
-    function updateActiveHourReadout(item) {
-      const labelEl = document.getElementById('activeHourLabel');
-      const priceEl = document.getElementById('activeHourPrice');
-      if (labelEl) labelEl.textContent = `${pad2(item.hour)}:00 – ${pad2((item.hour + 1) % 24)}:00`;
-      if (priceEl) priceEl.textContent = `${formatKr(item.total)}/kWh`;
-    }
-
-    function renderAll(rows) {
-      const targetDate = getTargetDate(state.dayOffset);
-      const formattedDate = formatDanishDate(targetDate);
-      document.getElementById('dateHeading').textContent = formattedDate;
-      document.getElementById('tableDateHint').textContent = formattedDate;
-
-      const badge = document.getElementById('priceSourceBadge');
-      const dot = document.getElementById('priceSourceDot');
-      const txt = document.getElementById('priceSourceText');
-
-      if (state.sourceMode === 'live') {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        txt.textContent = 'Live API';
+      if (isMenuOpen) {
+        mobileDrawer.classList.remove('translate-x-full');
+        mobileDrawer.classList.add('translate-x-0');
+        drawerBackdrop.classList.remove('hidden');
+        menuOpenIcon.classList.add('hidden');
+        menuCloseIcon.classList.remove('hidden');
+        menuBtnLabel.textContent = 'Luk';
       } else {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30';
-        dot.className = 'w-2 h-2 rounded-full bg-sky-400';
-        txt.textContent = 'DK2 · 3.–4. dec';
+        mobileDrawer.classList.add('translate-x-full');
+        mobileDrawer.classList.remove('translate-x-0');
+        drawerBackdrop.classList.add('hidden');
+        menuOpenIcon.classList.remove('hidden');
+        menuCloseIcon.classList.add('hidden');
+        menuBtnLabel.textContent = 'Menu';
       }
+    }
 
-      let minRow = rows[0];
-      let maxRow = rows[0];
-      let sum = 0;
-      rows.forEach((r) => {
-        sum += r.total;
-        if (r.total < minRow.total) minRow = r;
-        if (r.total > maxRow.total) maxRow = r;
+    function navigateTo(pageKey) {
+      const targetKey = PAGE_TITLES[pageKey] ? pageKey : 'forside';
+      document.querySelectorAll('.page-view').forEach((sec) => {
+        sec.classList.toggle('hidden', sec.id !== `page-${targetKey}`);
       });
-      const avg = sum / rows.length;
+      if (activeSectionSubtitle) {
+        activeSectionSubtitle.textContent = PAGE_TITLES[targetKey];
+      }
+      document.querySelectorAll('.drawer-link').forEach((link) => {
+        const active = link.dataset.page === targetKey;
+        link.className = active
+          ? 'drawer-link w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition cursor-pointer'
+          : 'drawer-link w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white border border-transparent transition cursor-pointer';
+      });
+      setMenuState(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-      document.getElementById('minHourBadge').textContent = `kl. ${pad2(minRow.hour)}–${pad2((minRow.hour + 1) % 24)}`;
-      document.getElementById('minPriceValue').textContent = formatKr(minRow.total);
-      document.getElementById('avgPriceValue').textContent = formatKr(avg);
-      document.getElementById('maxHourBadge').textContent = `kl. ${pad2(maxRow.hour)}–${pad2((maxRow.hour + 1) % 24)}`;
-      document.getElementById('maxPriceValue').textContent = formatKr(maxRow.total);
+    menuToggleBtn.addEventListener('click', () => setMenuState(!isMenuOpen));
+    drawerCloseBtn.addEventListener('click', () => setMenuState(false));
+    drawerBackdrop.addEventListener('click', () => setMenuState(false));
 
-      const selected = rows[state.selectedHour] || rows[18];
-      updateActiveHourReadout(selected);
-
-      const tbody = document.getElementById('hourlyRows');
-      tbody.innerHTML = '';
-      rows.forEach((r) => {
-        const ratio = maxRow.total > minRow.total ? (r.total - minRow.total) / (maxRow.total - minRow.total) : 0.5;
-        const clampedRatio = Math.max(0, Math.min(1, ratio));
-        const widthPct = Math.max(12, Math.round(15 + clampedRatio * 85));
-        let priceTextClass = 'text-sky-300';
-        let barColorClass = 'bg-sky-400';
-
-        if (clampedRatio <= 0.25) {
-          priceTextClass = 'text-emerald-400';
-          barColorClass = 'bg-emerald-400';
-        } else if (clampedRatio >= 0.78) {
-          priceTextClass = 'text-rose-400';
-          barColorClass = 'bg-rose-500';
-        } else if (clampedRatio >= 0.52) {
-          priceTextClass = 'text-amber-300';
-          barColorClass = 'bg-amber-400';
+    document.querySelectorAll('.drawer-link, .brand-home').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        if (el.dataset.page) {
+          e.preventDefault();
+          navigateTo(el.dataset.page);
         }
-
-        const tr = document.createElement('tr');
-        tr.className = r.hour === state.selectedHour
-          ? 'bg-sky-500/10 font-semibold'
-          : 'hover:bg-slate-800/40 transition';
-        tr.innerHTML = `
-          <td class="py-2 px-4 whitespace-nowrap text-slate-200">${pad2(r.hour)}:00 – ${pad2((r.hour + 1) % 24)}:00</td>
-          <td class="py-2 px-4 align-middle">
-            <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden">
-              <div class="h-full rounded-full ${barColorClass} transition-all duration-200" style="width: ${widthPct}%"></div>
-            </div>
-          </td>
-          <td class="py-2 px-4 whitespace-nowrap text-right font-bold ${priceTextClass}">${formatKr(r.total)}</td>
-        `;
-        tr.addEventListener('click', () => {
-          state.selectedHour = r.hour;
-          updateActiveHourReadout(r);
-          renderAll(rows);
-        });
-        tbody.appendChild(tr);
       });
-    }
+    });
 
-    async function loadAndRender(forceRefresh = false) {
-      syncControls();
-      const spinner = document.getElementById('refreshSpinner');
-      spinner.classList.add('animate-spin');
-
-      const targetDate = getTargetDate(state.dayOffset);
-      const result = await fetchSpotForDate(targetDate, forceRefresh);
-      state.spotPrices = result.prices;
-      state.sourceMode = result.mode;
-
-      spinner.classList.remove('animate-spin');
-      renderAll(buildHourlyPrices());
-    }
-
-    function copyText(text, label) {
-      const feedback = document.getElementById('copyFeedback');
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        feedback.textContent = `${label} kopieret.`;
-      } catch (_) {
-        feedback.textContent = `Kunne ikke kopiere ${label.toLowerCase()}.`;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isMenuOpen) {
+        setMenuState(false);
       }
-      setTimeout(() => {
-        feedback.textContent = '';
-      }, 2500);
+    });
+
+    const ALLOWED_USERS = {
+      'mlarsen76@outlook.dk': 'Seasalt+999',
+      'janeslangerup@hotmail.com': 'Seasalt+999'
+    };
+    const REMEMBER_LOGIN_KEY = 'mj_mobilside_remembered_user_v1';
+
+    const loginForm = document.getElementById('loginForm');
+    const loginCard = document.getElementById('loginCard');
+    const loggedInCard = document.getElementById('loggedInCard');
+    const loggedInUserHeading = document.getElementById('loggedInUserHeading');
+    const loginStatus = document.getElementById('loginStatus');
+    const rememberLoginCheckbox = document.getElementById('rememberLoginCheckbox');
+
+    function showLoggedInState(email) {
+      loggedInUserHeading.textContent = `Velkommen, ${email}`;
+      loginCard.classList.add('hidden');
+      loggedInCard.classList.remove('hidden');
+      loginStatus.textContent = '';
     }
 
-    document.getElementById('dayTodayBtn').addEventListener('click', () => {
-      triggerHaptic();
-      state.dayOffset = 0;
-      loadAndRender(false);
-    });
+    try {
+      const savedEmail = localStorage.getItem(REMEMBER_LOGIN_KEY);
+      if (savedEmail && ALLOWED_USERS[savedEmail.toLowerCase()]) {
+        showLoggedInState(savedEmail.toLowerCase());
+      }
+    } catch (_) {}
 
-    document.getElementById('dayTomorrowBtn').addEventListener('click', () => {
-      triggerHaptic();
-      state.dayOffset = 1;
-      loadAndRender(false);
-    });
-
-    document.getElementById('modeAllInBtn').addEventListener('click', () => {
-      triggerHaptic();
-      state.includeAllCosts = true;
-      savePrefs();
-      loadAndRender(false);
-    });
-
-    document.getElementById('modeSpotBtn').addEventListener('click', () => {
-      triggerHaptic();
-      state.includeAllCosts = false;
-      savePrefs();
-      loadAndRender(false);
-    });
-
-    document.getElementById('refreshPricesBtn').addEventListener('click', () => {
-      triggerHaptic();
-      loadAndRender(true);
-    });
-
-    document.getElementById('toggleCapGuideBtn').addEventListener('click', (e) => {
-      const panel = document.getElementById('capGuidePanel');
-      const isHidden = panel.classList.toggle('hidden');
-      e.currentTarget.textContent = isHidden ? 'Vis guide' : 'Skjul guide';
-    });
-
-    document.getElementById('copyCapCmdBtn').addEventListener('click', () => {
-      copyText(document.getElementById('capCommandsBlock').textContent, 'Capacitor-kommandoer');
-    });
-
-    document.getElementById('copyCapConfigBtn').addEventListener('click', () => {
-      copyText(document.getElementById('capConfigBlock').textContent, 'capacitor.config.json');
-    });
-
-    const installBtn = document.getElementById('installAppBtn');
-    window.addEventListener('beforeinstallprompt', (e) => {
+    loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      deferredInstallPrompt = e;
-      installBtn.classList.remove('hidden');
-      installBtn.classList.add('inline-flex');
+      const emailInput = document.getElementById('loginUsername').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      if (!ALLOWED_USERS[emailInput] || ALLOWED_USERS[emailInput] !== password) {
+        loginStatus.className = 'text-xs font-semibold text-rose-400 min-h-[1rem]';
+        loginStatus.textContent = 'Forkert brugernavn eller adgangskode.';
+        return;
+      }
+
+      try {
+        if (rememberLoginCheckbox && rememberLoginCheckbox.checked) {
+          localStorage.setItem(REMEMBER_LOGIN_KEY, emailInput);
+        } else {
+          localStorage.removeItem(REMEMBER_LOGIN_KEY);
+        }
+      } catch (_) {}
+
+      showLoggedInState(emailInput);
+      e.target.reset();
+      if (rememberLoginCheckbox) rememberLoginCheckbox.checked = true;
     });
 
-    installBtn.addEventListener('click', async () => {
-      if (!deferredInstallPrompt) return;
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice.catch(() => {});
-      deferredInstallPrompt = null;
-      installBtn.classList.add('hidden');
-      installBtn.classList.remove('inline-flex');
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      setupPwa();
-      loadAndRender(false);
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(REMEMBER_LOGIN_KEY);
+      } catch (_) {}
+      loggedInCard.classList.add('hidden');
+      loginCard.classList.remove('hidden');
+      loginStatus.className = 'text-xs font-semibold text-slate-400 min-h-[1rem]';
+      loginStatus.textContent = 'Du er nu logget ud.';
     });
   </script>
 </body>
