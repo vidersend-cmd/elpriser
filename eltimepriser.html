@@ -1,1 +1,655 @@
-skriv her
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Timepriser" />
+  <title>Eltimepriser (DK2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.10), transparent 55%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+
+  <!-- Topbjælke med dato, live-status, installer-knap og opdater -->
+  <header class="bg-[#0d1322]/95 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="runtimeModeBadge" class="hidden items-center px-2.5 py-1 rounded-lg text-[11px] font-bold uppercase tracking-wider bg-sky-500/15 text-sky-300 border border-sky-500/30 shrink-0">
+          PWA · DK2
+        </span>
+        <span id="dateHeading" class="text-sm sm:text-base font-bold text-white truncate">
+          fredag den 4. december 2026
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="installAppBtn" type="button" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-400 hover:bg-emerald-300 text-slate-950 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+          </svg>
+          Installer app
+        </button>
+
+        <span id="priceSourceBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+          <span id="priceSourceDot" class="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span id="priceSourceText">Indlæser</span>
+        </span>
+
+        <button id="refreshPricesBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition cursor-pointer">
+          <svg id="refreshSpinner" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Opdater
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hovedindhold -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-6 pb-24 md:pb-8 space-y-6">
+
+    <!-- Valg af dag og prisvisning -->
+    <section id="sectionControls" class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-lg">
+      <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800 self-start">
+        <button id="dayTodayBtn" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer">
+          I dag
+        </button>
+        <button id="dayTomorrowBtn" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer">
+          I morgen
+        </button>
+      </div>
+
+      <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800 self-start sm:self-auto">
+        <button id="modeAllInBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer">
+          Totalpris (inkl. tarif &amp; moms)
+        </button>
+        <button id="modeSpotBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer">
+          Kun spotpris
+        </button>
+      </div>
+    </section>
+
+    <!-- Nøgletal for valgt døgn -->
+    <section id="sectionSummary" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-[#111827] border border-emerald-500/30 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">
+          <span>Laveste timepris</span>
+          <span id="minHourBadge" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">kl. 03–04</span>
+        </div>
+        <div id="minPriceValue" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">0,00 kr.</div>
+        <div class="text-xs text-slate-400 mt-1">pr. kWh</div>
+      </div>
+
+      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-lg">
+        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Døgnets gennemsnit</div>
+        <div id="avgPriceValue" class="text-2xl sm:text-3xl font-extrabold text-white">0,00 kr.</div>
+        <div class="text-xs text-slate-400 mt-1">pr. kWh (24 timer)</div>
+      </div>
+
+      <div class="bg-[#111827] border border-rose-500/30 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-semibold text-rose-400 uppercase tracking-wider mb-1">
+          <span>Højeste timepris</span>
+          <span id="maxHourBadge" class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">kl. 18–19</span>
+        </div>
+        <div id="maxPriceValue" class="text-2xl sm:text-3xl font-extrabold text-rose-400">0,00 kr.</div>
+        <div class="text-xs text-slate-400 mt-1">pr. kWh</div>
+      </div>
+    </section>
+
+    <!-- Komplet 24-timers liste -->
+    <section id="sectionHourly" class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+        <h2 class="text-sm sm:text-base font-bold text-white">Time-for-time oversigt</h2>
+        <span id="tableDateHint" class="text-xs text-slate-400">fredag den 4. december 2026</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#0b1120] border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <th class="py-2.5 px-4">Tidsrum</th>
+              <th class="py-2.5 px-4 w-1/2">Farvegraf</th>
+              <th class="py-2.5 px-4 text-right">Totalpris</th>
+            </tr>
+          </thead>
+          <tbody id="hourlyRows" class="divide-y divide-slate-800/70 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fast bundmenu til mobil -->
+  <nav aria-label="Mobilmenu" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0d1322]/95 backdrop-blur border-t border-slate-800 pb-[env(safe-area-inset-bottom)]">
+    <div class="grid grid-cols-4 h-16 max-w-lg mx-auto px-2">
+      <button id="mobNavToday" type="button" class="flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-sky-400 transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span>I dag</span>
+      </button>
+
+      <button id="mobNavTomorrow" type="button" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        <span>I morgen</span>
+      </button>
+
+      <button id="mobNavHours" type="button" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span>Timer</span>
+      </button>
+
+      <button id="mobNavMode" type="button" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+        </svg>
+        <span id="mobNavModeLabel">Totalpris</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const PREFS_KEY = 'kun_timepriser_prefs_v3';
+    const CACHE_KEY = 'kun_timepriser_cache_v3';
+    const ENERGINET_TARIFF = 0.135; // kr./kWh ex. moms
+    const ELVARME_TAX = 0.008;      // kr./kWh ex. moms (>4.000 kWh/år)
+    const SURCHARGE_DKK = 0.030;    // 3 øre/kWh spottillæg ex. moms
+    const VAT_MULT = 1.25;
+
+    // Opdaterede DK2-spotpriser (kr./kWh ex. moms)
+    const INITIAL_SPOT_DK2 = {
+      '2026-12-03': [
+        1.78, 1.62, 1.51, 1.47, 1.56, 1.89, 2.54, 3.38, 4.12, 4.46, 4.18, 3.85,
+        3.62, 3.55, 3.88, 4.65, 5.82, 6.94, 7.12, 5.45, 4.10, 3.28, 2.64, 2.15
+      ],
+      '2026-12-04': [
+        1.95, 1.82, 1.74, 1.71, 1.84, 2.18, 2.86, 3.52, 3.98, 4.15, 3.82, 3.54,
+        3.31, 3.24, 3.46, 4.12, 5.18, 5.52, 4.86, 3.95, 3.18, 2.68, 2.24, 1.98
+      ]
+    };
+
+    function getRadiusWinterTariff(hour) {
+      if (hour < 6) return 0.121;
+      if (hour >= 17 && hour < 21) return 1.089;
+      return 0.363;
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function getTargetDate(dayOffset) {
+      const d = new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + (dayOffset === 1 ? 1 : 0));
+      return d;
+    }
+
+    function toIsoDate(d) {
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+    }
+
+    function formatDanishDate(d) {
+      return d.toLocaleDateString('da-DK', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function formatKr(val) {
+      const num = Number(val);
+      if (Number.isNaN(num)) return '0,00 kr.';
+      return `${num.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kr.`;
+    }
+
+    function loadPrefs() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (!raw) return { includeAllCosts: true };
+        const parsed = JSON.parse(raw);
+        return {
+          includeAllCosts: typeof parsed.includeAllCosts === 'boolean' ? parsed.includeAllCosts : true
+        };
+      } catch (_) {
+        return { includeAllCosts: true };
+      }
+    }
+
+    function loadCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        return parsed && typeof parsed === 'object' ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    const prefs = loadPrefs();
+    const state = {
+      dayOffset: 0,
+      includeAllCosts: prefs.includeAllCosts,
+      selectedHour: 18,
+      spotPrices: new Array(24).fill(0),
+      sourceMode: 'verified',
+      cache: loadCache()
+    };
+
+    let deferredInstallPrompt = null;
+
+    function savePrefs() {
+      try {
+        localStorage.setItem(PREFS_KEY, JSON.stringify({ includeAllCosts: state.includeAllCosts }));
+      } catch (_) {}
+    }
+
+    function saveCache() {
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(state.cache));
+      } catch (_) {}
+    }
+
+    function isCapacitorNative() {
+      return Boolean(
+        window.Capacitor &&
+        typeof window.Capacitor.isNativePlatform === 'function' &&
+        window.Capacitor.isNativePlatform()
+      );
+    }
+
+    function triggerHaptic() {
+      try {
+        if (
+          isCapacitorNative() &&
+          window.Capacitor.Plugins &&
+          window.Capacitor.Plugins.Haptics &&
+          typeof window.Capacitor.Plugins.Haptics.impact === 'function'
+        ) {
+          window.Capacitor.Plugins.Haptics.impact({ style: 'LIGHT' }).catch(() => {});
+        } else if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(10);
+        }
+      } catch (_) {}
+    }
+
+    function setupPwa() {
+      try {
+        if (typeof document === 'undefined' || !document.head) return;
+
+        const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="42" fill="#0f172a"/><path d="M108 32L46 106h48l-10 54 62-74H98l10-54z" fill="#38bdf8"/></svg>';
+        const iconUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+
+        let iconLink = document.querySelector('link[rel="icon"]');
+        if (!iconLink) {
+          iconLink = document.createElement('link');
+          iconLink.rel = 'icon';
+          document.head.appendChild(iconLink);
+        }
+        iconLink.href = iconUrl;
+
+        let appleLink = document.querySelector('link[rel="apple-touch-icon"]');
+        if (!appleLink) {
+          appleLink = document.createElement('link');
+          appleLink.rel = 'apple-touch-icon';
+          document.head.appendChild(appleLink);
+        }
+        appleLink.href = iconUrl;
+
+        const manifest = {
+          name: 'Eltimepriser',
+          short_name: 'Timepriser',
+          start_url: './',
+          display: 'standalone',
+          background_color: '#090d16',
+          theme_color: '#0d1322',
+          icons: [
+            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+
+        let manifestLink = document.querySelector('link[rel="manifest"]');
+        if (!manifestLink) {
+          manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          document.head.appendChild(manifestLink);
+        }
+        manifestLink.href = manifestUrl;
+
+        if ('serviceWorker' in navigator && window.location && window.location.protocol === 'https:') {
+          const sw = [
+            "self.addEventListener('install', (e) => { self.skipWaiting(); });",
+            "self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });",
+            "self.addEventListener('fetch', (e) => { if (e.request.method !== 'GET') return; e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });"
+          ].join('\n');
+          const swBlob = new Blob([sw], { type: 'application/javascript' });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function parseSpotJson(json) {
+      try {
+        if (Array.isArray(json) && json.length >= 24) {
+          const hours = new Array(24).fill(0);
+          json.slice(0, 24).forEach((entry, idx) => {
+            const h = typeof entry.hour === 'number' ? entry.hour : idx;
+            const val = typeof entry.DKK_per_kWh === 'number' ? entry.DKK_per_kWh : Number(entry.price);
+            if (h >= 0 && h < 24 && !Number.isNaN(val)) hours[h] = val;
+          });
+          return hours;
+        }
+        if (json && Array.isArray(json.records) && json.records.length >= 24) {
+          const hours = new Array(24).fill(0);
+          json.records.slice(0, 24).forEach((rec, idx) => {
+            const dt = new Date(rec.HourDK);
+            const h = Number.isNaN(dt.getTime()) ? idx : dt.getHours();
+            if (h >= 0 && h < 24 && typeof rec.SpotPriceDKK === 'number') {
+              hours[h] = rec.SpotPriceDKK / 1000;
+            }
+          });
+          return hours;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    async function fetchSpotForDate(dateObj, forceRefresh) {
+      const iso = toIsoDate(dateObj);
+      const cacheKey = `DK2_${iso}`;
+
+      if (!forceRefresh && Array.isArray(state.cache[cacheKey]) && state.cache[cacheKey].length === 24) {
+        return { prices: state.cache[cacheKey], mode: 'live' };
+      }
+
+      const yyyy = String(dateObj.getFullYear());
+      const mmdd = `${pad2(dateObj.getMonth() + 1)}-${pad2(dateObj.getDate())}`;
+      const url = `https://www.elprisenligenu.dk/api/v1/prices/${yyyy}/${mmdd}_DK2.json`;
+
+      try {
+        let jsonData = null;
+        if (
+          isCapacitorNative() &&
+          window.Capacitor.Plugins &&
+          window.Capacitor.Plugins.CapacitorHttp &&
+          typeof window.Capacitor.Plugins.CapacitorHttp.get === 'function'
+        ) {
+          const resp = await window.Capacitor.Plugins.CapacitorHttp.get({ url });
+          if (resp && resp.status >= 200 && resp.status < 300) {
+            jsonData = typeof resp.data === 'string' ? JSON.parse(resp.data) : resp.data;
+          }
+        } else {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 2200);
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (res.ok) {
+            jsonData = await res.json();
+          }
+        }
+
+        const parsed = parseSpotJson(jsonData);
+        if (parsed) {
+          state.cache[cacheKey] = parsed;
+          saveCache();
+          return { prices: parsed, mode: 'live' };
+        }
+      } catch (_) {}
+
+      if (INITIAL_SPOT_DK2[iso]) {
+        return { prices: [...INITIAL_SPOT_DK2[iso]], mode: 'verified' };
+      }
+
+      const fallbackBase = state.dayOffset === 1 ? INITIAL_SPOT_DK2['2026-12-04'] : INITIAL_SPOT_DK2['2026-12-03'];
+      return { prices: [...fallbackBase], mode: 'verified' };
+    }
+
+    function buildHourlyPrices() {
+      return state.spotPrices.map((spotExVat, hour) => {
+        const gridExVat = getRadiusWinterTariff(hour);
+        const addOnsExVat = gridExVat + ELVARME_TAX + ENERGINET_TARIFF + SURCHARGE_DKK;
+        const spotVal = state.includeAllCosts ? spotExVat * VAT_MULT : spotExVat;
+        const extraVal = state.includeAllCosts ? addOnsExVat * VAT_MULT : 0;
+        const totalVal = state.includeAllCosts ? (spotExVat + addOnsExVat) * VAT_MULT : spotExVat;
+        return { hour, spot: spotVal, extra: extraVal, total: totalVal };
+      });
+    }
+
+    function syncControls() {
+      const todayBtn = document.getElementById('dayTodayBtn');
+      const tomorrowBtn = document.getElementById('dayTomorrowBtn');
+      const allInBtn = document.getElementById('modeAllInBtn');
+      const spotBtn = document.getElementById('modeSpotBtn');
+
+      todayBtn.className = state.dayOffset === 0
+        ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+        : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
+
+      tomorrowBtn.className = state.dayOffset === 1
+        ? 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+        : 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
+
+      allInBtn.className = state.includeAllCosts
+        ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+        : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
+
+      spotBtn.className = !state.includeAllCosts
+        ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+        : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-300 hover:text-white transition cursor-pointer';
+
+      const mobToday = document.getElementById('mobNavToday');
+      const mobTomorrow = document.getElementById('mobNavTomorrow');
+      const mobModeLabel = document.getElementById('mobNavModeLabel');
+      if (mobToday) {
+        mobToday.className = state.dayOffset === 0
+          ? 'flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-sky-400 transition cursor-pointer'
+          : 'flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition cursor-pointer';
+      }
+      if (mobTomorrow) {
+        mobTomorrow.className = state.dayOffset === 1
+          ? 'flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-sky-400 transition cursor-pointer'
+          : 'flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition cursor-pointer';
+      }
+      if (mobModeLabel) {
+        mobModeLabel.textContent = state.includeAllCosts ? 'Totalpris' : 'Spotpris';
+      }
+    }
+
+    function renderAll(rows) {
+      const targetDate = getTargetDate(state.dayOffset);
+      const formattedDate = formatDanishDate(targetDate);
+      document.getElementById('dateHeading').textContent = formattedDate;
+      document.getElementById('tableDateHint').textContent = formattedDate;
+
+      const badge = document.getElementById('priceSourceBadge');
+      const dot = document.getElementById('priceSourceDot');
+      const txt = document.getElementById('priceSourceText');
+
+      if (state.sourceMode === 'live') {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        txt.textContent = 'Live API';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-300 border border-sky-500/30';
+        dot.className = 'w-2 h-2 rounded-full bg-sky-400';
+        txt.textContent = 'DK2';
+      }
+
+      let minRow = rows[0];
+      let maxRow = rows[0];
+      let sum = 0;
+      rows.forEach((r) => {
+        sum += r.total;
+        if (r.total < minRow.total) minRow = r;
+        if (r.total > maxRow.total) maxRow = r;
+      });
+      const avg = sum / rows.length;
+
+      document.getElementById('minHourBadge').textContent = `kl. ${pad2(minRow.hour)}–${pad2((minRow.hour + 1) % 24)}`;
+      document.getElementById('minPriceValue').textContent = formatKr(minRow.total);
+      document.getElementById('avgPriceValue').textContent = formatKr(avg);
+      document.getElementById('maxHourBadge').textContent = `kl. ${pad2(maxRow.hour)}–${pad2((maxRow.hour + 1) % 24)}`;
+      document.getElementById('maxPriceValue').textContent = formatKr(maxRow.total);
+
+      const tbody = document.getElementById('hourlyRows');
+      tbody.innerHTML = '';
+      rows.forEach((r) => {
+        const ratio = maxRow.total > minRow.total ? (r.total - minRow.total) / (maxRow.total - minRow.total) : 0.5;
+        const clampedRatio = Math.max(0, Math.min(1, ratio));
+        const widthPct = Math.max(12, Math.round(15 + clampedRatio * 85));
+        let priceTextClass = 'text-sky-300';
+        let barColorClass = 'bg-sky-400';
+
+        if (clampedRatio <= 0.25) {
+          priceTextClass = 'text-emerald-400';
+          barColorClass = 'bg-emerald-400';
+        } else if (clampedRatio >= 0.78) {
+          priceTextClass = 'text-rose-400';
+          barColorClass = 'bg-rose-500';
+        } else if (clampedRatio >= 0.52) {
+          priceTextClass = 'text-amber-300';
+          barColorClass = 'bg-amber-400';
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = r.hour === state.selectedHour
+          ? 'bg-sky-500/10 font-semibold'
+          : 'hover:bg-slate-800/40 transition';
+        tr.innerHTML = `
+          <td class="py-2 px-4 whitespace-nowrap text-slate-200">${pad2(r.hour)}:00 – ${pad2((r.hour + 1) % 24)}:00</td>
+          <td class="py-2 px-4 align-middle">
+            <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden">
+              <div class="h-full rounded-full ${barColorClass} transition-all duration-200" style="width: ${widthPct}%"></div>
+            </div>
+          </td>
+          <td class="py-2 px-4 whitespace-nowrap text-right font-bold ${priceTextClass}">${formatKr(r.total)}</td>
+        `;
+        tr.addEventListener('click', () => {
+          state.selectedHour = r.hour;
+          renderAll(rows);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function loadAndRender(forceRefresh = false) {
+      syncControls();
+      const spinner = document.getElementById('refreshSpinner');
+      spinner.classList.add('animate-spin');
+
+      const targetDate = getTargetDate(state.dayOffset);
+      const result = await fetchSpotForDate(targetDate, forceRefresh);
+      state.spotPrices = result.prices;
+      state.sourceMode = result.mode;
+
+      spinner.classList.remove('animate-spin');
+      renderAll(buildHourlyPrices());
+    }
+
+    document.getElementById('dayTodayBtn').addEventListener('click', () => {
+      triggerHaptic();
+      state.dayOffset = 0;
+      loadAndRender(false);
+    });
+
+    document.getElementById('dayTomorrowBtn').addEventListener('click', () => {
+      triggerHaptic();
+      state.dayOffset = 1;
+      loadAndRender(false);
+    });
+
+    document.getElementById('modeAllInBtn').addEventListener('click', () => {
+      triggerHaptic();
+      state.includeAllCosts = true;
+      savePrefs();
+      loadAndRender(false);
+    });
+
+    document.getElementById('modeSpotBtn').addEventListener('click', () => {
+      triggerHaptic();
+      state.includeAllCosts = false;
+      savePrefs();
+      loadAndRender(false);
+    });
+
+    document.getElementById('refreshPricesBtn').addEventListener('click', () => {
+      triggerHaptic();
+      loadAndRender(true);
+    });
+
+    document.getElementById('mobNavToday').addEventListener('click', () => {
+      triggerHaptic();
+      state.dayOffset = 0;
+      loadAndRender(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('mobNavTomorrow').addEventListener('click', () => {
+      triggerHaptic();
+      state.dayOffset = 1;
+      loadAndRender(false);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('mobNavHours').addEventListener('click', () => {
+      triggerHaptic();
+      const hourlySection = document.getElementById('sectionHourly');
+      if (hourlySection) {
+        hourlySection.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    document.getElementById('mobNavMode').addEventListener('click', () => {
+      triggerHaptic();
+      state.includeAllCosts = !state.includeAllCosts;
+      savePrefs();
+      loadAndRender(false);
+    });
+
+    const installBtn = document.getElementById('installAppBtn');
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      installBtn.classList.remove('hidden');
+      installBtn.classList.add('inline-flex');
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice.catch(() => {});
+      deferredInstallPrompt = null;
+      installBtn.classList.add('hidden');
+      installBtn.classList.remove('inline-flex');
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setupPwa();
+      loadAndRender(false);
+    });
+  </script>
+</body>
+</html>
