@@ -1,1 +1,847 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#090d16" />
+  <title>Elforbrug – MJ Mobilside</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #090d16;
+      color: #f1f5f9;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.11), transparent 55%);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
 
+  <!-- Mobil-topbjælke med MJ-hjerte-logo og Menu-knap -->
+  <header class="bg-[#0d1322]/95 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- MJ-hjerte-logo -->
+      <a href="index.html" class="flex items-center gap-2.5 min-w-0 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-500/20 via-pink-500/15 to-sky-500/20 border border-rose-400/30 flex items-center justify-center shadow-md shadow-rose-500/15 shrink-0 group-active:scale-95 transition">
+          <svg class="w-6 h-6" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="mjHeartGradForbrug" x1="6" y1="9" x2="34" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="55%" stop-color="#e11d48" />
+                <stop offset="100%" stop-color="#9f1239" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M20 32C20 32 8.5 24.6 8.5 16.2C8.5 12.7 11.2 10 14.5 10C16.7 10 18.7 11.1 20 12.9C21.3 11.1 23.3 10 25.5 10C28.8 10 31.5 12.7 31.5 16.2C31.5 24.6 20 32 20 32Z"
+              fill="url(#mjHeartGradForbrug)"
+              stroke="#fda4af"
+              stroke-width="1.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12.8 22V15.5L15.6 19.2L18.4 15.5V22"
+              stroke="#ffffff"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M25.2 15.5V20C25.2 21.2 24.3 22 23 22C22.1 22 21.4 21.5 21.1 20.8"
+              stroke="#ffffff"
+              stroke-width="1.9"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="25.2" cy="13.4" r="1" fill="#ffffff" />
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-extrabold text-white tracking-tight truncate">MJ Mobilside</div>
+          <div class="text-[11px] text-sky-400 font-medium truncate">Elforbrug</div>
+        </div>
+      </a>
+
+      <!-- Menu-knap -->
+      <button
+        id="fbMenuToggleBtn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="fbMobileDrawer"
+        class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white border border-slate-700 text-xs font-bold transition cursor-pointer shadow-sm shrink-0"
+      >
+        <svg id="fbMenuOpenIcon" class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="fbMenuCloseIcon" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+        <span id="fbMenuBtnLabel">Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mørk baggrund når menuen er åben -->
+  <div id="fbDrawerBackdrop" class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs hidden transition-opacity"></div>
+
+  <!-- Udtræksmenu (Slide-in Drawer) -->
+  <aside
+    id="fbMobileDrawer"
+    aria-label="Hovedmenu"
+    class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[82vw] bg-[#0f172a] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]"
+  >
+    <div class="space-y-6">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <span class="text-sm font-extrabold uppercase tracking-wider text-sky-400">Navigation</span>
+        <button
+          id="fbDrawerCloseBtn"
+          type="button"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer"
+          aria-label="Luk menu"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="space-y-2">
+        <a href="index.html" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white border border-transparent transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span>Forside</span>
+        </a>
+
+        <a href="eltimepriser.html" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-semibold text-slate-300 hover:bg-slate-800/80 hover:text-white border border-transparent transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span>Elpriser</span>
+        </a>
+
+        <a href="elforbrug.html" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition cursor-pointer">
+          <svg class="w-5 h-5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Elforbrug</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-slate-800 space-y-3">
+      <div id="fbAuthUserInfo" class="hidden items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-slate-900 border border-slate-800">
+        <span id="fbAuthUserEmail" class="text-xs font-semibold text-emerald-300 truncate"></span>
+        <button id="fbLogoutBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition cursor-pointer shrink-0">
+          Log ud
+        </button>
+      </div>
+      <div class="text-xs text-slate-400">
+        Tryk på et menupunkt for at skifte side.
+      </div>
+    </div>
+  </aside>
+
+  <!-- Login-gate på elforbrug.html -->
+  <section id="fbLoginGate" class="hidden flex-1 max-w-md w-full mx-auto px-4 py-8">
+    <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-white">Log ind for at se elforbrug</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Indtast brugernavn og adgangskode</p>
+        </div>
+        <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/30 flex items-center justify-center">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+      </div>
+
+      <form id="fbLoginForm" class="space-y-3">
+        <div>
+          <label for="fbLoginUsername" class="block text-xs font-semibold text-slate-300 mb-1">Brugernavn (e-mail)</label>
+          <input id="fbLoginUsername" type="email" required autocomplete="username" placeholder="Indtast din e-mail" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <div>
+          <label for="fbLoginPassword" class="block text-xs font-semibold text-slate-300 mb-1">Adgangskode</label>
+          <input id="fbLoginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+        <label class="flex items-center gap-2.5 pt-0.5 text-xs font-medium text-slate-300 cursor-pointer select-none">
+          <input id="fbRememberLoginCheckbox" type="checkbox" checked class="w-4 h-4 rounded border-slate-600 bg-[#0b1120] text-sky-500 focus:ring-sky-500 cursor-pointer" />
+          <span>Husk login på denne enhed</span>
+        </label>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 text-sm font-extrabold transition cursor-pointer shadow-lg shadow-sky-500/20">
+          Log ind
+        </button>
+        <div id="fbLoginStatus" class="text-xs font-semibold min-h-[1rem]"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Hovedindhold: Elforbrug -->
+  <main id="fbMainContent" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-24 md:pb-8 space-y-5">
+
+    <!-- Topkort med nøgletal -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+      <div class="bg-[#111827] border border-sky-500/30 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-semibold text-sky-400 uppercase tracking-wider mb-1">
+          <span>Forbrug jan–nov</span>
+          <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">2026</span>
+        </div>
+        <div id="ytdKwhValue" class="text-2xl sm:text-3xl font-extrabold text-white">13.676,60 kWh</div>
+        <div id="ytdCostEstimate" class="text-xs text-slate-400 mt-1">Estimeret udgift: 22.815 kr.</div>
+      </div>
+
+      <div class="bg-[#111827] border border-emerald-500/30 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">
+          <span>Laveste måned</span>
+          <span id="minMonthBadge" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Jul</span>
+        </div>
+        <div id="minMonthValue" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">467,59 kWh</div>
+        <div class="text-xs text-slate-400 mt-1">Sommerforbrug</div>
+      </div>
+
+      <div class="bg-[#111827] border border-amber-500/30 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">
+          <span>Højeste måned</span>
+          <span id="maxMonthBadge" class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Jan</span>
+        </div>
+        <div id="maxMonthValue" class="text-2xl sm:text-3xl font-extrabold text-amber-300">3.171,32 kWh</div>
+        <div class="text-xs text-slate-400 mt-1">Vinterspids</div>
+      </div>
+    </section>
+
+    <!-- Døgnprofil time for time (00-23) fra Eloverblik time-fil -->
+    <section id="sectionHourlyProfile" class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Døgnforbrug time for time (00:00 – 23:00)</h2>
+          <p id="hourlyProfileSubtitle" class="text-xs text-slate-400 mt-0.5">
+            Gennemsnit pr. time fra Eloverblik time-data (30. nov. 2026) · Snit 54,34 kWh/døgn
+          </p>
+        </div>
+
+        <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800 self-start">
+          <button id="profileNovBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer">
+            November 2026
+          </button>
+          <button id="profileYearBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+            Hele 2026
+          </button>
+        </div>
+      </div>
+
+      <!-- Søjlegraf for de 24 timer -->
+      <div class="pt-2">
+        <div id="hourlyProfileBars" class="grid gap-1 sm:gap-1.5 items-end h-36 sm:h-44 border-b border-slate-800 pb-2" style="grid-template-columns: repeat(24, minmax(0, 1fr));"></div>
+        <div id="hourlyProfileLabels" class="grid gap-1 sm:gap-1.5 pt-1.5 text-[10px] sm:text-xs font-medium text-slate-400 text-center" style="grid-template-columns: repeat(24, minmax(0, 1fr));"></div>
+      </div>
+
+      <!-- Valgt time info -->
+      <div class="px-3.5 py-2.5 rounded-xl bg-[#0b1120] border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-slate-300">Tidsrum: <strong id="hourlySelRange" class="text-sky-400">18:00 – 19:00</strong></span>
+        <span class="text-slate-300">Gennemsnitligt forbrug: <strong id="hourlySelKwh" class="text-white">2,43 kWh/t</strong></span>
+        <span class="text-slate-400">Spidslast 17–21: <strong id="hourlyPeakShare" class="text-amber-300">17,5 %</strong> af døgnet</span>
+      </div>
+    </section>
+
+    <!-- Registrer / opdater måleraflæsning -->
+    <section class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Registrer eller importér elforbrug (kWh)</h2>
+          <p class="text-xs text-slate-400">Indlæs måneds- eller timefil fra Eloverblik.dk (.xlsx / .csv) eller ret manuelt</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="eloverblikFileInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Importér Eloverblik (.xlsx/.csv)</span>
+          </label>
+          <input id="eloverblikFileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
+          <button id="resetConsumptionBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition cursor-pointer">
+            Nulstil til 30. nov. filer
+          </button>
+        </div>
+      </div>
+
+      <form id="consumptionForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+        <div>
+          <label for="monthSelect" class="block text-xs font-semibold text-slate-300 mb-1">Måned</label>
+          <select id="monthSelect" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="0">Januar</option>
+            <option value="1">Februar</option>
+            <option value="2">Marts</option>
+            <option value="3">April</option>
+            <option value="4">Maj</option>
+            <option value="5">Juni</option>
+            <option value="6">Juli</option>
+            <option value="7">August</option>
+            <option value="8">September</option>
+            <option value="9">Oktober</option>
+            <option value="10" selected>November</option>
+            <option value="11">December</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="kwhInput" class="block text-xs font-semibold text-slate-300 mb-1">Forbrug (kWh)</label>
+          <input id="kwhInput" type="number" step="0.01" min="0" required placeholder="f.eks. 1630.30" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+        </div>
+
+        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 text-sm font-extrabold transition cursor-pointer">
+          Gem forbrug
+        </button>
+      </form>
+      <div id="consumptionFeedback" class="text-xs font-semibold text-emerald-400 min-h-[1rem]"></div>
+    </section>
+
+    <!-- Månedlig oversigt med farvegraf -->
+    <section id="sectionMonthlyConsumption" class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
+        <h2 class="text-sm sm:text-base font-bold text-white">Månedligt elforbrug (kWh)</h2>
+        <span id="consumptionSourceHint" class="text-xs text-slate-400 truncate">Målepunkt 571313174111541670 · Stue plan</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#0b1120] border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <th class="py-2.5 px-4">Måned</th>
+              <th class="py-2.5 px-4 w-1/2">Forbrugsgraf</th>
+              <th class="py-2.5 px-4 text-right">kWh</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyConsumptionRows" class="divide-y divide-slate-800/70 text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Fast bundmenu til mobil -->
+  <nav id="fbBottomNav" aria-label="Mobilmenu" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0d1322]/95 backdrop-blur border-t border-slate-800 pb-[env(safe-area-inset-bottom)]">
+    <div class="grid grid-cols-3 h-16 max-w-lg mx-auto px-2">
+      <a href="index.html" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span>Forside</span>
+      </a>
+
+      <a href="eltimepriser.html" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+        </svg>
+        <span>Elpriser</span>
+      </a>
+
+      <a href="elforbrug.html" class="flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-sky-400 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+        </svg>
+        <span>Elforbrug</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const CONSUMPTION_STORAGE_KEY = 'mj_mobilside_consumption_2026_v3';
+    const HOURLY_PROFILE_STORAGE_KEY = 'mj_mobilside_hourly_2026_v3';
+
+    // Præcise månedstal fra "stue Forbrug og produktion mdn - 30-11.xlsx"
+    const DEFAULT_MONTHLY_DATA = [
+      { label: 'Jan', fullName: 'Januar', kwh: 3171.32, avgPrice: 1.45, note: '01-01 – 01-02' },
+      { label: 'Feb', fullName: 'Februar', kwh: 2576.28, avgPrice: 1.51, note: '01-02 – 01-03' },
+      { label: 'Mar', fullName: 'Marts', kwh: 1498.39, avgPrice: 1.36, note: '01-03 – 01-04' },
+      { label: 'Apr', fullName: 'April', kwh: 993.45, avgPrice: 1.15, note: '01-04 – 01-05' },
+      { label: 'Maj', fullName: 'Maj', kwh: 599.48, avgPrice: 1.11, note: '01-05 – 01-06' },
+      { label: 'Jun', fullName: 'Juni', kwh: 472.41, avgPrice: 1.17, note: '01-06 – 01-07' },
+      { label: 'Jul', fullName: 'Juli', kwh: 467.59, avgPrice: 1.68, note: '01-07 – 01-08' },
+      { label: 'Aug', fullName: 'August', kwh: 683.53, avgPrice: 1.76, note: '01-08 – 01-09' },
+      { label: 'Sep', fullName: 'September', kwh: 612.16, avgPrice: 2.02, note: '01-09 – 01-10' },
+      { label: 'Okt', fullName: 'Oktober', kwh: 971.69, avgPrice: 2.33, note: '01-10 – 01-11' },
+      { label: 'Nov', fullName: 'November', kwh: 1630.30, avgPrice: 2.15, note: 'Komplet 01-11 – 01-12' },
+      { label: 'Dec', fullName: 'December', kwh: 0, avgPrice: 2.25, note: 'Afventer aflæsning' }
+    ];
+
+    // Præcise gennemsnitlige timeprofiler (kWh/t) fra "stueplan Forbrug og produktion time - 30-11.xlsx"
+    const DEFAULT_HOURLY_PROFILES = {
+      nov: {
+        label: 'November 2026 (komplet)',
+        hours: [
+          2.33, 2.34, 2.68, 2.66, 2.41, 2.34, 2.24, 2.21, 2.05, 2.18, 2.03, 2.06,
+          2.00, 1.98, 2.17, 2.17, 2.33, 2.35, 2.43, 2.35, 2.37, 2.24, 2.23, 2.18
+        ]
+      },
+      year: {
+        label: 'Hele 2026 (jan–nov, 8.016 timer)',
+        hours: [
+          1.87, 1.96, 2.13, 2.00, 1.88, 1.75, 1.50, 1.46, 1.47, 1.54, 1.59, 1.58,
+          1.57, 1.58, 1.66, 1.66, 1.75, 1.86, 1.92, 1.80, 1.69, 1.62, 1.57, 1.70
+        ]
+      }
+    };
+
+    function loadConsumptionData() {
+      try {
+        const raw = localStorage.getItem(CONSUMPTION_STORAGE_KEY);
+        if (!raw) return DEFAULT_MONTHLY_DATA.map((item) => ({ ...item }));
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length === 12) {
+          return parsed;
+        }
+      } catch (_) {}
+      return DEFAULT_MONTHLY_DATA.map((item) => ({ ...item }));
+    }
+
+    function saveConsumptionData(data) {
+      try {
+        localStorage.setItem(CONSUMPTION_STORAGE_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    function loadHourlyProfiles() {
+      try {
+        const raw = localStorage.getItem(HOURLY_PROFILE_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.nov?.hours) && Array.isArray(parsed.year?.hours)) {
+            return parsed;
+          }
+        }
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(DEFAULT_HOURLY_PROFILES));
+    }
+
+    function saveHourlyProfiles(profiles) {
+      try {
+        localStorage.setItem(HOURLY_PROFILE_STORAGE_KEY, JSON.stringify(profiles));
+      } catch (_) {}
+    }
+
+    let monthlyData = loadConsumptionData();
+    let hourlyProfiles = loadHourlyProfiles();
+    let activeHourlyKey = 'nov';
+    let selectedProfileHour = 18;
+
+    function formatKwh(val) {
+      return `${Number(val).toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kWh`;
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, '0');
+    }
+
+    function renderHourlyProfile() {
+      const profile = hourlyProfiles[activeHourlyKey] || hourlyProfiles.nov;
+      const hours = profile.hours;
+      const dailyTotal = hours.reduce((s, v) => s + v, 0);
+      const peak17to21 = hours[17] + hours[18] + hours[19] + hours[20];
+      const peakShare = dailyTotal > 0 ? (peak17to21 / dailyTotal) * 100 : 0;
+
+      document.getElementById('hourlyProfileSubtitle').textContent =
+        `${profile.label} · Snit ${dailyTotal.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kWh/døgn`;
+
+      const novBtn = document.getElementById('profileNovBtn');
+      const yearBtn = document.getElementById('profileYearBtn');
+      novBtn.className = activeHourlyKey === 'nov'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+      yearBtn.className = activeHourlyKey === 'year'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+
+      const maxVal = Math.max(...hours, 0.5);
+      const minVal = Math.min(...hours);
+      const barsEl = document.getElementById('hourlyProfileBars');
+      const labelsEl = document.getElementById('hourlyProfileLabels');
+      barsEl.innerHTML = '';
+      labelsEl.innerHTML = '';
+
+      hours.forEach((val, h) => {
+        const heightPct = Math.max(12, Math.round((val / maxVal) * 100));
+        const ratio = maxVal > minVal ? (val - minVal) / (maxVal - minVal) : 0.5;
+        const isPeak = h >= 17 && h < 21;
+
+        let colorClass = 'bg-sky-400 hover:bg-sky-300';
+        if (ratio <= 0.25) colorClass = 'bg-emerald-400 hover:bg-emerald-300';
+        else if (isPeak) colorClass = 'bg-amber-400 hover:bg-amber-300';
+        else if (ratio >= 0.78) colorClass = 'bg-indigo-400 hover:bg-indigo-300';
+
+        const col = document.createElement('div');
+        col.className = 'h-full flex flex-col justify-end items-center cursor-pointer group';
+        col.title = `Kl. ${pad2(h)}:00 – ${pad2((h + 1) % 24)}:00 · ${val.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kWh/t`;
+
+        const bar = document.createElement('div');
+        bar.style.height = `${heightPct}%`;
+        bar.className = `w-full rounded-t-md transition-all duration-200 ${colorClass} ${
+          h === selectedProfileHour ? 'ring-2 ring-white ring-offset-1 ring-offset-[#111827]' : 'opacity-85 group-hover:opacity-100'
+        }`;
+        col.appendChild(bar);
+
+        const selectHour = () => {
+          selectedProfileHour = h;
+          renderHourlyProfile();
+        };
+        col.addEventListener('mouseenter', selectHour);
+        col.addEventListener('click', selectHour);
+        barsEl.appendChild(col);
+
+        const lbl = document.createElement('div');
+        lbl.textContent = pad2(h);
+        lbl.className = h === selectedProfileHour
+          ? 'font-extrabold text-white bg-slate-800 rounded'
+          : isPeak
+          ? 'text-amber-300 font-semibold'
+          : h % 2 === 0
+          ? 'text-slate-300'
+          : 'text-slate-500 hidden sm:block';
+        labelsEl.appendChild(lbl);
+      });
+
+      const selVal = hours[selectedProfileHour] || 0;
+      document.getElementById('hourlySelRange').textContent = `${pad2(selectedProfileHour)}:00 – ${pad2((selectedProfileHour + 1) % 24)}:00`;
+      document.getElementById('hourlySelKwh').textContent =
+        `${selVal.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kWh/t`;
+      document.getElementById('hourlyPeakShare').textContent =
+        `${peakShare.toLocaleString('da-DK', { maximumFractionDigits: 1 })} %`;
+    }
+
+    function renderConsumption() {
+      let totalKwh = 0;
+      let totalEstimatedDkk = 0;
+      const recordedMonths = monthlyData.filter((m) => m.kwh > 0);
+      let minItem = recordedMonths[0] || monthlyData[0];
+      let maxItem = recordedMonths[0] || monthlyData[0];
+
+      monthlyData.forEach((m) => {
+        totalKwh += m.kwh;
+        totalEstimatedDkk += m.kwh * (m.avgPrice || 1.75);
+        if (m.kwh > 0 && m.kwh < minItem.kwh) minItem = m;
+        if (m.kwh > maxItem.kwh) maxItem = m;
+      });
+
+      document.getElementById('ytdKwhValue').textContent = formatKwh(totalKwh);
+      document.getElementById('ytdCostEstimate').textContent =
+        `Estimeret udgift: ${Math.round(totalEstimatedDkk).toLocaleString('da-DK')} kr. (${recordedMonths.length} mdr.)`;
+
+      document.getElementById('minMonthBadge').textContent = minItem.label;
+      document.getElementById('minMonthValue').textContent = formatKwh(minItem.kwh);
+      document.getElementById('maxMonthBadge').textContent = maxItem.label;
+      document.getElementById('maxMonthValue').textContent = formatKwh(maxItem.kwh);
+
+      const tbody = document.getElementById('monthlyConsumptionRows');
+      tbody.innerHTML = '';
+
+      monthlyData.forEach((m, idx) => {
+        const hasValue = m.kwh > 0;
+        const ratio = hasValue && maxItem.kwh > minItem.kwh ? (m.kwh - minItem.kwh) / (maxItem.kwh - minItem.kwh) : 0;
+        const clamped = Math.max(0, Math.min(1, ratio));
+        const widthPct = hasValue ? Math.max(12, Math.round(14 + clamped * 86)) : 0;
+
+        let barColor = 'bg-sky-400';
+        let textColor = 'text-sky-300';
+        if (!hasValue) {
+          barColor = 'bg-slate-700';
+          textColor = 'text-slate-500';
+        } else if (clamped <= 0.25) {
+          barColor = 'bg-emerald-400';
+          textColor = 'text-emerald-400';
+        } else if (clamped >= 0.75) {
+          barColor = 'bg-rose-500';
+          textColor = 'text-rose-400';
+        } else if (clamped >= 0.45) {
+          barColor = 'bg-amber-400';
+          textColor = 'text-amber-300';
+        }
+
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-800/40 transition cursor-pointer';
+        tr.innerHTML = `
+          <td class="py-2.5 px-4 whitespace-nowrap">
+            <div class="font-semibold text-slate-200">${m.fullName}</div>
+            ${m.note ? `<div class="text-[11px] text-slate-400">${m.note}</div>` : ''}
+          </td>
+          <td class="py-2.5 px-4 align-middle">
+            <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden">
+              <div class="h-full rounded-full ${barColor} transition-all duration-200" style="width: ${widthPct}%"></div>
+            </div>
+          </td>
+          <td class="py-2.5 px-4 whitespace-nowrap text-right font-bold ${textColor}">
+            ${hasValue ? formatKwh(m.kwh) : '—'}
+          </td>
+        `;
+        tr.addEventListener('click', () => {
+          document.getElementById('monthSelect').value = String(idx);
+          document.getElementById('kwhInput').value = m.kwh > 0 ? m.kwh : '';
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    document.getElementById('profileNovBtn').addEventListener('click', () => {
+      activeHourlyKey = 'nov';
+      renderHourlyProfile();
+    });
+
+    document.getElementById('profileYearBtn').addEventListener('click', () => {
+      activeHourlyKey = 'year';
+      renderHourlyProfile();
+    });
+
+    document.getElementById('consumptionForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const idx = Number(document.getElementById('monthSelect').value);
+      const val = Number(document.getElementById('kwhInput').value);
+      if (Number.isNaN(idx) || idx < 0 || idx > 11 || Number.isNaN(val) || val < 0) return;
+
+      monthlyData[idx].kwh = Number(val.toFixed(2));
+      monthlyData[idx].note = 'Manuelt opdateret';
+      saveConsumptionData(monthlyData);
+      renderConsumption();
+
+      const fb = document.getElementById('consumptionFeedback');
+      fb.textContent = `Gemte ${formatKwh(monthlyData[idx].kwh)} for ${monthlyData[idx].fullName}.`;
+      setTimeout(() => {
+        fb.textContent = '';
+      }, 2800);
+    });
+
+    // Importér Eloverblik .xlsx eller .csv (understøtter både måneds- og timeeksport)
+    document.getElementById('eloverblikFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          if (typeof XLSX === 'undefined') {
+            throw new Error('Excel-læser ikke klar');
+          }
+          const data = new Uint8Array(evt.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, raw: true });
+
+          const monthTotals = new Array(12).fill(0);
+          const monthCounts = new Array(12).fill(0);
+          const hourSums = new Array(24).fill(0);
+          const hourCounts = new Array(24).fill(0);
+          let hasHourlyTimestamps = false;
+
+          rows.forEach((row) => {
+            if (!Array.isArray(row) || row.length < 3) return;
+            const startCell = String(row[1] ?? '').trim();
+            const dateMatch = startCell.match(/^(\d{2})-(\d{2})-(\d{4})(?:\s+(\d{2}):\d{2})?/);
+            if (!dateMatch) return;
+
+            const monthIdx = Number(dateMatch[2]) - 1;
+            const hourStr = dateMatch[4];
+            if (monthIdx < 0 || monthIdx > 11) return;
+
+            const rawVal = row[2];
+            const numVal = typeof rawVal === 'number'
+              ? rawVal
+              : Number(String(rawVal ?? '').replace(/\./g, '').replace(',', '.'));
+            if (!Number.isNaN(numVal) && numVal >= 0) {
+              monthTotals[monthIdx] += numVal;
+              monthCounts[monthIdx] += 1;
+
+              if (hourStr !== undefined) {
+                const h = Number(hourStr);
+                if (h >= 0 && h < 24) {
+                  hasHourlyTimestamps = true;
+                  hourSums[h] += numVal;
+                  hourCounts[h] += 1;
+                }
+              }
+            }
+          });
+
+          const matchedMonths = monthCounts.filter((c) => c > 0).length;
+          if (matchedMonths > 0) {
+            monthTotals.forEach((sum, idx) => {
+              if (monthCounts[idx] > 0) {
+                monthlyData[idx].kwh = Number(sum.toFixed(2));
+                monthlyData[idx].note = `Fra ${file.name}`;
+              }
+            });
+            saveConsumptionData(monthlyData);
+            renderConsumption();
+
+            if (hasHourlyTimestamps) {
+              hourlyProfiles.nov = {
+                label: `Importeret timeprofil (${file.name})`,
+                hours: hourSums.map((s, h) => (hourCounts[h] > 0 ? Number((s / hourCounts[h]).toFixed(2)) : 0))
+              };
+              activeHourlyKey = 'nov';
+              saveHourlyProfiles(hourlyProfiles);
+              renderHourlyProfile();
+            }
+
+            document.getElementById('consumptionFeedback').textContent = hasHourlyTimestamps
+              ? `Indlæste ${hourCounts.reduce((a, b) => a + b, 0)} timer fordelt på ${matchedMonths} måneder fra "${file.name}".`
+              : `Indlæste ${matchedMonths} måneder fra "${file.name}".`;
+          } else {
+            document.getElementById('consumptionFeedback').textContent =
+              'Kunne ikke finde forbrugstal i filen.';
+          }
+        } catch (_) {
+          document.getElementById('consumptionFeedback').textContent =
+            'Kunne ikke læse filen. Tjek at det er en Eloverblik .xlsx eller .csv.';
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    });
+
+    document.getElementById('resetConsumptionBtn').addEventListener('click', () => {
+      monthlyData = DEFAULT_MONTHLY_DATA.map((item) => ({ ...item }));
+      hourlyProfiles = JSON.parse(JSON.stringify(DEFAULT_HOURLY_PROFILES));
+      saveConsumptionData(monthlyData);
+      saveHourlyProfiles(hourlyProfiles);
+      renderConsumption();
+      renderHourlyProfile();
+      const fb = document.getElementById('consumptionFeedback');
+      fb.textContent = 'Gendannede alle tal fra Eloverblik-filerne (30. nov. 2026).';
+      setTimeout(() => {
+        fb.textContent = '';
+      }, 2800);
+    });
+
+    // Udtræksmenu i topbjælken
+    const fbMenuToggleBtn = document.getElementById('fbMenuToggleBtn');
+    const fbDrawerCloseBtn = document.getElementById('fbDrawerCloseBtn');
+    const fbDrawerBackdrop = document.getElementById('fbDrawerBackdrop');
+    const fbMobileDrawer = document.getElementById('fbMobileDrawer');
+    const fbMenuOpenIcon = document.getElementById('fbMenuOpenIcon');
+    const fbMenuCloseIcon = document.getElementById('fbMenuCloseIcon');
+    const fbMenuBtnLabel = document.getElementById('fbMenuBtnLabel');
+    let isFbMenuOpen = false;
+
+    function setFbMenuState(open) {
+      isFbMenuOpen = Boolean(open);
+      fbMenuToggleBtn.setAttribute('aria-expanded', String(isFbMenuOpen));
+      if (isFbMenuOpen) {
+        fbMobileDrawer.classList.remove('translate-x-full');
+        fbMobileDrawer.classList.add('translate-x-0');
+        fbDrawerBackdrop.classList.remove('hidden');
+        fbMenuOpenIcon.classList.add('hidden');
+        fbMenuCloseIcon.classList.remove('hidden');
+        fbMenuBtnLabel.textContent = 'Luk';
+      } else {
+        fbMobileDrawer.classList.add('translate-x-full');
+        fbMobileDrawer.classList.remove('translate-x-0');
+        fbDrawerBackdrop.classList.add('hidden');
+        fbMenuOpenIcon.classList.remove('hidden');
+        fbMenuCloseIcon.classList.add('hidden');
+        fbMenuBtnLabel.textContent = 'Menu';
+      }
+    }
+
+    fbMenuToggleBtn.addEventListener('click', () => setFbMenuState(!isFbMenuOpen));
+    fbDrawerCloseBtn.addEventListener('click', () => setFbMenuState(false));
+    fbDrawerBackdrop.addEventListener('click', () => setFbMenuState(false));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isFbMenuOpen) setFbMenuState(false);
+    });
+
+    // Fælles login-tjek
+    const ALLOWED_USERS = {
+      'mlarsen76@outlook.dk': 'Seasalt+999',
+      'janeslangerup@hotmail.com': 'Seasalt+999'
+    };
+    const REMEMBER_LOGIN_KEY = 'mj_mobilside_remembered_user_v1';
+    const SESSION_LOGIN_KEY = 'mj_mobilside_session_user_v1';
+
+    const fbLoginGate = document.getElementById('fbLoginGate');
+    const fbMainContent = document.getElementById('fbMainContent');
+    const fbBottomNav = document.getElementById('fbBottomNav');
+    const fbLoginForm = document.getElementById('fbLoginForm');
+    const fbLoginStatus = document.getElementById('fbLoginStatus');
+    const fbRememberLoginCheckbox = document.getElementById('fbRememberLoginCheckbox');
+    const fbAuthUserInfo = document.getElementById('fbAuthUserInfo');
+    const fbAuthUserEmail = document.getElementById('fbAuthUserEmail');
+    const fbLogoutBtn = document.getElementById('fbLogoutBtn');
+
+    function getActiveUserEmail() {
+      try {
+        const remembered = localStorage.getItem(REMEMBER_LOGIN_KEY);
+        if (remembered && ALLOWED_USERS[remembered.toLowerCase()]) {
+          return remembered.toLowerCase();
+        }
+        const sessionUser = sessionStorage.getItem(SESSION_LOGIN_KEY);
+        if (sessionUser && ALLOWED_USERS[sessionUser.toLowerCase()]) {
+          return sessionUser.toLowerCase();
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function applyFbAuthState() {
+      const email = getActiveUserEmail();
+      if (email) {
+        fbLoginGate.classList.add('hidden');
+        fbMainContent.classList.remove('hidden');
+        fbBottomNav.classList.remove('hidden');
+        fbAuthUserEmail.textContent = email;
+        fbAuthUserInfo.classList.remove('hidden');
+        fbAuthUserInfo.classList.add('flex');
+      } else {
+        fbLoginGate.classList.remove('hidden');
+        fbMainContent.classList.add('hidden');
+        fbBottomNav.classList.add('hidden');
+        fbAuthUserInfo.classList.add('hidden');
+        fbAuthUserInfo.classList.remove('flex');
+      }
+    }
+
+    fbLoginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('fbLoginUsername').value.trim().toLowerCase();
+      const password = document.getElementById('fbLoginPassword').value;
+
+      if (!ALLOWED_USERS[emailInput] || ALLOWED_USERS[emailInput] !== password) {
+        fbLoginStatus.className = 'text-xs font-semibold text-rose-400 min-h-[1rem]';
+        fbLoginStatus.textContent = 'Forkert brugernavn eller adgangskode.';
+        return;
+      }
+
+      try {
+        sessionStorage.setItem(SESSION_LOGIN_KEY, emailInput);
+        if (fbRememberLoginCheckbox && fbRememberLoginCheckbox.checked) {
+          localStorage.setItem(REMEMBER_LOGIN_KEY, emailInput);
+        } else {
+          localStorage.removeItem(REMEMBER_LOGIN_KEY);
+        }
+      } catch (_) {}
+
+      fbLoginStatus.textContent = '';
+      e.target.reset();
+      if (fbRememberLoginCheckbox) fbRememberLoginCheckbox.checked = true;
+      applyFbAuthState();
+    });
+
+    fbLogoutBtn.addEventListener('click', () => {
+      try {
+        localStorage.removeItem(REMEMBER_LOGIN_KEY);
+        sessionStorage.removeItem(SESSION_LOGIN_KEY);
+      } catch (_) {}
+      setFbMenuState(false);
+      applyFbAuthState();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyFbAuthState();
+      document.getElementById('kwhInput').value = monthlyData[10].kwh;
+      renderHourlyProfile();
+      renderConsumption();
+    });
+  </script>
+</body>
+</html>
