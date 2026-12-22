@@ -281,12 +281,12 @@
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-[#0b1120] border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              <th class="py-2.5 px-4">Tidsrum</th>
-              <th class="py-2.5 px-4 w-1/2">Farvegraf</th>
-              <th class="py-2.5 px-4 text-right">Totalpris</th>
+              <th class="py-2.5 px-2.5 sm:px-4 whitespace-nowrap">Tidsrum</th>
+              <th class="py-2.5 px-2 sm:px-4">Farvegraf</th>
+              <th class="py-2.5 px-2.5 sm:px-4 text-right whitespace-nowrap">Totalpris</th>
             </tr>
           </thead>
-          <tbody id="hourlyRows" class="divide-y divide-slate-800/70 text-sm"></tbody>
+          <tbody id="hourlyRows" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
         </table>
       </div>
     </section>
@@ -698,21 +698,21 @@
 
         const tr = document.createElement('tr');
         tr.className = isCurrentHour
-          ? 'bg-sky-500/20 border-l-4 border-l-sky-400 font-bold ring-1 ring-inset ring-sky-400/40'
+          ? 'bg-sky-500/20 border-l-4 border-l-sky-400 font-bold'
           : 'hover:bg-slate-800/40 transition';
         tr.innerHTML = `
-          <td class="py-2 px-4 whitespace-nowrap text-slate-200">
-            <span class="inline-flex items-center gap-2">
-              <span>${pad2(r.hour)}:00 – ${pad2((r.hour + 1) % 24)}:00</span>
-              ${isCurrentHour ? '<span class="px-1.5 py-0.5 rounded bg-sky-400 text-slate-950 text-[10px] font-extrabold tracking-wide">NU</span>' : ''}
+          <td class="py-2 px-2.5 sm:px-4 whitespace-nowrap text-slate-200">
+            <span class="inline-flex items-center gap-1.5">
+              <span>${pad2(r.hour)}:00–${pad2((r.hour + 1) % 24)}:00</span>
+              ${isCurrentHour ? '<span class="px-1 py-0.5 rounded bg-sky-400 text-slate-950 text-[9px] font-extrabold leading-none">NU</span>' : ''}
             </span>
           </td>
-          <td class="py-2 px-4 align-middle">
-            <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden ${isCurrentHour ? 'ring-1 ring-sky-300/70' : ''}">
+          <td class="py-2 px-2 sm:px-4 align-middle w-full">
+            <div class="w-full min-w-[48px] h-3 rounded-full bg-slate-800/90 overflow-hidden ${isCurrentHour ? 'ring-1 ring-sky-300/70' : ''}">
               <div class="h-full rounded-full ${barColorClass} transition-all duration-200" style="width: ${widthPct}%"></div>
             </div>
           </td>
-          <td class="py-2 px-4 whitespace-nowrap text-right font-bold ${priceTextClass}">${formatKr(r.total)}</td>
+          <td class="py-2 px-2.5 sm:px-4 whitespace-nowrap text-right font-bold ${priceTextClass}">${formatKr(r.total)}</td>
         `;
         tr.addEventListener('click', () => {
           state.selectedHour = r.hour;
