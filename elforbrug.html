@@ -225,6 +225,38 @@
       </div>
     </section>
 
+    <!-- Månedligt elforbrug (kWh) med søjlediagram og tabel -->
+    <section id="sectionMonthlyConsumption" class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+      <div class="px-4 sm:px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Månedligt elforbrug (kWh)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Oversigt for hele året 2026</p>
+        </div>
+        <span id="selectedMonthSummary" class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300">
+          Vælg en måned i diagrammet
+        </span>
+      </div>
+
+      <!-- Visuelt søjlediagram (Jan–Dec) -->
+      <div class="px-2.5 sm:px-5 py-4 border-b border-slate-800 bg-[#0b1120]/50">
+        <div id="monthlyChartBars" class="grid grid-cols-12 gap-1 sm:gap-2 items-end h-40 sm:h-44 pt-3"></div>
+      </div>
+
+      <!-- Detaljeret tabel -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-[#0b1120] border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+              <th class="py-2.5 px-2.5 sm:px-4 whitespace-nowrap">Måned</th>
+              <th class="py-2.5 px-2 sm:px-4 w-full">Farvegraf</th>
+              <th class="py-2.5 px-2.5 sm:px-4 text-right whitespace-nowrap">Forbrug</th>
+            </tr>
+          </thead>
+          <tbody id="monthlyRows" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
+        </table>
+      </div>
+    </section>
+
     <!-- Clivet Varmepumpe (SmartHome) -->
     <section class="bg-[#111827] border border-sky-500/30 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -288,38 +320,6 @@
       </div>
     </section>
 
-    <!-- Månedligt elforbrug (kWh) med søjlediagram og tabel -->
-    <section id="sectionMonthlyConsumption" class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-      <div class="px-4 sm:px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-base sm:text-lg font-extrabold text-white">Månedligt elforbrug (kWh)</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Oversigt for hele året 2026</p>
-        </div>
-        <span id="selectedMonthSummary" class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300">
-          Vælg en måned i diagrammet
-        </span>
-      </div>
-
-      <!-- Visuelt søjlediagram (Jan–Dec) -->
-      <div class="px-2.5 sm:px-5 py-4 border-b border-slate-800 bg-[#0b1120]/50">
-        <div id="monthlyChartBars" class="grid grid-cols-12 gap-1 sm:gap-2 items-end h-40 sm:h-44 pt-3"></div>
-      </div>
-
-      <!-- Detaljeret tabel -->
-      <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-[#0b1120] border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              <th class="py-2.5 px-2.5 sm:px-4 whitespace-nowrap">Måned</th>
-              <th class="py-2.5 px-2 sm:px-4 w-full">Farvegraf</th>
-              <th class="py-2.5 px-2.5 sm:px-4 text-right whitespace-nowrap">Forbrug</th>
-            </tr>
-          </thead>
-          <tbody id="monthlyRows" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
-        </table>
-      </div>
-    </section>
-
   </main>
 
   <script>
@@ -334,42 +334,42 @@
 
     // Månedligt elforbrug for stueplan (kWh) i 2026
     const MONTHLY_DATA = [
-      4596.00, // Januar
-      3900.00, // Februar
-      2040.00, // Marts
-      1143.00, // April
-      665.00,  // Maj
-      553.00,  // Juni
-      784.00,  // Juli
-      1204.00, // August
-      1235.00, // September
-      2268.00, // Oktober
+      3171.32, // Januar
+      2576.28, // Februar
+      1498.39, // Marts
+      993.45,  // April
+      599.48,  // Maj
+      472.41,  // Juni
+      467.59,  // Juli
+      683.53,  // August
+      612.16,  // September
+      971.69,  // Oktober
       2084.88, // November
       1657.81  // December
     ];
 
-    // Clivet Varmepumpe data fra SmartHome-appen
+    // Clivet Varmepumpe data fra SmartHome-appen – nulstillet og klar til nye data
     const HP_DATA = {
       year: {
-        label: 't.o.m. 3. dec. 2026',
-        total: 10572.00,
-        heat: 8880.60,
-        dhw: 739.51,
-        other: 951.89
+        label: 'Afventer nye data',
+        total: 0,
+        heat: 0,
+        dhw: 0,
+        other: 0
       },
       dec: {
-        label: '1.–3. dec. (snit 60,33 kWh/døgn)',
-        total: 181.00,
-        heat: 153.00,
-        dhw: 18.00,
-        other: 10.00
+        label: 'Afventer nye data',
+        total: 0,
+        heat: 0,
+        dhw: 0,
+        other: 0
       },
       day: {
-        label: 'Seneste døgn (3. dec. 2026)',
-        total: 64.00,
-        heat: 54.00,
-        dhw: 8.00,
-        other: 2.00
+        label: 'Afventer nye data',
+        total: 0,
+        heat: 0,
+        dhw: 0,
+        other: 0
       }
     };
 
