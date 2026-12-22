@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090d16" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gl. Stationsvej" />
   <title>Elforbrug – Gl. Stationsvej</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,18 +19,18 @@
       color: #f1f5f9;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
-      background-image: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.11), transparent 55%);
+      background-image: radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.10), transparent 55%);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500/30 selection:text-sky-200 overflow-x-hidden">
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-500/30 selection:text-emerald-200 overflow-x-hidden">
 
   <!-- Mobil-topbjælke med MJ-hjerte-logo og Menu-knap -->
   <header class="bg-[#0d1322]/95 backdrop-blur border-b border-slate-800 sticky top-0 z-30">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
       <!-- MJ-hjerte-logo -->
       <a href="index.html" class="flex items-center gap-2.5 min-w-0 group">
-        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500/20 via-pink-500/15 to-sky-500/20 border border-rose-400/30 flex items-center justify-center shadow-md shadow-rose-500/15 shrink-0 group-active:scale-95 transition">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-rose-500/20 via-pink-500/15 to-emerald-500/20 border border-rose-400/30 flex items-center justify-center shadow-md shadow-rose-500/15 shrink-0 group-active:scale-95 transition">
           <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" aria-hidden="true">
             <defs>
               <linearGradient id="mjHeartGradForbrug" x1="2" y1="3" x2="38" y2="38" gradientUnits="userSpaceOnUse">
@@ -62,43 +65,56 @@
         </div>
         <div class="min-w-0">
           <div class="text-sm font-extrabold text-white tracking-tight truncate">Gl. Stationsvej</div>
-          <div class="text-[11px] text-sky-400 font-medium truncate">Elforbrug</div>
+          <div class="text-[11px] text-emerald-400 font-medium truncate">Elforbrug · Stueplan</div>
         </div>
       </a>
 
       <!-- Menu-knap -->
       <button
-        id="fbMenuToggleBtn"
+        id="forbrugMenuToggleBtn"
         type="button"
         aria-expanded="false"
-        aria-controls="fbMobileDrawer"
+        aria-controls="forbrugMobileDrawer"
         class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white border border-slate-700 text-xs font-bold transition cursor-pointer shadow-sm shrink-0"
       >
-        <svg id="fbMenuOpenIcon" class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg id="forbrugMenuOpenIcon" class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
-        <svg id="fbMenuCloseIcon" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <svg id="forbrugMenuCloseIcon" class="w-5 h-5 text-rose-400 hidden" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
         </svg>
-        <span id="fbMenuBtnLabel">Menu</span>
+        <span id="forbrugMenuBtnLabel">Menu</span>
       </button>
+    </div>
+
+    <!-- Sekundær statuslinje -->
+    <div class="border-t border-slate-800/80 bg-[#0b1120]/70">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-2">
+        <span class="text-xs font-semibold text-slate-300 truncate">
+          2026 · Samlet elmåler og Clivet-varmepumpe
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 shrink-0">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          Opdateret
+        </span>
+      </div>
     </div>
   </header>
 
   <!-- Mørk baggrund når menuen er åben -->
-  <div id="fbDrawerBackdrop" class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs hidden transition-opacity"></div>
+  <div id="forbrugDrawerBackdrop" class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs hidden transition-opacity"></div>
 
   <!-- Udtræksmenu (Slide-in Drawer) -->
   <aside
-    id="fbMobileDrawer"
+    id="forbrugMobileDrawer"
     aria-label="Hovedmenu"
     class="fixed top-0 right-0 bottom-0 z-50 w-72 max-w-[82vw] bg-[#0f172a] border-l border-slate-800 shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between p-5 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))]"
   >
     <div class="space-y-6">
       <div class="flex items-center justify-between pb-4 border-b border-slate-800">
-        <span class="text-sm font-extrabold uppercase tracking-wider text-sky-400">Navigation</span>
+        <span class="text-sm font-extrabold uppercase tracking-wider text-emerald-400">Navigation</span>
         <button
-          id="fbDrawerCloseBtn"
+          id="forbrugDrawerCloseBtn"
           type="button"
           class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition cursor-pointer"
           aria-label="Luk menu"
@@ -124,7 +140,7 @@
           <span>Elpriser</span>
         </a>
 
-        <a href="elforbrug.html" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30 transition cursor-pointer">
+        <a href="elforbrug.html" class="w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-left text-sm font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 transition cursor-pointer">
           <svg class="w-5 h-5 shrink-0 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
           </svg>
@@ -134,9 +150,9 @@
     </div>
 
     <div class="pt-4 border-t border-slate-800 space-y-3">
-      <div id="fbAuthUserInfo" class="hidden items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-slate-900 border border-slate-800">
-        <span id="fbAuthUserEmail" class="text-xs font-semibold text-emerald-300 truncate"></span>
-        <button id="fbLogoutBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition cursor-pointer shrink-0">
+      <div id="forbrugAuthUserInfo" class="hidden items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-slate-900 border border-slate-800">
+        <span id="forbrugAuthUserEmail" class="text-xs font-semibold text-emerald-300 truncate"></span>
+        <button id="forbrugLogoutBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold transition cursor-pointer shrink-0">
           Log ud
         </button>
       </div>
@@ -146,432 +162,327 @@
     </div>
   </aside>
 
-  <!-- Login-gate på elforbrug.html -->
-  <section id="fbLoginGate" class="hidden flex-1 max-w-md w-full mx-auto px-4 py-8">
+  <!-- Login-gate -->
+  <section id="forbrugLoginGate" class="hidden flex-1 max-w-md w-full mx-auto px-4 py-8">
     <div class="bg-[#111827] border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
         <div>
           <h2 class="text-lg font-extrabold text-white">Log ind for at se elforbrug</h2>
           <p class="text-xs text-slate-400 mt-0.5">Indtast brugernavn og adgangskode</p>
         </div>
-        <div class="w-9 h-9 rounded-xl bg-sky-500/15 text-sky-400 border border-sky-500/30 flex items-center justify-center">
+        <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center justify-center">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
         </div>
       </div>
 
-      <form id="fbLoginForm" class="space-y-3">
+      <form id="forbrugLoginForm" class="space-y-3">
         <div>
-          <label for="fbLoginUsername" class="block text-xs font-semibold text-slate-300 mb-1">Brugernavn (e-mail)</label>
-          <input id="fbLoginUsername" type="email" required autocomplete="username" placeholder="Indtast din e-mail" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <label for="forbrugLoginUsername" class="block text-xs font-semibold text-slate-300 mb-1">Brugernavn (e-mail)</label>
+          <input id="forbrugLoginUsername" type="email" required autocomplete="username" placeholder="Indtast din e-mail" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
         <div>
-          <label for="fbLoginPassword" class="block text-xs font-semibold text-slate-300 mb-1">Adgangskode</label>
-          <input id="fbLoginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
+          <label for="forbrugLoginPassword" class="block text-xs font-semibold text-slate-300 mb-1">Adgangskode</label>
+          <input id="forbrugLoginPassword" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500" />
         </div>
         <label class="flex items-center gap-2.5 pt-0.5 text-xs font-medium text-slate-300 cursor-pointer select-none">
-          <input id="fbRememberLoginCheckbox" type="checkbox" checked class="w-4 h-4 rounded border-slate-600 bg-[#0b1120] text-sky-500 focus:ring-sky-500 cursor-pointer" />
+          <input id="forbrugRememberLoginCheckbox" type="checkbox" checked class="w-4 h-4 rounded border-slate-600 bg-[#0b1120] text-emerald-500 focus:ring-emerald-500 cursor-pointer" />
           <span>Husk login på denne enhed</span>
         </label>
-        <button type="submit" class="w-full py-3 rounded-2xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 text-sm font-extrabold transition cursor-pointer shadow-lg shadow-sky-500/20">
+        <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 text-sm font-extrabold transition cursor-pointer shadow-lg shadow-emerald-500/20">
           Log ind
         </button>
-        <div id="fbLoginStatus" class="text-xs font-semibold min-h-[1rem]"></div>
+        <div id="forbrugLoginStatus" class="text-xs font-semibold min-h-[1rem]"></div>
       </form>
     </div>
   </section>
 
-  <!-- Hovedindhold: Elforbrug -->
-  <main id="fbMainContent" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-24 md:pb-8 space-y-5">
+  <!-- Hovedindhold -->
+  <main id="forbrugMainContent" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
 
-    <!-- Topkort med nøgletal -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-      <div class="bg-[#111827] border border-sky-500/30 rounded-2xl p-4 shadow-lg">
-        <div class="flex items-center justify-between text-xs font-semibold text-sky-400 uppercase tracking-wider mb-1">
-          <span>Samlet elmåler 2026</span>
-          <span class="px-2 py-0.5 rounded bg-sky-500/15 text-sky-300">t.o.m. 3/12</span>
-        </div>
-        <div id="ytdKwhValue" class="text-2xl sm:text-3xl font-extrabold text-white">13.857,60 kWh</div>
-        <div id="ytdCostEstimate" class="text-xs text-slate-400 mt-1">Estimeret udgift: 23.222 kr.</div>
-      </div>
-
+    <!-- Nøgletal for hele året -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
       <div class="bg-[#111827] border border-emerald-500/30 rounded-2xl p-4 shadow-lg">
-        <div class="flex items-center justify-between text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">
-          <span>Laveste måned</span>
-          <span id="minMonthBadge" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300">Jul</span>
-        </div>
-        <div id="minMonthValue" class="text-2xl sm:text-3xl font-extrabold text-emerald-400">467,59 kWh</div>
-        <div class="text-xs text-slate-400 mt-1">Sommerforbrug</div>
+        <div class="text-xs font-semibold text-emerald-400 uppercase tracking-wider mb-1">Samlet forbrug 2026</div>
+        <div id="totalYearKwh" class="text-2xl sm:text-3xl font-extrabold text-white">0,00 kWh</div>
+        <div class="text-xs text-slate-400 mt-1">Januar – December (stueplan)</div>
       </div>
 
-      <div class="bg-[#111827] border border-amber-500/30 rounded-2xl p-4 shadow-lg">
-        <div class="flex items-center justify-between text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1">
+      <div class="bg-[#111827] border border-slate-800 rounded-2xl p-4 shadow-lg">
+        <div class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1">Månedligt snit</div>
+        <div id="avgMonthKwh" class="text-2xl sm:text-3xl font-extrabold text-white">0,00 kWh</div>
+        <div class="text-xs text-slate-400 mt-1">Gennemsnit over 12 måneder</div>
+      </div>
+
+      <div class="bg-[#111827] border border-rose-500/30 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between text-xs font-semibold text-rose-400 uppercase tracking-wider mb-1">
           <span>Højeste måned</span>
-          <span id="maxMonthBadge" class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Jan</span>
+          <span id="peakMonthBadge" class="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">–</span>
         </div>
-        <div id="maxMonthValue" class="text-2xl sm:text-3xl font-extrabold text-amber-300">3.171,32 kWh</div>
-        <div class="text-xs text-slate-400 mt-1">Vinterspids</div>
+        <div id="peakMonthKwh" class="text-2xl sm:text-3xl font-extrabold text-rose-400">0,00 kWh</div>
+        <div class="text-xs text-slate-400 mt-1">Registreret topforbrug</div>
       </div>
     </section>
 
-    <!-- Clivet Varmepumpe (SmartHome-data t.o.m. 3. dec. 2026) -->
-    <section id="sectionHeatPump" class="bg-[#111827] border border-teal-500/30 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
+    <!-- Clivet Varmepumpe (SmartHome) -->
+    <section class="bg-[#111827] border border-sky-500/30 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <div class="flex items-center gap-2">
-            <h2 class="text-sm sm:text-base font-bold text-white">Clivet Varmepumpe (SmartHome)</h2>
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-500/15 text-teal-300 border border-teal-500/30">
-              ~16 kW · t.o.m. 3. dec. 2026
-            </span>
-          </div>
-          <p class="text-xs text-slate-400 mt-0.5">
-            Varmepumpens eget elforbrug aflæst i SmartHome-appen (fordelt på Opvarmning, Varmt brugsvand og Andre)
-          </p>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Clivet Varmepumpe (SmartHome)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">SPHERA EVO 2.0 BOX · 80 m² gulvvarme · 200 L VVB · 100 L buffer</p>
         </div>
 
-        <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800">
-          <button id="hpPeriodYearBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-400 text-slate-950 transition cursor-pointer">
+        <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800 self-start">
+          <button type="button" data-hp-period="year" class="hp-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer">
             2026 i alt
           </button>
-          <button id="hpPeriodDecBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+          <button type="button" data-hp-period="dec" class="hp-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
             1.–3. dec.
           </button>
-          <button id="hpPeriodDayBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
+          <button type="button" data-hp-period="day" class="hp-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
             3. dec.
           </button>
         </div>
       </div>
 
-      <!-- Hovedtal + fordeling -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-teal-500/30">
-          <div id="hpTotalLabel" class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Varmepumpe 2026</div>
-          <div id="hpTotalValue" class="text-xl sm:text-2xl font-extrabold text-white mt-0.5">10.572,00 kWh</div>
-          <div id="hpTotalShare" class="text-[11px] text-teal-300 mt-0.5">76,3 % af elmåleren</div>
+        <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">I alt</div>
+          <div id="hpTotalVal" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">10.572,00 kWh</div>
+          <div id="hpSubLabel" class="text-[11px] text-sky-400 mt-0.5">t.o.m. 3. dec. 2026</div>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-slate-800">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Opvarmning</div>
-          <div id="hpHeatValue" class="text-xl sm:text-2xl font-extrabold text-emerald-300 mt-0.5">8.880,60 kWh</div>
-          <div id="hpHeatPct" class="text-[11px] text-slate-400 mt-0.5">84,0 % af VP-forbrug</div>
+        <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">Opvarmning</div>
+          <div id="hpHeatVal" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-0.5">8.880,60 kWh</div>
+          <div id="hpHeatPct" class="text-[11px] text-slate-400 mt-0.5">84,0 % af varmepumpe</div>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-slate-800">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-sky-400">DHW (Varmt vand)</div>
-          <div id="hpDhwValue" class="text-xl sm:text-2xl font-extrabold text-sky-300 mt-0.5">739,51 kWh</div>
-          <div id="hpDhwPct" class="text-[11px] text-slate-400 mt-0.5">7,0 % · 200 L VVB</div>
+        <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] font-semibold text-sky-400 uppercase tracking-wider">DHW (Varmt vand)</div>
+          <div id="hpDhwVal" class="text-lg sm:text-xl font-extrabold text-sky-300 mt-0.5">739,51 kWh</div>
+          <div id="hpDhwPct" class="text-[11px] text-slate-400 mt-0.5">7,0 % af varmepumpe</div>
         </div>
 
-        <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-slate-800">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-400">Andre (Standby/Pumper)</div>
-          <div id="hpOtherValue" class="text-xl sm:text-2xl font-extrabold text-indigo-300 mt-0.5">951,89 kWh</div>
-          <div id="hpOtherPct" class="text-[11px] text-slate-400 mt-0.5">9,0 % af VP-forbrug</div>
+        <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] font-semibold text-amber-300 uppercase tracking-wider">Andre (standby)</div>
+          <div id="hpOtherVal" class="text-lg sm:text-xl font-extrabold text-amber-300 mt-0.5">951,89 kWh</div>
+          <div id="hpOtherPct" class="text-[11px] text-slate-400 mt-0.5">9,0 % af varmepumpe</div>
         </div>
       </div>
 
-      <!-- Visuel fordelingsbjælke + sammenligning med husholdning -->
-      <div class="p-3.5 rounded-2xl bg-[#0b1120] border border-slate-800 space-y-2.5">
+      <!-- Andel af samlet elmåler -->
+      <div class="bg-[#0b1120] border border-slate-800 rounded-xl p-3.5 space-y-2">
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="font-semibold text-slate-200">Fordeling af varmepumpens forbrug:</span>
-          <span id="hpHouseholdCompare" class="text-slate-400">Øvrig husholdning i 2026: <strong class="text-slate-200">~3.285,60 kWh</strong> (23,7 %)</span>
+          <span class="font-semibold text-slate-300">Fordeling på samlet elmåler (2026)</span>
+          <span id="hpShareLabel" class="font-bold text-emerald-400">Varmepumpe: 10.572,00 kWh</span>
         </div>
         <div class="w-full h-3.5 rounded-full bg-slate-800 overflow-hidden flex">
-          <div id="hpBarHeat" class="h-full bg-emerald-400 transition-all duration-300" style="width: 84%"></div>
-          <div id="hpBarDhw" class="h-full bg-sky-400 transition-all duration-300" style="width: 7%"></div>
-          <div id="hpBarOther" class="h-full bg-indigo-400 transition-all duration-300" style="width: 9%"></div>
+          <div id="hpShareBar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-400 transition-all duration-300" style="width: 76%"></div>
         </div>
-        <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-300">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> Opvarmning</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> DHW (Varmt brugsvand)</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-400"></span> Andre</span>
+        <div class="flex items-center justify-between text-[11px] text-slate-400">
+          <span id="hpSharePctText">Clivet varmepumpe: — %</span>
+          <span id="householdRestText">Øvrig husholdning: — kWh</span>
         </div>
       </div>
     </section>
 
-    <!-- Månedlig oversigt med søjlediagram og farvegraf -->
+    <!-- Månedligt elforbrug (kWh) med søjlediagram og tabel -->
     <section id="sectionMonthlyConsumption" class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+      <div class="px-4 sm:px-5 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">Månedligt elforbrug (kWh)</h2>
-          <p class="text-[11px] text-slate-400 mt-0.5">Tryk på en måned i grafen eller tabellen for at rette eller se detaljer</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Månedligt elforbrug (kWh)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">Oversigt for hele året 2026</p>
         </div>
-        <span id="consumptionSourceHint" class="text-xs text-slate-400 truncate">Målepunkt 571313174111541670 · Stue plan</span>
+        <span id="selectedMonthSummary" class="px-3 py-1 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-xs font-bold text-emerald-300">
+          Vælg en måned i diagrammet
+        </span>
       </div>
 
-      <!-- Visuelt månedssøjlediagram (Jan-Dec) -->
-      <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-800/80 bg-[#0d1322]/60 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-          <span class="text-slate-300">Valgt måned: <strong id="monthlyChartSelLabel" class="text-sky-400">December</strong></span>
-          <span class="text-slate-300">Forbrug: <strong id="monthlyChartSelKwh" class="text-white">181,00 kWh</strong></span>
-          <span class="text-slate-400">Est. udgift: <strong id="monthlyChartSelCost" class="text-amber-300">407 kr.</strong></span>
-        </div>
-        <div id="monthlyChartBars" class="grid grid-cols-12 gap-1.5 sm:gap-2 items-end h-32 sm:h-40 pt-2 border-b border-slate-800 pb-1.5"></div>
-        <div id="monthlyChartLabels" class="grid grid-cols-12 gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold text-slate-400 text-center"></div>
+      <!-- Visuelt søjlediagram (Jan–Dec) -->
+      <div class="px-2.5 sm:px-5 py-4 border-b border-slate-800 bg-[#0b1120]/50">
+        <div id="monthlyChartBars" class="grid grid-cols-12 gap-1 sm:gap-2 items-end h-40 sm:h-44 pt-3"></div>
       </div>
 
+      <!-- Detaljeret tabel -->
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
             <tr class="bg-[#0b1120] border-b border-slate-800 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
-              <th class="py-2.5 px-4">Måned</th>
-              <th class="py-2.5 px-4 w-1/2">Forbrugsgraf</th>
-              <th class="py-2.5 px-4 text-right">kWh</th>
+              <th class="py-2.5 px-2.5 sm:px-4 whitespace-nowrap">Måned</th>
+              <th class="py-2.5 px-2 sm:px-4 w-full">Farvegraf</th>
+              <th class="py-2.5 px-2.5 sm:px-4 text-right whitespace-nowrap">Forbrug</th>
             </tr>
           </thead>
-          <tbody id="monthlyConsumptionRows" class="divide-y divide-slate-800/70 text-sm"></tbody>
+          <tbody id="monthlyRows" class="divide-y divide-slate-800/70 text-xs sm:text-sm"></tbody>
         </table>
       </div>
     </section>
 
   </main>
 
-  <!-- Fast bundmenu til mobil -->
-  <nav id="fbBottomNav" aria-label="Mobilmenu" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0d1322]/95 backdrop-blur border-t border-slate-800 pb-[env(safe-area-inset-bottom)]">
-    <div class="grid grid-cols-3 h-16 max-w-lg mx-auto px-2">
-      <a href="index.html" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-        </svg>
-        <span>Forside</span>
-      </a>
-
-      <a href="eltimepriser.html" class="flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-white transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-        <span>Elpriser</span>
-      </a>
-
-      <a href="elforbrug.html" class="flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-sky-400 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-        <span>Elforbrug</span>
-      </a>
-    </div>
-  </nav>
-
   <script>
-    const CONSUMPTION_STORAGE_KEY = 'mj_mobilside_consumption_2026_v6';
-
-    // Præcise månedstal fra Eloverblik (jan-nov) + opdateret december-tal (22-12-2026)
-    const DEFAULT_MONTHLY_DATA = [
-      { label: 'Jan', fullName: 'Januar', kwh: 3171.32, avgPrice: 1.45, note: '01-01 – 01-02' },
-      { label: 'Feb', fullName: 'Februar', kwh: 2576.28, avgPrice: 1.51, note: '01-02 – 01-03' },
-      { label: 'Mar', fullName: 'Marts', kwh: 1498.39, avgPrice: 1.36, note: '01-03 – 01-04' },
-      { label: 'Apr', fullName: 'April', kwh: 993.45, avgPrice: 1.15, note: '01-04 – 01-05' },
-      { label: 'Maj', fullName: 'Maj', kwh: 599.48, avgPrice: 1.11, note: '01-05 – 01-06' },
-      { label: 'Jun', fullName: 'Juni', kwh: 472.41, avgPrice: 1.17, note: '01-06 – 01-07' },
-      { label: 'Jul', fullName: 'Juli', kwh: 467.59, avgPrice: 1.68, note: '01-07 – 01-08' },
-      { label: 'Aug', fullName: 'August', kwh: 683.53, avgPrice: 1.76, note: '01-08 – 01-09' },
-      { label: 'Sep', fullName: 'September', kwh: 612.16, avgPrice: 2.02, note: '01-09 – 01-10' },
-      { label: 'Okt', fullName: 'Oktober', kwh: 971.69, avgPrice: 2.33, note: '01-10 – 01-11' },
-      { label: 'Nov', fullName: 'November', kwh: 2084.88, avgPrice: 2.15, note: 'Opdateret 22-12-2026' },
-      { label: 'Dec', fullName: 'December', kwh: 1657.81, avgPrice: 2.25, note: 'Opdateret 22-12-2026' }
+    const MONTH_NAMES = [
+      'Januar', 'Februar', 'Marts', 'April', 'Maj', 'Juni',
+      'Juli', 'August', 'September', 'Oktober', 'November', 'December'
+    ];
+    const MONTH_SHORT = [
+      'Jan', 'Feb', 'Mar', 'Apr', 'Maj', 'Jun',
+      'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dec'
     ];
 
-    // Clivet Varmepumpe data aflæst fra SmartHome-screenshots (04-12-2026)
-    const HEATPUMP_SMARTHOME_DATA = {
+    // Månedligt elforbrug for stueplan (kWh) i 2026
+    const MONTHLY_DATA = [
+      4596.00, // Januar
+      3900.00, // Februar
+      2040.00, // Marts
+      1143.00, // April
+      665.00,  // Maj
+      553.00,  // Juni
+      784.00,  // Juli
+      1204.00, // August
+      1235.00, // September
+      2268.00, // Oktober
+      2084.88, // November
+      1657.81  // December
+    ];
+
+    // Clivet Varmepumpe data fra SmartHome-appen
+    const HP_DATA = {
       year: {
-        label: 'Varmepumpe 2026',
+        label: 't.o.m. 3. dec. 2026',
         total: 10572.00,
-        heating: 8880.60,
+        heat: 8880.60,
         dhw: 739.51,
-        other: 951.89,
-        compareNote: 'Øvrig husholdning i 2026: <strong class="text-slate-200">~3.285,60 kWh</strong> (23,7 % af elmåleren)'
+        other: 951.89
       },
       dec: {
-        label: 'VP 1.–3. dec. 2026',
+        label: '1.–3. dec. (snit 60,33 kWh/døgn)',
         total: 181.00,
-        heating: 153.00,
+        heat: 153.00,
         dhw: 18.00,
-        other: 10.00,
-        compareNote: 'Gennemsnit 1.–3. dec.: <strong class="text-slate-200">60,33 kWh/døgn</strong> (Opvarmning 51,0 kWh/døgn)'
+        other: 10.00
       },
       day: {
-        label: 'VP 3. dec. 2026',
+        label: 'Seneste døgn (3. dec. 2026)',
         total: 64.00,
-        heating: 54.00,
+        heat: 54.00,
         dhw: 8.00,
-        other: 2.00,
-        compareNote: '3. dec. 2026: <strong class="text-slate-200">54,00 kWh</strong> varme + <strong class="text-sky-300">8,00 kWh</strong> varmt vand + <strong class="text-indigo-300">2,00 kWh</strong> øvrigt'
+        other: 2.00
       }
     };
 
-    function loadConsumptionData() {
-      try {
-        const raw = localStorage.getItem(CONSUMPTION_STORAGE_KEY);
-        if (!raw) return DEFAULT_MONTHLY_DATA.map((item) => ({ ...item }));
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length === 12) {
-          return parsed;
-        }
-      } catch (_) {}
-      return DEFAULT_MONTHLY_DATA.map((item) => ({ ...item }));
-    }
-
-    let monthlyData = loadConsumptionData();
-    let activeHpPeriod = 'year';
-    let selectedMonthIdx = 11;
+    let selectedMonthIdx = 11; // December som standard
+    let currentHpPeriod = 'year';
 
     function formatKwh(val) {
       return `${Number(val).toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kWh`;
     }
 
-    function renderHeatPumpSection() {
-      const data = HEATPUMP_SMARTHOME_DATA[activeHpPeriod] || HEATPUMP_SMARTHOME_DATA.year;
-      const meterTotal = monthlyData.reduce((s, m) => s + m.kwh, 0);
+    function formatPct(part, total) {
+      if (!total) return '0,0 %';
+      return `${((part / total) * 100).toLocaleString('da-DK', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+    }
 
-      ['year', 'dec', 'day'].forEach((key) => {
-        const btn = document.getElementById(`hpPeriod${key.charAt(0).toUpperCase() + key.slice(1)}Btn`);
-        if (!btn) return;
-        btn.className = activeHpPeriod === key
-          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-teal-400 text-slate-950 transition cursor-pointer'
-          : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+    function renderHeatPump() {
+      const d = HP_DATA[currentHpPeriod];
+      document.getElementById('hpTotalVal').textContent = formatKwh(d.total);
+      document.getElementById('hpSubLabel').textContent = d.label;
+      document.getElementById('hpHeatVal').textContent = formatKwh(d.heat);
+      document.getElementById('hpHeatPct').textContent = `${formatPct(d.heat, d.total)} af varmepumpe`;
+      document.getElementById('hpDhwVal').textContent = formatKwh(d.dhw);
+      document.getElementById('hpDhwPct').textContent = `${formatPct(d.dhw, d.total)} af varmepumpe`;
+      document.getElementById('hpOtherVal').textContent = formatKwh(d.other);
+      document.getElementById('hpOtherPct').textContent = `${formatPct(d.other, d.total)} af varmepumpe`;
+
+      document.querySelectorAll('.hp-tab-btn').forEach((btn) => {
+        const isActive = btn.dataset.hpPeriod === currentHpPeriod;
+        btn.className = isActive
+          ? 'hp-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
+          : 'hp-tab-btn px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
       });
-
-      const heatPct = data.total > 0 ? (data.heating / data.total) * 100 : 0;
-      const dhwPct = data.total > 0 ? (data.dhw / data.total) * 100 : 0;
-      const otherPct = data.total > 0 ? (data.other / data.total) * 100 : 0;
-
-      document.getElementById('hpTotalLabel').textContent = data.label;
-      document.getElementById('hpTotalValue').textContent = formatKwh(data.total);
-      document.getElementById('hpTotalShare').textContent = activeHpPeriod === 'year' && meterTotal > 0
-        ? `${((data.total / meterTotal) * 100).toLocaleString('da-DK', { maximumFractionDigits: 1 })} % af elmåleren`
-        : '100 % varmepumpedrift';
-
-      document.getElementById('hpHeatValue').textContent = formatKwh(data.heating);
-      document.getElementById('hpHeatPct').textContent = `${heatPct.toLocaleString('da-DK', { maximumFractionDigits: 1 })} % af VP-forbrug`;
-
-      document.getElementById('hpDhwValue').textContent = formatKwh(data.dhw);
-      document.getElementById('hpDhwPct').textContent = `${dhwPct.toLocaleString('da-DK', { maximumFractionDigits: 1 })} % · 200 L VVB`;
-
-      document.getElementById('hpOtherValue').textContent = formatKwh(data.other);
-      document.getElementById('hpOtherPct').textContent = `${otherPct.toLocaleString('da-DK', { maximumFractionDigits: 1 })} % af VP-forbrug`;
-
-      document.getElementById('hpBarHeat').style.width = `${heatPct.toFixed(1)}%`;
-      document.getElementById('hpBarDhw').style.width = `${dhwPct.toFixed(1)}%`;
-      document.getElementById('hpBarOther').style.width = `${otherPct.toFixed(1)}%`;
-      document.getElementById('hpHouseholdCompare').innerHTML = data.compareNote;
     }
 
     function renderConsumption() {
-      let totalKwh = 0;
-      let totalEstimatedDkk = 0;
-      const fullMonths = monthlyData.filter((m, idx) => m.kwh > 0 && idx < 11);
-      let minItem = fullMonths[0] || monthlyData[0];
-      let maxItem = fullMonths[0] || monthlyData[0];
+      const totalYear = MONTHLY_DATA.reduce((a, b) => a + b, 0);
+      const avgMonth = totalYear / MONTHLY_DATA.length;
+      const maxVal = Math.max(...MONTHLY_DATA);
+      const peakIdx = MONTHLY_DATA.indexOf(maxVal);
 
-      monthlyData.forEach((m, idx) => {
-        totalKwh += m.kwh;
-        totalEstimatedDkk += m.kwh * (m.avgPrice || 1.75);
-        if (idx < 11 && m.kwh > 0 && m.kwh < minItem.kwh) minItem = m;
-        if (idx < 11 && m.kwh > maxItem.kwh) maxItem = m;
+      document.getElementById('totalYearKwh').textContent = formatKwh(totalYear);
+      document.getElementById('avgMonthKwh').textContent = formatKwh(avgMonth);
+      document.getElementById('peakMonthBadge').textContent = MONTH_NAMES[peakIdx];
+      document.getElementById('peakMonthKwh').textContent = formatKwh(maxVal);
+
+      // Opdater andel af samlet elmåler (baseret på 2026 varmepumpetal)
+      const hpYearTotal = HP_DATA.year.total;
+      const pct = Math.min(100, (hpYearTotal / totalYear) * 100);
+      const rest = Math.max(0, totalYear - hpYearTotal);
+      document.getElementById('hpShareBar').style.width = `${pct.toFixed(1)}%`;
+      document.getElementById('hpShareLabel').textContent = `Varmepumpe: ${formatKwh(hpYearTotal)}`;
+      document.getElementById('hpSharePctText').textContent = `Clivet varmepumpe: ${pct.toLocaleString('da-DK', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} %`;
+      document.getElementById('householdRestText').textContent = `Øvrig husholdning: ${formatKwh(rest)}`;
+
+      // Valgt måned badge
+      document.getElementById('selectedMonthSummary').textContent =
+        `${MONTH_NAMES[selectedMonthIdx]}: ${formatKwh(MONTHLY_DATA[selectedMonthIdx])}`;
+
+      // Render søjlediagram
+      const chart = document.getElementById('monthlyChartBars');
+      chart.innerHTML = '';
+      MONTHLY_DATA.forEach((val, idx) => {
+        const heightPct = maxVal > 0 ? Math.max(6, Math.round((val / maxVal) * 100)) : 6;
+        const isSelected = idx === selectedMonthIdx;
+        let barColor = 'bg-emerald-500/80 hover:bg-emerald-400';
+        if (val >= maxVal * 0.8) barColor = 'bg-rose-500/85 hover:bg-rose-400';
+        else if (val >= maxVal * 0.45) barColor = 'bg-amber-400/85 hover:bg-amber-300';
+
+        const col = document.createElement('button');
+        col.type = 'button';
+        col.className = 'flex flex-col items-center justify-end h-full gap-1.5 group cursor-pointer focus:outline-none';
+        col.title = `${MONTH_NAMES[idx]}: ${formatKwh(val)}`;
+        col.innerHTML = `
+          <div class="w-full flex items-end justify-center flex-1">
+            <div class="w-full rounded-t-md ${barColor} ${isSelected ? 'ring-2 ring-white' : ''} transition-all duration-200" style="height: ${heightPct}%"></div>
+          </div>
+          <span class="text-[9px] sm:text-[11px] font-bold leading-none ${isSelected ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'}">${MONTH_SHORT[idx]}</span>
+        `;
+        col.addEventListener('click', () => {
+          selectedMonthIdx = idx;
+          renderConsumption();
+        });
+        chart.appendChild(col);
       });
 
-      document.getElementById('ytdKwhValue').textContent = formatKwh(totalKwh);
-      document.getElementById('ytdCostEstimate').textContent =
-        `Estimeret udgift: ${Math.round(totalEstimatedDkk).toLocaleString('da-DK')} kr. (t.o.m. 3/12)`;
-
-      document.getElementById('minMonthBadge').textContent = minItem.label;
-      document.getElementById('minMonthValue').textContent = formatKwh(minItem.kwh);
-      document.getElementById('maxMonthBadge').textContent = maxItem.label;
-      document.getElementById('maxMonthValue').textContent = formatKwh(maxItem.kwh);
-
-      // Render det visuelle månedssøjlediagram (Jan-Dec)
-      const chartBarsEl = document.getElementById('monthlyChartBars');
-      const chartLabelsEl = document.getElementById('monthlyChartLabels');
-      if (chartBarsEl && chartLabelsEl) {
-        chartBarsEl.innerHTML = '';
-        chartLabelsEl.innerHTML = '';
-        const chartMax = Math.max(...monthlyData.map((item) => item.kwh), 100);
-
-        monthlyData.forEach((m, idx) => {
-          const hasValue = m.kwh > 0;
-          const heightPct = hasValue ? Math.max(8, Math.round((m.kwh / chartMax) * 100)) : 4;
-          const ratio = hasValue && maxItem.kwh > minItem.kwh ? (m.kwh - minItem.kwh) / (maxItem.kwh - minItem.kwh) : 0;
-          const clamped = Math.max(0, Math.min(1, ratio));
-
-          let colColor = 'bg-sky-400 hover:bg-sky-300';
-          if (!hasValue) colColor = 'bg-slate-700';
-          else if (clamped <= 0.25) colColor = 'bg-emerald-400 hover:bg-emerald-300';
-          else if (clamped >= 0.75) colColor = 'bg-rose-500 hover:bg-rose-400';
-          else if (clamped >= 0.45) colColor = 'bg-amber-400 hover:bg-amber-300';
-
-          const col = document.createElement('div');
-          col.className = 'h-full flex flex-col justify-end items-center cursor-pointer group';
-          col.title = `${m.fullName}: ${hasValue ? formatKwh(m.kwh) : 'Ingen data'}`;
-
-          const bar = document.createElement('div');
-          bar.style.height = `${heightPct}%`;
-          bar.className = `w-full rounded-t-md transition-all duration-200 ${colColor} ${
-            idx === selectedMonthIdx ? 'ring-2 ring-white ring-offset-1 ring-offset-[#0d1322]' : 'opacity-85 group-hover:opacity-100'
-          }`;
-          col.appendChild(bar);
-
-          const selectMonth = () => {
-            selectedMonthIdx = idx;
-            renderConsumption();
-          };
-          col.addEventListener('click', selectMonth);
-          chartBarsEl.appendChild(col);
-
-          const lbl = document.createElement('div');
-          lbl.textContent = m.label;
-          lbl.className = idx === selectedMonthIdx
-            ? 'font-extrabold text-white bg-slate-800 rounded px-0.5'
-            : 'text-slate-400';
-          chartLabelsEl.appendChild(lbl);
-        });
-
-        const selMonth = monthlyData[selectedMonthIdx] || monthlyData[11];
-        const selEstCost = Math.round(selMonth.kwh * (selMonth.avgPrice || 1.75));
-        document.getElementById('monthlyChartSelLabel').textContent = selMonth.fullName;
-        document.getElementById('monthlyChartSelKwh').textContent = selMonth.kwh > 0 ? formatKwh(selMonth.kwh) : '—';
-        document.getElementById('monthlyChartSelCost').textContent = selMonth.kwh > 0 ? `${selEstCost.toLocaleString('da-DK')} kr.` : '—';
-      }
-
-      const tbody = document.getElementById('monthlyConsumptionRows');
+      // Render tabel
+      const tbody = document.getElementById('monthlyRows');
       tbody.innerHTML = '';
-
-      monthlyData.forEach((m, idx) => {
-        const hasValue = m.kwh > 0;
-        const ratio = hasValue && maxItem.kwh > minItem.kwh ? (m.kwh - minItem.kwh) / (maxItem.kwh - minItem.kwh) : 0;
-        const clamped = Math.max(0, Math.min(1, ratio));
-        const widthPct = hasValue ? Math.max(12, Math.round(14 + clamped * 86)) : 0;
-
-        let barColor = 'bg-sky-400';
-        let textColor = 'text-sky-300';
-        if (!hasValue) {
-          barColor = 'bg-slate-700';
-          textColor = 'text-slate-500';
-        } else if (clamped <= 0.25) {
-          barColor = 'bg-emerald-400';
-          textColor = 'text-emerald-400';
-        } else if (clamped >= 0.75) {
+      MONTHLY_DATA.forEach((val, idx) => {
+        const widthPct = maxVal > 0 ? Math.max(8, Math.round((val / maxVal) * 100)) : 8;
+        const isSelected = idx === selectedMonthIdx;
+        let barColor = 'bg-emerald-400';
+        let textColor = 'text-emerald-400';
+        if (val >= maxVal * 0.8) {
           barColor = 'bg-rose-500';
           textColor = 'text-rose-400';
-        } else if (clamped >= 0.45) {
+        } else if (val >= maxVal * 0.45) {
           barColor = 'bg-amber-400';
           textColor = 'text-amber-300';
         }
 
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-800/40 transition cursor-pointer';
+        tr.className = isSelected
+          ? 'bg-emerald-500/10 font-semibold cursor-pointer'
+          : 'hover:bg-slate-800/40 transition cursor-pointer';
         tr.innerHTML = `
-          <td class="py-2.5 px-4 whitespace-nowrap">
-            <div class="font-semibold text-slate-200">${m.fullName}</div>
-            ${m.note ? `<div class="text-[11px] text-slate-400">${m.note}</div>` : ''}
-          </td>
-          <td class="py-2.5 px-4 align-middle">
-            <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden">
+          <td class="py-2 sm:py-2.5 px-2.5 sm:px-4 whitespace-nowrap text-slate-200">${MONTH_NAMES[idx]}</td>
+          <td class="py-2 sm:py-2.5 px-2 sm:px-4 align-middle w-full">
+            <div class="w-full min-w-[44px] h-3 rounded-full bg-slate-800/90 overflow-hidden">
               <div class="h-full rounded-full ${barColor} transition-all duration-200" style="width: ${widthPct}%"></div>
             </div>
           </td>
-          <td class="py-2.5 px-4 whitespace-nowrap text-right font-bold ${textColor}">
-            ${hasValue ? formatKwh(m.kwh) : '—'}
-          </td>
+          <td class="py-2 sm:py-2.5 px-2.5 sm:px-4 whitespace-nowrap text-right font-bold ${textColor}">${formatKwh(val)}</td>
         `;
         tr.addEventListener('click', () => {
           selectedMonthIdx = idx;
@@ -581,54 +492,48 @@
       });
     }
 
-    document.getElementById('hpPeriodYearBtn').addEventListener('click', () => {
-      activeHpPeriod = 'year';
-      renderHeatPumpSection();
-    });
-    document.getElementById('hpPeriodDecBtn').addEventListener('click', () => {
-      activeHpPeriod = 'dec';
-      renderHeatPumpSection();
-    });
-    document.getElementById('hpPeriodDayBtn').addEventListener('click', () => {
-      activeHpPeriod = 'day';
-      renderHeatPumpSection();
+    document.querySelectorAll('.hp-tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentHpPeriod = btn.dataset.hpPeriod;
+        renderHeatPump();
+      });
     });
 
-    // Udtræksmenu i topbjælken
-    const fbMenuToggleBtn = document.getElementById('fbMenuToggleBtn');
-    const fbDrawerCloseBtn = document.getElementById('fbDrawerCloseBtn');
-    const fbDrawerBackdrop = document.getElementById('fbDrawerBackdrop');
-    const fbMobileDrawer = document.getElementById('fbMobileDrawer');
-    const fbMenuOpenIcon = document.getElementById('fbMenuOpenIcon');
-    const fbMenuCloseIcon = document.getElementById('fbMenuCloseIcon');
-    const fbMenuBtnLabel = document.getElementById('fbMenuBtnLabel');
-    let isFbMenuOpen = false;
+    // Udtræksmenu
+    const forbrugMenuToggleBtn = document.getElementById('forbrugMenuToggleBtn');
+    const forbrugDrawerCloseBtn = document.getElementById('forbrugDrawerCloseBtn');
+    const forbrugDrawerBackdrop = document.getElementById('forbrugDrawerBackdrop');
+    const forbrugMobileDrawer = document.getElementById('forbrugMobileDrawer');
+    const forbrugMenuOpenIcon = document.getElementById('forbrugMenuOpenIcon');
+    const forbrugMenuCloseIcon = document.getElementById('forbrugMenuCloseIcon');
+    const forbrugMenuBtnLabel = document.getElementById('forbrugMenuBtnLabel');
+    let isForbrugMenuOpen = false;
 
-    function setFbMenuState(open) {
-      isFbMenuOpen = Boolean(open);
-      fbMenuToggleBtn.setAttribute('aria-expanded', String(isFbMenuOpen));
-      if (isFbMenuOpen) {
-        fbMobileDrawer.classList.remove('translate-x-full');
-        fbMobileDrawer.classList.add('translate-x-0');
-        fbDrawerBackdrop.classList.remove('hidden');
-        fbMenuOpenIcon.classList.add('hidden');
-        fbMenuCloseIcon.classList.remove('hidden');
-        fbMenuBtnLabel.textContent = 'Luk';
+    function setForbrugMenuState(open) {
+      isForbrugMenuOpen = Boolean(open);
+      forbrugMenuToggleBtn.setAttribute('aria-expanded', String(isForbrugMenuOpen));
+      if (isForbrugMenuOpen) {
+        forbrugMobileDrawer.classList.remove('translate-x-full');
+        forbrugMobileDrawer.classList.add('translate-x-0');
+        forbrugDrawerBackdrop.classList.remove('hidden');
+        forbrugMenuOpenIcon.classList.add('hidden');
+        forbrugMenuCloseIcon.classList.remove('hidden');
+        forbrugMenuBtnLabel.textContent = 'Luk';
       } else {
-        fbMobileDrawer.classList.add('translate-x-full');
-        fbMobileDrawer.classList.remove('translate-x-0');
-        fbDrawerBackdrop.classList.add('hidden');
-        fbMenuOpenIcon.classList.remove('hidden');
-        fbMenuCloseIcon.classList.add('hidden');
-        fbMenuBtnLabel.textContent = 'Menu';
+        forbrugMobileDrawer.classList.add('translate-x-full');
+        forbrugMobileDrawer.classList.remove('translate-x-0');
+        forbrugDrawerBackdrop.classList.add('hidden');
+        forbrugMenuOpenIcon.classList.remove('hidden');
+        forbrugMenuCloseIcon.classList.add('hidden');
+        forbrugMenuBtnLabel.textContent = 'Menu';
       }
     }
 
-    fbMenuToggleBtn.addEventListener('click', () => setFbMenuState(!isFbMenuOpen));
-    fbDrawerCloseBtn.addEventListener('click', () => setFbMenuState(false));
-    fbDrawerBackdrop.addEventListener('click', () => setFbMenuState(false));
+    forbrugMenuToggleBtn.addEventListener('click', () => setForbrugMenuState(!isForbrugMenuOpen));
+    forbrugDrawerCloseBtn.addEventListener('click', () => setForbrugMenuState(false));
+    forbrugDrawerBackdrop.addEventListener('click', () => setForbrugMenuState(false));
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isFbMenuOpen) setFbMenuState(false);
+      if (e.key === 'Escape' && isForbrugMenuOpen) setForbrugMenuState(false);
     });
 
     // Fælles login-tjek
@@ -639,15 +544,14 @@
     const REMEMBER_LOGIN_KEY = 'mj_mobilside_remembered_user_v1';
     const SESSION_LOGIN_KEY = 'mj_mobilside_session_user_v1';
 
-    const fbLoginGate = document.getElementById('fbLoginGate');
-    const fbMainContent = document.getElementById('fbMainContent');
-    const fbBottomNav = document.getElementById('fbBottomNav');
-    const fbLoginForm = document.getElementById('fbLoginForm');
-    const fbLoginStatus = document.getElementById('fbLoginStatus');
-    const fbRememberLoginCheckbox = document.getElementById('fbRememberLoginCheckbox');
-    const fbAuthUserInfo = document.getElementById('fbAuthUserInfo');
-    const fbAuthUserEmail = document.getElementById('fbAuthUserEmail');
-    const fbLogoutBtn = document.getElementById('fbLogoutBtn');
+    const forbrugLoginGate = document.getElementById('forbrugLoginGate');
+    const forbrugMainContent = document.getElementById('forbrugMainContent');
+    const forbrugLoginForm = document.getElementById('forbrugLoginForm');
+    const forbrugLoginStatus = document.getElementById('forbrugLoginStatus');
+    const forbrugRememberLoginCheckbox = document.getElementById('forbrugRememberLoginCheckbox');
+    const forbrugAuthUserInfo = document.getElementById('forbrugAuthUserInfo');
+    const forbrugAuthUserEmail = document.getElementById('forbrugAuthUserEmail');
+    const forbrugLogoutBtn = document.getElementById('forbrugLogoutBtn');
 
     function getActiveUserEmail() {
       try {
@@ -663,62 +567,60 @@
       return null;
     }
 
-    function applyFbAuthState() {
+    function applyForbrugAuthState() {
       const email = getActiveUserEmail();
       if (email) {
-        fbLoginGate.classList.add('hidden');
-        fbMainContent.classList.remove('hidden');
-        fbBottomNav.classList.remove('hidden');
-        fbAuthUserEmail.textContent = email;
-        fbAuthUserInfo.classList.remove('hidden');
-        fbAuthUserInfo.classList.add('flex');
+        forbrugLoginGate.classList.add('hidden');
+        forbrugMainContent.classList.remove('hidden');
+        forbrugAuthUserEmail.textContent = email;
+        forbrugAuthUserInfo.classList.remove('hidden');
+        forbrugAuthUserInfo.classList.add('flex');
       } else {
-        fbLoginGate.classList.remove('hidden');
-        fbMainContent.classList.add('hidden');
-        fbBottomNav.classList.add('hidden');
-        fbAuthUserInfo.classList.add('hidden');
-        fbAuthUserInfo.classList.remove('flex');
+        forbrugLoginGate.classList.remove('hidden');
+        forbrugMainContent.classList.add('hidden');
+        forbrugAuthUserInfo.classList.add('hidden');
+        forbrugAuthUserInfo.classList.remove('flex');
       }
     }
 
-    fbLoginForm.addEventListener('submit', (e) => {
+    forbrugLoginForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const emailInput = document.getElementById('fbLoginUsername').value.trim().toLowerCase();
-      const password = document.getElementById('fbLoginPassword').value;
+      const emailInput = document.getElementById('forbrugLoginUsername').value.trim().toLowerCase();
+      const password = document.getElementById('forbrugLoginPassword').value;
 
       if (!ALLOWED_USERS[emailInput] || ALLOWED_USERS[emailInput] !== password) {
-        fbLoginStatus.className = 'text-xs font-semibold text-rose-400 min-h-[1rem]';
-        fbLoginStatus.textContent = 'Forkert brugernavn eller adgangskode.';
+        forbrugLoginStatus.className = 'text-xs font-semibold text-rose-400 min-h-[1rem]';
+        forbrugLoginStatus.textContent = 'Forkert brugernavn eller adgangskode.';
         return;
       }
 
       try {
         sessionStorage.setItem(SESSION_LOGIN_KEY, emailInput);
-        if (fbRememberLoginCheckbox && fbRememberLoginCheckbox.checked) {
+        if (forbrugRememberLoginCheckbox && forbrugRememberLoginCheckbox.checked) {
           localStorage.setItem(REMEMBER_LOGIN_KEY, emailInput);
         } else {
           localStorage.removeItem(REMEMBER_LOGIN_KEY);
         }
       } catch (_) {}
 
-      fbLoginStatus.textContent = '';
+      forbrugLoginStatus.textContent = '';
       e.target.reset();
-      if (fbRememberLoginCheckbox) fbRememberLoginCheckbox.checked = true;
-      applyFbAuthState();
+      if (forbrugRememberLoginCheckbox) forbrugRememberLoginCheckbox.checked = true;
+      applyForbrugAuthState();
     });
 
-    fbLogoutBtn.addEventListener('click', () => {
+    forbrugLogoutBtn.addEventListener('click', () => {
       try {
         localStorage.removeItem(REMEMBER_LOGIN_KEY);
         sessionStorage.removeItem(SESSION_LOGIN_KEY);
       } catch (_) {}
-      setFbMenuState(false);
-      applyFbAuthState();
+      setForbrugMenuState(false);
+      applyForbrugAuthState();
     });
 
     window.addEventListener('DOMContentLoaded', () => {
-      applyFbAuthState();
-      renderHeatPumpSection();
+      applyForbrugAuthState();
+      renderHeatPump();
       renderConsumption();
     });
   </script>
