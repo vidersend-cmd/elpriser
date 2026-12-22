@@ -410,7 +410,7 @@
     const state = {
       dayOffset: 0,
       includeAllCosts: prefs.includeAllCosts,
-      selectedHour: 18,
+      selectedHour: null,
       spotPrices: new Array(24).fill(0),
       sourceMode: 'verified',
       cache: loadCache()
@@ -676,7 +676,9 @@
 
       const tbody = document.getElementById('hourlyRows');
       tbody.innerHTML = '';
+      const currentHour = new Date().getHours();
       rows.forEach((r) => {
+        const isCurrentHour = state.dayOffset === 0 && r.hour === currentHour;
         const ratio = maxRow.total > minRow.total ? (r.total - minRow.total) / (maxRow.total - minRow.total) : 0.5;
         const clampedRatio = Math.max(0, Math.min(1, ratio));
         const widthPct = Math.max(12, Math.round(15 + clampedRatio * 85));
@@ -695,13 +697,18 @@
         }
 
         const tr = document.createElement('tr');
-        tr.className = r.hour === state.selectedHour
-          ? 'bg-sky-500/10 font-semibold'
+        tr.className = isCurrentHour
+          ? 'bg-sky-500/20 border-l-4 border-l-sky-400 font-bold ring-1 ring-inset ring-sky-400/40'
           : 'hover:bg-slate-800/40 transition';
         tr.innerHTML = `
-          <td class="py-2 px-4 whitespace-nowrap text-slate-200">${pad2(r.hour)}:00 – ${pad2((r.hour + 1) % 24)}:00</td>
+          <td class="py-2 px-4 whitespace-nowrap text-slate-200">
+            <span class="inline-flex items-center gap-2">
+              <span>${pad2(r.hour)}:00 – ${pad2((r.hour + 1) % 24)}:00</span>
+              ${isCurrentHour ? '<span class="px-1.5 py-0.5 rounded bg-sky-400 text-slate-950 text-[10px] font-extrabold tracking-wide">NU</span>' : ''}
+            </span>
+          </td>
           <td class="py-2 px-4 align-middle">
-            <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden">
+            <div class="w-full h-3 rounded-full bg-slate-800/90 overflow-hidden ${isCurrentHour ? 'ring-1 ring-sky-300/70' : ''}">
               <div class="h-full rounded-full ${barColorClass} transition-all duration-200" style="width: ${widthPct}%"></div>
             </div>
           </td>
