@@ -6,7 +6,6 @@
   <meta name="theme-color" content="#090d16" />
   <title>Elforbrug – Gl. Stationsvej</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -290,98 +289,27 @@
       </div>
     </section>
 
-    <!-- Døgnprofil time for time (00-23) fra Eloverblik time-fil -->
-    <section id="sectionHourlyProfile" class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">Døgnforbrug time for time (00:00 – 23:00)</h2>
-          <p id="hourlyProfileSubtitle" class="text-xs text-slate-400 mt-0.5">
-            Gennemsnit pr. time fra Eloverblik time-data (30. nov. 2026) · Snit 54,34 kWh/døgn
-          </p>
-        </div>
-
-        <div class="inline-flex rounded-xl bg-[#0b1120] p-1 border border-slate-800 self-start">
-          <button id="profileNovBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer">
-            November 2026
-          </button>
-          <button id="profileYearBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">
-            Hele 2026
-          </button>
-        </div>
-      </div>
-
-      <!-- Søjlegraf for de 24 timer -->
-      <div class="pt-2">
-        <div id="hourlyProfileBars" class="grid gap-1 sm:gap-1.5 items-end h-36 sm:h-44 border-b border-slate-800 pb-2" style="grid-template-columns: repeat(24, minmax(0, 1fr));"></div>
-        <div id="hourlyProfileLabels" class="grid gap-1 sm:gap-1.5 pt-1.5 text-[10px] sm:text-xs font-medium text-slate-400 text-center" style="grid-template-columns: repeat(24, minmax(0, 1fr));"></div>
-      </div>
-
-      <!-- Valgt time info -->
-      <div class="px-3.5 py-2.5 rounded-xl bg-[#0b1120] border border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span class="text-slate-300">Tidsrum: <strong id="hourlySelRange" class="text-sky-400">18:00 – 19:00</strong></span>
-        <span class="text-slate-300">Gennemsnitligt forbrug: <strong id="hourlySelKwh" class="text-white">2,43 kWh/t</strong></span>
-        <span class="text-slate-400">Spidslast 17–21: <strong id="hourlyPeakShare" class="text-amber-300">17,5 %</strong> af døgnet</span>
-      </div>
-    </section>
-
-    <!-- Registrer / opdater måleraflæsning -->
-    <section class="bg-[#111827] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-3.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 class="text-sm sm:text-base font-bold text-white">Registrer eller importér elforbrug (kWh)</h2>
-          <p class="text-xs text-slate-400">Indlæs måneds- eller timefil fra Eloverblik.dk (.xlsx / .csv) eller ret manuelt</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <label for="eloverblikFileInput" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-xs font-bold transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-            <span>Importér Eloverblik (.xlsx/.csv)</span>
-          </label>
-          <input id="eloverblikFileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
-          <button id="resetConsumptionBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold transition cursor-pointer">
-            Nulstil til seneste data
-          </button>
-        </div>
-      </div>
-
-      <form id="consumptionForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
-        <div>
-          <label for="monthSelect" class="block text-xs font-semibold text-slate-300 mb-1">Måned</label>
-          <select id="monthSelect" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
-            <option value="0">Januar</option>
-            <option value="1">Februar</option>
-            <option value="2">Marts</option>
-            <option value="3">April</option>
-            <option value="4">Maj</option>
-            <option value="5">Juni</option>
-            <option value="6">Juli</option>
-            <option value="7">August</option>
-            <option value="8">September</option>
-            <option value="9">Oktober</option>
-            <option value="10">November</option>
-            <option value="11" selected>December</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="kwhInput" class="block text-xs font-semibold text-slate-300 mb-1">Forbrug (kWh)</label>
-          <input id="kwhInput" type="number" step="0.01" min="0" required placeholder="f.eks. 181.00" class="w-full rounded-xl bg-[#0b1120] border border-slate-700 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-sky-500" />
-        </div>
-
-        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-[0.99] text-slate-950 text-sm font-extrabold transition cursor-pointer">
-          Gem forbrug
-        </button>
-      </form>
-      <div id="consumptionFeedback" class="text-xs font-semibold text-emerald-400 min-h-[1rem]"></div>
-    </section>
-
-    <!-- Månedlig oversigt med farvegraf -->
+    <!-- Månedlig oversigt med søjlediagram og farvegraf -->
     <section id="sectionMonthlyConsumption" class="bg-[#111827] border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex items-center justify-between gap-2">
-        <h2 class="text-sm sm:text-base font-bold text-white">Månedligt elforbrug (kWh)</h2>
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm sm:text-base font-bold text-white">Månedligt elforbrug (kWh)</h2>
+          <p class="text-[11px] text-slate-400 mt-0.5">Tryk på en måned i grafen eller tabellen for at rette eller se detaljer</p>
+        </div>
         <span id="consumptionSourceHint" class="text-xs text-slate-400 truncate">Målepunkt 571313174111541670 · Stue plan</span>
       </div>
+
+      <!-- Visuelt månedssøjlediagram (Jan-Dec) -->
+      <div class="px-4 sm:px-5 pt-4 pb-3 border-b border-slate-800/80 bg-[#0d1322]/60 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="text-slate-300">Valgt måned: <strong id="monthlyChartSelLabel" class="text-sky-400">December</strong></span>
+          <span class="text-slate-300">Forbrug: <strong id="monthlyChartSelKwh" class="text-white">181,00 kWh</strong></span>
+          <span class="text-slate-400">Est. udgift: <strong id="monthlyChartSelCost" class="text-amber-300">407 kr.</strong></span>
+        </div>
+        <div id="monthlyChartBars" class="grid grid-cols-12 gap-1.5 sm:gap-2 items-end h-32 sm:h-40 pt-2 border-b border-slate-800 pb-1.5"></div>
+        <div id="monthlyChartLabels" class="grid grid-cols-12 gap-1.5 sm:gap-2 text-[10px] sm:text-xs font-semibold text-slate-400 text-center"></div>
+      </div>
+
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse">
           <thead>
@@ -425,10 +353,9 @@
   </nav>
 
   <script>
-    const CONSUMPTION_STORAGE_KEY = 'mj_mobilside_consumption_2026_v4';
-    const HOURLY_PROFILE_STORAGE_KEY = 'mj_mobilside_hourly_2026_v4';
+    const CONSUMPTION_STORAGE_KEY = 'mj_mobilside_consumption_2026_v6';
 
-    // Præcise månedstal fra Eloverblik (jan-nov) + SmartHome VP-data (1.-3. dec.)
+    // Præcise månedstal fra Eloverblik (jan-nov) + opdateret december-tal (22-12-2026)
     const DEFAULT_MONTHLY_DATA = [
       { label: 'Jan', fullName: 'Januar', kwh: 3171.32, avgPrice: 1.45, note: '01-01 – 01-02' },
       { label: 'Feb', fullName: 'Februar', kwh: 2576.28, avgPrice: 1.51, note: '01-02 – 01-03' },
@@ -440,8 +367,8 @@
       { label: 'Aug', fullName: 'August', kwh: 683.53, avgPrice: 1.76, note: '01-08 – 01-09' },
       { label: 'Sep', fullName: 'September', kwh: 612.16, avgPrice: 2.02, note: '01-09 – 01-10' },
       { label: 'Okt', fullName: 'Oktober', kwh: 971.69, avgPrice: 2.33, note: '01-10 – 01-11' },
-      { label: 'Nov', fullName: 'November', kwh: 1630.30, avgPrice: 2.15, note: 'Komplet 01-11 – 01-12' },
-      { label: 'Dec', fullName: 'December', kwh: 181.00, avgPrice: 2.25, note: 'VP 1.–3. dec. (SmartHome)' }
+      { label: 'Nov', fullName: 'November', kwh: 2084.88, avgPrice: 2.15, note: 'Opdateret 22-12-2026' },
+      { label: 'Dec', fullName: 'December', kwh: 1657.81, avgPrice: 2.25, note: 'Opdateret 22-12-2026' }
     ];
 
     // Clivet Varmepumpe data aflæst fra SmartHome-screenshots (04-12-2026)
@@ -472,24 +399,6 @@
       }
     };
 
-    // Præcise gennemsnitlige timeprofiler (kWh/t) fra "stueplan Forbrug og produktion time - 30-11.xlsx"
-    const DEFAULT_HOURLY_PROFILES = {
-      nov: {
-        label: 'November 2026 (komplet)',
-        hours: [
-          2.33, 2.34, 2.68, 2.66, 2.41, 2.34, 2.24, 2.21, 2.05, 2.18, 2.03, 2.06,
-          2.00, 1.98, 2.17, 2.17, 2.33, 2.35, 2.43, 2.35, 2.37, 2.24, 2.23, 2.18
-        ]
-      },
-      year: {
-        label: 'Hele 2026 (jan–nov, 8.016 timer)',
-        hours: [
-          1.87, 1.96, 2.13, 2.00, 1.88, 1.75, 1.50, 1.46, 1.47, 1.54, 1.59, 1.58,
-          1.57, 1.58, 1.66, 1.66, 1.75, 1.86, 1.92, 1.80, 1.69, 1.62, 1.57, 1.70
-        ]
-      }
-    };
-
     function loadConsumptionData() {
       try {
         const raw = localStorage.getItem(CONSUMPTION_STORAGE_KEY);
@@ -502,43 +411,12 @@
       return DEFAULT_MONTHLY_DATA.map((item) => ({ ...item }));
     }
 
-    function saveConsumptionData(data) {
-      try {
-        localStorage.setItem(CONSUMPTION_STORAGE_KEY, JSON.stringify(data));
-      } catch (_) {}
-    }
-
-    function loadHourlyProfiles() {
-      try {
-        const raw = localStorage.getItem(HOURLY_PROFILE_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.nov?.hours) && Array.isArray(parsed.year?.hours)) {
-            return parsed;
-          }
-        }
-      } catch (_) {}
-      return JSON.parse(JSON.stringify(DEFAULT_HOURLY_PROFILES));
-    }
-
-    function saveHourlyProfiles(profiles) {
-      try {
-        localStorage.setItem(HOURLY_PROFILE_STORAGE_KEY, JSON.stringify(profiles));
-      } catch (_) {}
-    }
-
     let monthlyData = loadConsumptionData();
-    let hourlyProfiles = loadHourlyProfiles();
-    let activeHourlyKey = 'nov';
-    let selectedProfileHour = 18;
     let activeHpPeriod = 'year';
+    let selectedMonthIdx = 11;
 
     function formatKwh(val) {
       return `${Number(val).toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kWh`;
-    }
-
-    function pad2(n) {
-      return String(n).padStart(2, '0');
     }
 
     function renderHeatPumpSection() {
@@ -578,81 +456,6 @@
       document.getElementById('hpHouseholdCompare').innerHTML = data.compareNote;
     }
 
-    function renderHourlyProfile() {
-      const profile = hourlyProfiles[activeHourlyKey] || hourlyProfiles.nov;
-      const hours = profile.hours;
-      const dailyTotal = hours.reduce((s, v) => s + v, 0);
-      const peak17to21 = hours[17] + hours[18] + hours[19] + hours[20];
-      const peakShare = dailyTotal > 0 ? (peak17to21 / dailyTotal) * 100 : 0;
-
-      document.getElementById('hourlyProfileSubtitle').textContent =
-        `${profile.label} · Snit ${dailyTotal.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kWh/døgn`;
-
-      const novBtn = document.getElementById('profileNovBtn');
-      const yearBtn = document.getElementById('profileYearBtn');
-      novBtn.className = activeHourlyKey === 'nov'
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
-      yearBtn.className = activeHourlyKey === 'year'
-        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 transition cursor-pointer'
-        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
-
-      const maxVal = Math.max(...hours, 0.5);
-      const minVal = Math.min(...hours);
-      const barsEl = document.getElementById('hourlyProfileBars');
-      const labelsEl = document.getElementById('hourlyProfileLabels');
-      barsEl.innerHTML = '';
-      labelsEl.innerHTML = '';
-
-      hours.forEach((val, h) => {
-        const heightPct = Math.max(12, Math.round((val / maxVal) * 100));
-        const ratio = maxVal > minVal ? (val - minVal) / (maxVal - minVal) : 0.5;
-        const isPeak = h >= 17 && h < 21;
-
-        let colorClass = 'bg-sky-400 hover:bg-sky-300';
-        if (ratio <= 0.25) colorClass = 'bg-emerald-400 hover:bg-emerald-300';
-        else if (isPeak) colorClass = 'bg-amber-400 hover:bg-amber-300';
-        else if (ratio >= 0.78) colorClass = 'bg-indigo-400 hover:bg-indigo-300';
-
-        const col = document.createElement('div');
-        col.className = 'h-full flex flex-col justify-end items-center cursor-pointer group';
-        col.title = `Kl. ${pad2(h)}:00 – ${pad2((h + 1) % 24)}:00 · ${val.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kWh/t`;
-
-        const bar = document.createElement('div');
-        bar.style.height = `${heightPct}%`;
-        bar.className = `w-full rounded-t-md transition-all duration-200 ${colorClass} ${
-          h === selectedProfileHour ? 'ring-2 ring-white ring-offset-1 ring-offset-[#111827]' : 'opacity-85 group-hover:opacity-100'
-        }`;
-        col.appendChild(bar);
-
-        const selectHour = () => {
-          selectedProfileHour = h;
-          renderHourlyProfile();
-        };
-        col.addEventListener('mouseenter', selectHour);
-        col.addEventListener('click', selectHour);
-        barsEl.appendChild(col);
-
-        const lbl = document.createElement('div');
-        lbl.textContent = pad2(h);
-        lbl.className = h === selectedProfileHour
-          ? 'font-extrabold text-white bg-slate-800 rounded'
-          : isPeak
-          ? 'text-amber-300 font-semibold'
-          : h % 2 === 0
-          ? 'text-slate-300'
-          : 'text-slate-500 hidden sm:block';
-        labelsEl.appendChild(lbl);
-      });
-
-      const selVal = hours[selectedProfileHour] || 0;
-      document.getElementById('hourlySelRange').textContent = `${pad2(selectedProfileHour)}:00 – ${pad2((selectedProfileHour + 1) % 24)}:00`;
-      document.getElementById('hourlySelKwh').textContent =
-        `${selVal.toLocaleString('da-DK', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} kWh/t`;
-      document.getElementById('hourlyPeakShare').textContent =
-        `${peakShare.toLocaleString('da-DK', { maximumFractionDigits: 1 })} %`;
-    }
-
     function renderConsumption() {
       let totalKwh = 0;
       let totalEstimatedDkk = 0;
@@ -675,6 +478,59 @@
       document.getElementById('minMonthValue').textContent = formatKwh(minItem.kwh);
       document.getElementById('maxMonthBadge').textContent = maxItem.label;
       document.getElementById('maxMonthValue').textContent = formatKwh(maxItem.kwh);
+
+      // Render det visuelle månedssøjlediagram (Jan-Dec)
+      const chartBarsEl = document.getElementById('monthlyChartBars');
+      const chartLabelsEl = document.getElementById('monthlyChartLabels');
+      if (chartBarsEl && chartLabelsEl) {
+        chartBarsEl.innerHTML = '';
+        chartLabelsEl.innerHTML = '';
+        const chartMax = Math.max(...monthlyData.map((item) => item.kwh), 100);
+
+        monthlyData.forEach((m, idx) => {
+          const hasValue = m.kwh > 0;
+          const heightPct = hasValue ? Math.max(8, Math.round((m.kwh / chartMax) * 100)) : 4;
+          const ratio = hasValue && maxItem.kwh > minItem.kwh ? (m.kwh - minItem.kwh) / (maxItem.kwh - minItem.kwh) : 0;
+          const clamped = Math.max(0, Math.min(1, ratio));
+
+          let colColor = 'bg-sky-400 hover:bg-sky-300';
+          if (!hasValue) colColor = 'bg-slate-700';
+          else if (clamped <= 0.25) colColor = 'bg-emerald-400 hover:bg-emerald-300';
+          else if (clamped >= 0.75) colColor = 'bg-rose-500 hover:bg-rose-400';
+          else if (clamped >= 0.45) colColor = 'bg-amber-400 hover:bg-amber-300';
+
+          const col = document.createElement('div');
+          col.className = 'h-full flex flex-col justify-end items-center cursor-pointer group';
+          col.title = `${m.fullName}: ${hasValue ? formatKwh(m.kwh) : 'Ingen data'}`;
+
+          const bar = document.createElement('div');
+          bar.style.height = `${heightPct}%`;
+          bar.className = `w-full rounded-t-md transition-all duration-200 ${colColor} ${
+            idx === selectedMonthIdx ? 'ring-2 ring-white ring-offset-1 ring-offset-[#0d1322]' : 'opacity-85 group-hover:opacity-100'
+          }`;
+          col.appendChild(bar);
+
+          const selectMonth = () => {
+            selectedMonthIdx = idx;
+            renderConsumption();
+          };
+          col.addEventListener('click', selectMonth);
+          chartBarsEl.appendChild(col);
+
+          const lbl = document.createElement('div');
+          lbl.textContent = m.label;
+          lbl.className = idx === selectedMonthIdx
+            ? 'font-extrabold text-white bg-slate-800 rounded px-0.5'
+            : 'text-slate-400';
+          chartLabelsEl.appendChild(lbl);
+        });
+
+        const selMonth = monthlyData[selectedMonthIdx] || monthlyData[11];
+        const selEstCost = Math.round(selMonth.kwh * (selMonth.avgPrice || 1.75));
+        document.getElementById('monthlyChartSelLabel').textContent = selMonth.fullName;
+        document.getElementById('monthlyChartSelKwh').textContent = selMonth.kwh > 0 ? formatKwh(selMonth.kwh) : '—';
+        document.getElementById('monthlyChartSelCost').textContent = selMonth.kwh > 0 ? `${selEstCost.toLocaleString('da-DK')} kr.` : '—';
+      }
 
       const tbody = document.getElementById('monthlyConsumptionRows');
       tbody.innerHTML = '';
@@ -718,8 +574,8 @@
           </td>
         `;
         tr.addEventListener('click', () => {
-          document.getElementById('monthSelect').value = String(idx);
-          document.getElementById('kwhInput').value = m.kwh > 0 ? m.kwh : '';
+          selectedMonthIdx = idx;
+          renderConsumption();
         });
         tbody.appendChild(tr);
       });
@@ -736,138 +592,6 @@
     document.getElementById('hpPeriodDayBtn').addEventListener('click', () => {
       activeHpPeriod = 'day';
       renderHeatPumpSection();
-    });
-
-    document.getElementById('profileNovBtn').addEventListener('click', () => {
-      activeHourlyKey = 'nov';
-      renderHourlyProfile();
-    });
-
-    document.getElementById('profileYearBtn').addEventListener('click', () => {
-      activeHourlyKey = 'year';
-      renderHourlyProfile();
-    });
-
-    document.getElementById('consumptionForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const idx = Number(document.getElementById('monthSelect').value);
-      const val = Number(document.getElementById('kwhInput').value);
-      if (Number.isNaN(idx) || idx < 0 || idx > 11 || Number.isNaN(val) || val < 0) return;
-
-      monthlyData[idx].kwh = Number(val.toFixed(2));
-      monthlyData[idx].note = 'Manuelt opdateret';
-      saveConsumptionData(monthlyData);
-      renderConsumption();
-      renderHeatPumpSection();
-
-      const fb = document.getElementById('consumptionFeedback');
-      fb.textContent = `Gemte ${formatKwh(monthlyData[idx].kwh)} for ${monthlyData[idx].fullName}.`;
-      setTimeout(() => {
-        fb.textContent = '';
-      }, 2800);
-    });
-
-    // Importér Eloverblik .xlsx eller .csv (understøtter både måneds- og timeeksport)
-    document.getElementById('eloverblikFileInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        try {
-          if (typeof XLSX === 'undefined') {
-            throw new Error('Excel-læser ikke klar');
-          }
-          const data = new Uint8Array(evt.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-          const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, raw: true });
-
-          const monthTotals = new Array(12).fill(0);
-          const monthCounts = new Array(12).fill(0);
-          const hourSums = new Array(24).fill(0);
-          const hourCounts = new Array(24).fill(0);
-          let hasHourlyTimestamps = false;
-
-          rows.forEach((row) => {
-            if (!Array.isArray(row) || row.length < 3) return;
-            const startCell = String(row[1] ?? '').trim();
-            const dateMatch = startCell.match(/^(\d{2})-(\d{2})-(\d{4})(?:\s+(\d{2}):\d{2})?/);
-            if (!dateMatch) return;
-
-            const monthIdx = Number(dateMatch[2]) - 1;
-            const hourStr = dateMatch[4];
-            if (monthIdx < 0 || monthIdx > 11) return;
-
-            const rawVal = row[2];
-            const numVal = typeof rawVal === 'number'
-              ? rawVal
-              : Number(String(rawVal ?? '').replace(/\./g, '').replace(',', '.'));
-            if (!Number.isNaN(numVal) && numVal >= 0) {
-              monthTotals[monthIdx] += numVal;
-              monthCounts[monthIdx] += 1;
-
-              if (hourStr !== undefined) {
-                const h = Number(hourStr);
-                if (h >= 0 && h < 24) {
-                  hasHourlyTimestamps = true;
-                  hourSums[h] += numVal;
-                  hourCounts[h] += 1;
-                }
-              }
-            }
-          });
-
-          const matchedMonths = monthCounts.filter((c) => c > 0).length;
-          if (matchedMonths > 0) {
-            monthTotals.forEach((sum, idx) => {
-              if (monthCounts[idx] > 0) {
-                monthlyData[idx].kwh = Number(sum.toFixed(2));
-                monthlyData[idx].note = `Fra ${file.name}`;
-              }
-            });
-            saveConsumptionData(monthlyData);
-            renderConsumption();
-            renderHeatPumpSection();
-
-            if (hasHourlyTimestamps) {
-              hourlyProfiles.nov = {
-                label: `Importeret timeprofil (${file.name})`,
-                hours: hourSums.map((s, h) => (hourCounts[h] > 0 ? Number((s / hourCounts[h]).toFixed(2)) : 0))
-              };
-              activeHourlyKey = 'nov';
-              saveHourlyProfiles(hourlyProfiles);
-              renderHourlyProfile();
-            }
-
-            document.getElementById('consumptionFeedback').textContent = hasHourlyTimestamps
-              ? `Indlæste ${hourCounts.reduce((a, b) => a + b, 0)} timer fordelt på ${matchedMonths} måneder fra "${file.name}".`
-              : `Indlæste ${matchedMonths} måneder fra "${file.name}".`;
-          } else {
-            document.getElementById('consumptionFeedback').textContent =
-              'Kunne ikke finde forbrugstal i filen.';
-          }
-        } catch (_) {
-          document.getElementById('consumptionFeedback').textContent =
-            'Kunne ikke læse filen. Tjek at det er en Eloverblik .xlsx eller .csv.';
-        }
-      };
-      reader.readAsArrayBuffer(file);
-    });
-
-    document.getElementById('resetConsumptionBtn').addEventListener('click', () => {
-      monthlyData = DEFAULT_MONTHLY_DATA.map((item) => ({ ...item }));
-      hourlyProfiles = JSON.parse(JSON.stringify(DEFAULT_HOURLY_PROFILES));
-      saveConsumptionData(monthlyData);
-      saveHourlyProfiles(hourlyProfiles);
-      renderConsumption();
-      renderHourlyProfile();
-      renderHeatPumpSection();
-      const fb = document.getElementById('consumptionFeedback');
-      fb.textContent = 'Gendannede alle tal fra Eloverblik & SmartHome (t.o.m. 3. dec. 2026).';
-      setTimeout(() => {
-        fb.textContent = '';
-      }, 2800);
     });
 
     // Udtræksmenu i topbjælken
@@ -994,9 +718,7 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       applyFbAuthState();
-      document.getElementById('kwhInput').value = monthlyData[11].kwh;
       renderHeatPumpSection();
-      renderHourlyProfile();
       renderConsumption();
     });
   </script>
